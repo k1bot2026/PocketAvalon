@@ -115,4 +115,5 @@ export interface GameState {
   lancelotDeck: LancelotDeckCard[];
   winner?: Allegiance;
   pausedAt?: number;
+  magicTokenUsed?: boolean;
 }
