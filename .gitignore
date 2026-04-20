@@ -3,3 +3,5 @@ dist
 .DS_Store
 site.json
 *.log
+.env.deploy
+.env.production
