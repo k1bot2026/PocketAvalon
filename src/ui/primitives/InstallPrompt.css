@@ -1,0 +1,35 @@
+.pa-install {
+  position: fixed;
+  left: var(--s-3);
+  right: var(--s-3);
+  bottom: calc(var(--s-3) + env(safe-area-inset-bottom, 0));
+  background: var(--color-surface);
+  border: 1px solid var(--color-accent-lo);
+  border-radius: var(--r-lg);
+  padding: var(--s-3) var(--s-4);
+  box-shadow: var(--shadow-card);
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  animation: pa-install-in var(--t-med) var(--ease);
+}
+
+.pa-install-text {
+  color: var(--color-ink);
+  font-size: 0.9rem;
+}
+
+.pa-install-actions {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.pa-install-actions > button {
+  flex: 1;
+}
+
+@keyframes pa-install-in {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
