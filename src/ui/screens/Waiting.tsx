@@ -12,13 +12,15 @@ export interface WaitingProps {
   isHost: boolean;
   onStart?: () => void;
   onLeave?: () => void;
+  onAddBot?: () => void;
+  onFillBots?: () => void;
   joinUrl?: string;
   /** Shown on client side when no host-state has arrived yet. */
   connecting?: boolean;
 }
 
 export function Waiting({
-  roomCode, players, targetCount, isHost, onStart, onLeave, joinUrl, connecting,
+  roomCode, players, targetCount, isHost, onStart, onLeave, onAddBot, onFillBots, joinUrl, connecting,
 }: WaitingProps) {
   const [qr, setQr] = useState<string>('');
   const { show } = useToast();
@@ -91,6 +93,20 @@ export function Waiting({
           ))}
         </ul>
       </section>
+
+      {isHost && (onAddBot || onFillBots) && remaining > 0 && (
+        <section className="pa-dev-card" aria-label="Solo testing">
+          <div className="pa-dev-label">Solo testing</div>
+          <div className="pa-dev-actions">
+            {onAddBot && (
+              <Button variant="ghost" size="md" onClick={onAddBot}>+ Add bot</Button>
+            )}
+            {onFillBots && (
+              <Button variant="ghost" size="md" onClick={onFillBots}>Fill seats ({remaining})</Button>
+            )}
+          </div>
+        </section>
+      )}
 
       {isHost && (
         <div className="pa-actions">

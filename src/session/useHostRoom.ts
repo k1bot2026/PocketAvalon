@@ -4,6 +4,7 @@ import type { SeatInfo } from '@/engine/startGame';
 import type { ActionT, HostMessageT } from '@/net/protocol';
 import { createHost, type Host, type PrivatePayload } from '@/net/host';
 import { joinAvalonRoom, generateRoomCode, type AvalonRoom } from '@/net/room';
+import { generateBotSeat, nextBotAction, isBot } from './bot-driver';
 
 export interface MeInfo { id: PlayerId; name: string; avatarColor: string; }
 
@@ -18,6 +19,10 @@ export interface HostRoom {
   startGame: (config: GameConfig) => void;
   /** Dispatch an action from the host player's own UI. */
   dispatch: (action: ActionT) => void;
+  /** Dev: add a fake bot player to the roster (only valid pre-start). */
+  addBot: () => void;
+  /** Dev: fill the roster to targetCount with bots. */
+  fillBots: (targetCount: number) => void;
   leave: () => void;
 }
 
@@ -128,6 +133,36 @@ export function useHostRoom(hostPlayer: MeInfo, initialRoomCode?: string): HostR
     setState(h.getState());
   };
 
+  const addBot = () => {
+    if (hostRef.current) return; // cannot add bots mid-game
+    setRoster(r => [...r, generateBotSeat()]);
+  };
+
+  const fillBots = (targetCount: number) => {
+    if (hostRef.current) return;
+    setRoster(r => {
+      const need = Math.max(0, targetCount - r.length);
+      if (need === 0) return r;
+      return [...r, ...Array.from({ length: need }, () => generateBotSeat())];
+    });
+  };
+
+  // Bot driver: after every state change, if there is a bot action to dispatch,
+  // dispatch it on a small timer so the UI gets to render each step.
+  useEffect(() => {
+    if (!state) return;
+    if (!roster.some(p => isBot(p.id))) return;
+    const next = nextBotAction(state, hostPlayer.id);
+    if (!next) return;
+    const h = setTimeout(() => {
+      const host = hostRef.current;
+      if (!host) return;
+      host.applyLocalAction(next);
+      setState(host.getState());
+    }, 350);
+    return () => clearTimeout(h);
+  }, [state, roster, hostPlayer.id]);
+
   const leave = () => {
     roomRef.current?.leave();
     roomRef.current = null;
@@ -135,7 +170,7 @@ export function useHostRoom(hostPlayer: MeInfo, initialRoomCode?: string): HostR
   };
 
   return useMemo(
-    () => ({ roomCode, selfId, roster, state, privatePayload, lastRejection, startGame, dispatch, leave }),
+    () => ({ roomCode, selfId, roster, state, privatePayload, lastRejection, startGame, dispatch, addBot, fillBots, leave }),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- startGame/dispatch/leave captured by closure
     [roomCode, selfId, roster, state, privatePayload, lastRejection],
   );

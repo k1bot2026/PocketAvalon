@@ -31,6 +31,8 @@ export function HostSession({ me, onLeave }: HostSessionProps) {
           catch (e) { console.warn('start failed', e); }
         }}
         onLeave={onLeave}
+        onAddBot={room.addBot}
+        onFillBots={() => room.fillBots(config.playerCount)}
       />
     );
   }
