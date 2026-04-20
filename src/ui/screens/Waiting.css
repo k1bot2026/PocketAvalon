@@ -1,13 +1,19 @@
 .pa-waiting {
   display: flex; flex-direction: column; gap: var(--s-5);
-  padding: var(--s-5) var(--s-4) calc(var(--s-5) + env(safe-area-inset-bottom, 0));
+  padding: var(--s-3) var(--s-4) calc(var(--s-5) + env(safe-area-inset-bottom, 0));
   max-width: 480px; margin: 0 auto;
   min-height: 100dvh;
   background: var(--texture-vellum), var(--color-base);
 }
-.pa-waiting h1 {
+
+.pa-waiting-top {
+  display: flex; align-items: center; gap: var(--s-3);
+  padding: calc(var(--s-2) + env(safe-area-inset-top, 0)) 0 var(--s-2);
+}
+.pa-waiting-top h1 {
   font-family: var(--font-serif); color: var(--color-accent);
-  font-size: 1.75rem; margin: 0;
+  font-size: 1.35rem; margin: 0; flex: 1;
+  letter-spacing: 0.03em;
 }
 
 .pa-code-card {
@@ -25,12 +31,26 @@
 .pa-code {
   font-family: var(--font-serif);
   color: var(--color-accent-hi);
-  font-size: 3rem; letter-spacing: 0.18em;
+  font-size: 3rem; letter-spacing: 0.2em;
+  padding: var(--s-2) var(--s-4);
+  border: 1px dashed var(--color-accent-lo);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+.pa-code:hover, .pa-code:active {
+  border-color: var(--color-accent);
+  background: rgba(184,146,46,0.08);
 }
 .pa-qr {
   background: var(--color-ink);
   padding: var(--s-2); border-radius: var(--r-md);
   width: 200px; height: 200px;
+}
+.pa-code-hint {
+  color: var(--color-ink-muted);
+  font-size: 0.8rem; text-align: center;
+  font-style: italic;
 }
 
 .pa-players-card {
@@ -42,13 +62,63 @@
 .pa-players-card h2 {
   margin: 0 0 var(--s-3);
   font-family: var(--font-serif); color: var(--color-accent);
-  font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.1em;
+  font-size: 1rem; text-transform: uppercase; letter-spacing: 0.12em;
   display: flex; justify-content: space-between; align-items: baseline;
 }
-.pa-count { font-family: var(--font-sans); color: var(--color-ink-muted); font-size: 0.9rem; letter-spacing: 0; }
-.pa-players-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-3); }
-.pa-player-row { display: flex; align-items: center; gap: var(--s-3); }
-.pa-player-dot { width: 28px; height: 28px; border-radius: 50%; }
+.pa-count {
+  font-family: var(--font-serif); font-size: 1.05rem;
+  color: var(--color-ink-muted); letter-spacing: 0.05em;
+}
+.pa-count[data-full="true"] {
+  color: var(--color-accent-hi);
+  text-shadow: 0 0 10px rgba(230, 190, 82, 0.4);
+}
+.pa-players-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-2); }
+
+.pa-player-row, .pa-player-ghost, .pa-player-connecting {
+  display: flex; align-items: center; gap: var(--s-3);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+}
+.pa-player-row {
+  background: var(--color-surface-2);
+  animation: pa-row-in var(--t-med) var(--ease);
+}
+@keyframes pa-row-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.pa-player-dot { width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; }
 .pa-player-name { color: var(--color-ink); }
 
-.pa-actions { display: flex; flex-direction: column; gap: var(--s-3); }
+.pa-player-ghost, .pa-player-connecting {
+  color: var(--color-ink-muted);
+  font-style: italic;
+  border: 1px dashed var(--color-accent-lo);
+  background: transparent;
+}
+.pa-player-dot-ghost {
+  width: 24px; height: 24px; border-radius: 50%;
+  border: 1px dashed var(--color-accent-lo);
+  flex-shrink: 0;
+}
+
+.pa-spinner {
+  display: inline-block;
+  width: 14px; height: 14px;
+  border: 2px solid var(--color-accent-lo);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: pa-spin 0.9s linear infinite;
+  margin-right: var(--s-2);
+}
+@keyframes pa-spin { to { transform: rotate(360deg); } }
+
+.pa-actions { display: flex; flex-direction: column; gap: var(--s-3); margin-top: auto; }
+.pa-waiting-footer {
+  color: var(--color-ink-muted);
+  text-align: center;
+  font-style: italic;
+  padding: var(--s-3);
+  display: flex; align-items: center; justify-content: center;
+}

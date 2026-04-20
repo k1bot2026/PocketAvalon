@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { Button } from '@/ui/primitives/Button';
+import { useToast } from '@/hooks/useToast';
 import type { Player } from '@/engine/types';
 import './Waiting.css';
 
@@ -20,7 +21,7 @@ export function Waiting({
   roomCode, players, targetCount, isHost, onStart, onLeave, joinUrl, connecting,
 }: WaitingProps) {
   const [qr, setQr] = useState<string>('');
-  const [copied, setCopied] = useState(false);
+  const { show } = useToast();
 
   useEffect(() => {
     const url = joinUrl ?? `${window.location.origin}?room=${roomCode}`;
@@ -32,9 +33,10 @@ export function Waiting({
   const copyCode = async () => {
     try {
       await navigator.clipboard.writeText(roomCode);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1500);
-    } catch { /* ignore */ }
+      show('Room code copied', 'success');
+    } catch {
+      show('Copy failed — select the code manually', 'warn');
+    }
   };
 
   const ready = players.length >= targetCount;
@@ -58,7 +60,6 @@ export function Waiting({
           title="Tap to copy"
         >
           {roomCode}
-          <span className="pa-code-copied" data-show={copied}>copied ✓</span>
         </button>
         {qr && <img src={qr} alt="Join QR code" className="pa-qr" />}
         <div className="pa-code-hint">Others scan the QR or type the code on the Join screen.</div>
