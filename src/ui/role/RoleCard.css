@@ -1,0 +1,32 @@
+.pa-role-card {
+  padding: var(--s-6) var(--s-5);
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, var(--color-surface-2) 0%, var(--color-surface) 100%);
+  border: 1px solid var(--color-accent-lo);
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+  display: flex; flex-direction: column; gap: var(--s-4);
+  text-align: center;
+  position: relative;
+}
+.pa-role-card[data-allegiance="evil"] {
+  box-shadow: var(--shadow-card), 0 0 28px rgba(122, 28, 30, 0.45);
+  border-color: var(--color-evil);
+}
+.pa-role-name {
+  font-family: var(--font-serif);
+  color: var(--color-accent-hi);
+  font-size: 2.25rem;
+  letter-spacing: 0.04em;
+}
+.pa-role-card[data-allegiance="evil"] .pa-role-name { color: #E0A8A8; }
+.pa-role-description {
+  color: var(--color-ink);
+  font-style: italic;
+  line-height: 1.5;
+}
+.pa-role-visibility {
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--color-accent-lo);
+}

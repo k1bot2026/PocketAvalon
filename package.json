@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "e2e": "playwright test --config=tests/e2e/playwright.config.ts"
   },
   "dependencies": {
     "qrcode": "^1.5.4",
@@ -22,6 +23,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
+    "@playwright/test": "^1.59.1",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
@@ -38,7 +40,9 @@
     "globals": "^17.4.0",
     "jsdom": "^29.0.2",
     "typescript": "^6.0.3",
+    "typescript-eslint": "^8.58.2",
     "vite": "^8.0.4",
+    "vite-plugin-pwa": "^1.2.0",
     "vitest": "^4.1.4"
   }
 }

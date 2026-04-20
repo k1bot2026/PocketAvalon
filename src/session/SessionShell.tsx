@@ -1,0 +1,210 @@
+import { useMemo, useState } from 'react';
+import { useGameSession } from './GameSessionProvider';
+import { QuestTrack } from '@/ui/quest-track/QuestTrack';
+import { RoleReveal } from '@/ui/screens/RoleReveal';
+import { Night } from '@/ui/screens/Night';
+import { TeamProposal } from '@/ui/screens/TeamProposal';
+import { TeamVote } from '@/ui/screens/TeamVote';
+import { QuestVote } from '@/ui/screens/QuestVote';
+import { Lady } from '@/ui/screens/Lady';
+import { Assassination } from '@/ui/screens/Assassination';
+import { Summary } from '@/ui/screens/Summary';
+import { ToastLayer } from '@/ui/primitives/Toast';
+import { DisconnectBanner } from '@/ui/primitives/DisconnectBanner';
+import { LeaderOverlay } from '@/ui/leader/LeaderOverlay';
+import { teamSizeTable } from '@/engine/config';
+import { allegianceOf } from '@/engine/roles';
+import type { Allegiance, NightBeat } from '@/engine/types';
+
+const IN_GAME_PHASES = new Set([
+  'NIGHT_PHASE', 'TEAM_PROPOSAL', 'TEAM_VOTE', 'QUEST', 'QUEST_RESOLVED',
+  'LADY_OF_THE_LAKE', 'ASSASSINATION',
+]);
+
+export function SessionShell() {
+  const { state, myPlayerId, privatePayload, dispatch, isHost } = useGameSession();
+  const [ladyAllegiance, setLadyAllegiance] = useState<Allegiance | null>(null);
+  const requiredTeamSize = useMemo(
+    () => state ? (teamSizeTable(state.config.playerCount)[state.currentRound - 1] ?? 0) : 0,
+    [state],
+  );
+
+  if (!state) {
+    return (
+      <div className="pa-session-empty">
+        <ToastLayer />
+        Waiting for session…
+      </div>
+    );
+  }
+
+  const me = state.players.find(p => p.id === myPlayerId);
+  const leader = state.players[state.leaderIndex];
+  const isLeader = !!me && !!leader && me.id === leader.id;
+  const showQuestTrack = IN_GAME_PHASES.has(state.phase);
+
+  const currentQuest = state.quests.at(-1);
+
+  let body: React.ReactNode;
+  switch (state.phase) {
+    case 'WAITING':
+    case 'ROLE_ASSIGNMENT':
+      body = me ? (
+        <RoleReveal
+          role={me.role}
+          playerName={me.name}
+          onConfirm={() => dispatch({ type: 'confirm-role-reveal', playerId: me.id })}
+        />
+      ) : null;
+      break;
+
+    case 'NIGHT_PHASE': {
+      const beat = (state.nightBeats[state.nightBeatIndex] ?? 'NIGHT_ALL_CLOSE') as NightBeat;
+      const visibility = privatePayload?.observations.find(o => o.beat === beat)?.playerIds ?? [];
+      body = (
+        <Night
+          beat={beat}
+          beatTimerSeconds={state.config.narration.beatTimerSeconds}
+          revealTimerSeconds={state.config.narration.revealTimerSeconds}
+          ttsEnabled={state.config.narration.tts}
+          hapticsOnly={state.config.narration.hapticsOnly}
+          visiblePlayerIds={visibility}
+          players={state.players}
+          isHost={isHost}
+          onAdvance={() => dispatch({ type: 'advance-night-beat', playerId: myPlayerId ?? '' })}
+        />
+      );
+      break;
+    }
+
+    case 'TEAM_PROPOSAL':
+      body = (
+        <TeamProposal
+          players={state.players}
+          requiredSize={requiredTeamSize}
+          isLeader={isLeader}
+          leaderName={leader?.name ?? ''}
+          onPropose={(team) => dispatch({ type: 'propose-team', playerId: me?.id ?? '', team })}
+          onConfirm={() => dispatch({ type: 'confirm-team', playerId: me?.id ?? '' })}
+        />
+      );
+      break;
+
+    case 'TEAM_VOTE': {
+      const votes = currentQuest?.teamVotes ?? {};
+      const myVote = me ? votes[me.id] : undefined;
+      body = (
+        <TeamVote
+          proposedTeam={currentQuest?.proposedTeam ?? []}
+          players={state.players}
+          totalVoters={state.players.length}
+          votesCastCount={Object.keys(votes).length}
+          reveal={myVote && Object.keys(votes).length === state.players.length ? votes : undefined}
+          onVote={(v) => dispatch({ type: 'team-vote', playerId: me?.id ?? '', vote: v })}
+        />
+      );
+      break;
+    }
+
+    case 'QUEST': {
+      const onTeam = !!currentQuest && !!me && currentQuest.proposedTeam.includes(me.id);
+      const canFail = !!me && allegianceOf(me.role, state.lancelotSwapped) === 'evil';
+      const teamSize = currentQuest?.proposedTeam.length ?? 0;
+      const voteCount = currentQuest?.questVotes?.length ?? 0;
+      body = onTeam ? (
+        <QuestVote
+          canFail={canFail}
+          teamSize={teamSize}
+          votesCastCount={voteCount}
+          onVote={(v) => dispatch({ type: 'quest-vote', playerId: me?.id ?? '', vote: v })}
+        />
+      ) : (
+        <div className="pa-session-notice">The quest team is voting in secret. {voteCount}/{teamSize} votes cast.</div>
+      );
+      break;
+    }
+
+    case 'QUEST_RESOLVED': {
+      const fails = currentQuest?.failCount ?? 0;
+      body = (
+        <QuestVote
+          canFail={false}
+          teamSize={currentQuest?.proposedTeam.length ?? 0}
+          votesCastCount={currentQuest?.proposedTeam.length ?? 0}
+          failCount={fails}
+          onVote={() => {}}
+        />
+      );
+      break;
+    }
+
+    case 'LADY_OF_THE_LAKE':
+      body = (
+        <Lady
+          holderName={state.players.find(p => p.id === state.ladyHolderId)?.name ?? '—'}
+          isHolder={state.ladyHolderId === myPlayerId}
+          players={state.players}
+          excluded={[...state.ladyHistory, state.ladyHolderId ?? '']}
+          revealedAllegiance={ladyAllegiance}
+          onPick={(target) => {
+            dispatch({ type: 'lady-pick', playerId: me?.id ?? '', targetId: target });
+            const t = state.players.find(p => p.id === target);
+            if (t) setLadyAllegiance(allegianceOf(t.role, state.lancelotSwapped));
+          }}
+          onDismiss={() => setLadyAllegiance(null)}
+        />
+      );
+      break;
+
+    case 'ASSASSINATION': {
+      const isAssassin = me?.role === 'assassin';
+      const goodCandidates = state.players.filter(p => allegianceOf(p.role, state.lancelotSwapped) === 'good');
+      const assassinName = state.players.find(p => p.role === 'assassin')?.name ?? '—';
+      body = (
+        <Assassination
+          isAssassin={isAssassin}
+          assassinName={assassinName}
+          candidates={goodCandidates}
+          onAssassinate={(targetId) => dispatch({ type: 'assassinate', playerId: me?.id ?? '', targetId })}
+        />
+      );
+      break;
+    }
+
+    case 'GAME_OVER': {
+      const reason = deriveReason(state);
+      body = <Summary state={state} reason={reason} />;
+      break;
+    }
+  }
+
+  return (
+    <div className="pa-session-shell" data-phase={state.phase}>
+      <ToastLayer />
+      <DisconnectBanner
+        players={state.players}
+        phase={state.phase}
+        isLeader={isLeader}
+        onKick={(targetId) => dispatch({ type: 'kick', playerId: me?.id ?? '', targetId })}
+      />
+      {showQuestTrack && <QuestTrack state={state} />}
+      {body}
+      <LeaderOverlay
+        isLeader={isLeader}
+        phase={state.phase}
+        paused={state.pausedAt != null}
+        onAdvanceBeat={() => dispatch({ type: 'advance-night-beat', playerId: me?.id ?? '' })}
+        onPauseToggle={() => dispatch({ type: state.pausedAt != null ? 'resume' : 'pause', playerId: me?.id ?? '' })}
+      />
+    </div>
+  );
+}
+
+function deriveReason(s: { winner?: Allegiance; questResults: Array<'success' | 'fail' | null>; rejectsThisRound: number }): 'three-quests' | 'three-fails' | 'assassination' | 'five-rejects' {
+  const successes = s.questResults.filter(r => r === 'success').length;
+  const fails = s.questResults.filter(r => r === 'fail').length;
+  if (s.rejectsThisRound >= 5 && s.winner === 'evil') return 'five-rejects';
+  if (successes >= 3) return s.winner === 'evil' ? 'assassination' : 'three-quests';
+  if (fails >= 3) return 'three-fails';
+  return s.winner === 'evil' ? 'assassination' : 'three-quests';
+}

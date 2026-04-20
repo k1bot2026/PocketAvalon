@@ -1,0 +1,14 @@
+.pa-leader-crown {
+  position: fixed;
+  right: calc(var(--s-4) + env(safe-area-inset-right, 0));
+  bottom: calc(var(--s-4) + env(safe-area-inset-bottom, 0));
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--color-accent-hi), var(--color-accent));
+  color: #1A140B;
+  font-size: 1.6rem;
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+  z-index: 50;
+  transition: transform var(--t-fast) var(--ease);
+}
+.pa-leader-crown:active { transform: scale(0.95); }

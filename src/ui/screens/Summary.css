@@ -1,0 +1,76 @@
+.pa-summary {
+  display: flex; flex-direction: column; gap: var(--s-5);
+  padding: var(--s-5) var(--s-4) calc(var(--s-5) + env(safe-area-inset-bottom, 0));
+  max-width: 480px; margin: 0 auto;
+  min-height: 100dvh;
+  background: var(--texture-vellum), var(--color-base);
+}
+.pa-summary-banner {
+  text-align: center;
+  padding: var(--s-6) var(--s-4);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+}
+.pa-summary[data-winner="good"] .pa-summary-banner {
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.2), var(--color-surface));
+  border: 1px solid var(--color-good);
+}
+.pa-summary[data-winner="evil"] .pa-summary-banner {
+  background: linear-gradient(180deg, rgba(122, 28, 30, 0.25), var(--color-surface));
+  border: 1px solid var(--color-evil);
+}
+.pa-summary-winner {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  letter-spacing: 0.04em;
+  color: var(--color-accent-hi);
+}
+.pa-summary[data-winner="evil"] .pa-summary-winner { color: #E0A8A8; }
+.pa-summary-reason {
+  color: var(--color-ink-muted);
+  font-style: italic;
+  margin-top: var(--s-2);
+}
+
+.pa-summary-section {
+  background: var(--color-surface);
+  border-radius: var(--r-md);
+  border: 1px solid var(--color-accent-lo);
+  padding: var(--s-4);
+}
+.pa-summary-section h2 {
+  margin: 0 0 var(--s-3);
+  font-family: var(--font-serif); color: var(--color-accent);
+  font-size: 1rem; text-transform: uppercase; letter-spacing: 0.1em;
+}
+.pa-summary-roles, .pa-summary-quests {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: var(--s-2);
+}
+.pa-summary-role {
+  display: flex; align-items: center; gap: var(--s-3);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+}
+.pa-summary-role[data-allegiance="evil"] { color: #E0A8A8; }
+.pa-summary-dot { width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; }
+.pa-summary-player-name { flex: 1; }
+.pa-summary-role-name {
+  font-family: var(--font-serif);
+  color: var(--color-accent);
+  font-size: 0.95rem;
+}
+.pa-summary-role[data-allegiance="evil"] .pa-summary-role-name { color: var(--color-evil); }
+
+.pa-summary-quests li {
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+}
+.pa-summary-quests li[data-result="success"] { border-left: 3px solid var(--color-good); }
+.pa-summary-quests li[data-result="fail"] { border-left: 3px solid var(--color-evil); }
+
+.pa-summary-actions { display: flex; flex-direction: column; gap: var(--s-3); margin-top: auto; }

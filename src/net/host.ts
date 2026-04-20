@@ -1,0 +1,179 @@
+import type { GameConfig, GameState, Player, PlayerId, NightBeat } from '@/engine/types';
+import { startGame, type SeatInfo } from '@/engine/startGame';
+import { enterNightPhase, advanceNightBeat, beginProposal } from '@/engine/phases';
+import {
+  proposeTeam, confirmTeam, castTeamVote, tallyTeamVote,
+} from '@/engine/voting';
+import { castQuestVote, tallyQuest, advanceAfterQuest } from '@/engine/quest';
+import { assassinate } from '@/engine/assassination';
+import { pickWithLady } from '@/engine/modules/lady';
+import { assignExcalibur } from '@/engine/modules/excalibur';
+import { useMagicToken as spendMagicToken } from '@/engine/modules/sorcerer';
+import { drawLancelotCard, shouldDrawThisRound } from '@/engine/modules/lancelot';
+import { visibleOnBeat } from '@/engine/visibility';
+import type { ActionT, ClientMessageT, HostMessageT } from './protocol';
+
+export interface PrivatePayload {
+  role: string;
+  observations: Array<{ beat: string; playerIds: string[] }>;
+  canFail?: boolean;
+  isLadyHolder?: boolean;
+  isExcaliburHolder?: boolean;
+  isSorcerer?: boolean;
+}
+
+export interface HostOptions {
+  seats: SeatInfo[];
+  config: GameConfig;
+  seed: number;
+  sendClient: (playerId: PlayerId, msg: HostMessageT) => void;
+  sendPrivate: (playerId: PlayerId, payload: PrivatePayload) => void;
+  sendSnapshot: (playerId: PlayerId, state: GameState) => void;
+  sendRejectTo?: (playerId: PlayerId, reason: string) => void;
+  onStateChange?: (state: GameState) => void;
+}
+
+export interface Host {
+  getState: () => GameState;
+  applyClientAction: (msg: ClientMessageT) => void;
+  applyLocalAction: (action: ActionT) => void;
+}
+
+export function createHost(opts: HostOptions): Host {
+  let state: GameState = startGame(opts.seats, opts.config, opts.seed);
+  const confirmations = new Set<PlayerId>();
+
+  const reject = (playerId: PlayerId, reason: string) => {
+    opts.sendRejectTo?.(playerId, reason);
+  };
+
+  const broadcast = () => {
+    for (const p of state.players) {
+      opts.sendClient(p.id, { type: 'state', state: redactStateFor(state, p.id) });
+    }
+    // snapshot full state to leader for host migration
+    const leader = state.players[state.leaderIndex];
+    if (leader) opts.sendSnapshot(leader.id, state);
+    opts.onStateChange?.(state);
+  };
+
+  const fanoutPrivate = () => {
+    const beat = state.nightBeats[state.nightBeatIndex];
+    if (!beat) return;
+    for (const p of state.players) {
+      const observations = beat
+        ? [{ beat, playerIds: visibleOnBeat(beat, p.id, state.players, state.lancelotSwapped) }]
+        : [];
+      opts.sendPrivate(p.id, {
+        role: p.role,
+        observations,
+        isLadyHolder: state.ladyHolderId === p.id,
+        isSorcerer: p.role === 'sorcerer',
+      });
+    }
+  };
+
+  const runAction = (action: ActionT, senderPlayerId: PlayerId) => {
+    try {
+      switch (action.type) {
+        case 'confirm-role-reveal': {
+          confirmations.add(action.playerId);
+          if (confirmations.size >= state.players.length && state.phase === 'ROLE_ASSIGNMENT') {
+            state = enterNightPhase(state);
+            fanoutPrivate();
+          }
+          break;
+        }
+        case 'advance-night-beat': {
+          state = advanceNightBeat(state);
+          fanoutPrivate();
+          if (state.nightBeats[state.nightBeatIndex] === ('NIGHT_ALL_WAKE' satisfies NightBeat)) {
+            state = beginProposal(state);
+          }
+          break;
+        }
+        case 'propose-team':
+          state = proposeTeam(state, action.playerId, action.team);
+          break;
+        case 'confirm-team':
+          state = confirmTeam(state, action.playerId);
+          break;
+        case 'team-vote':
+          state = castTeamVote(state, action.playerId, action.vote);
+          if (allPlayersVoted(state)) state = tallyTeamVote(state);
+          break;
+        case 'quest-vote':
+          state = castQuestVote(state, action.playerId, action.vote);
+          if (teamAllVoted(state)) {
+            state = tallyQuest(state);
+            if (state.phase === 'QUEST_RESOLVED') {
+              if (state.config.modules.lancelot && shouldDrawThisRound(state.currentRound)) {
+                state = drawLancelotCard(state);
+              }
+              state = advanceAfterQuest(state);
+            }
+          }
+          break;
+        case 'assign-excalibur':
+          state = assignExcalibur(state, action.playerId, action.holderId);
+          break;
+        case 'lady-pick': {
+          const { state: next } = pickWithLady(state, action.playerId, action.targetId);
+          state = next;
+          break;
+        }
+        case 'use-magic-token':
+          state = spendMagicToken(state, action.playerId);
+          break;
+        case 'assassinate':
+          state = assassinate(state, action.playerId, action.targetId);
+          break;
+        case 'pause':
+          state = { ...state, pausedAt: Date.now() };
+          break;
+        case 'resume':
+          state = { ...state, pausedAt: undefined };
+          break;
+        case 'kick':
+        case 'excalibur-flip':
+          reject(senderPlayerId, `action ${action.type} not yet implemented by host`);
+          return;
+      }
+    } catch (e) {
+      reject(senderPlayerId, (e as Error).message);
+      return;
+    }
+    broadcast();
+  };
+
+  return {
+    getState: () => state,
+    applyLocalAction: (action: ActionT) => runAction(action, getActionPlayerId(action)),
+    applyClientAction: (msg: ClientMessageT) => {
+      if (msg.type === 'action') runAction(msg.action, getActionPlayerId(msg.action));
+    },
+  };
+}
+
+function getActionPlayerId(action: ActionT): PlayerId {
+  return 'playerId' in action ? action.playerId : 'unknown';
+}
+
+function allPlayersVoted(s: GameState): boolean {
+  const q = s.quests[s.quests.length - 1];
+  if (!q) return false;
+  return Object.keys(q.teamVotes).length === s.players.length;
+}
+
+function teamAllVoted(s: GameState): boolean {
+  const q = s.quests[s.quests.length - 1];
+  if (!q) return false;
+  return (q.questVotes?.length ?? 0) === q.proposedTeam.length;
+}
+
+function redactStateFor(s: GameState, viewerId: PlayerId): GameState {
+  const redacted: Player[] = s.players.map(p =>
+    p.id === viewerId ? p : { ...p, role: 'loyal-servant', allegiance: 'good' },
+  );
+  return { ...s, players: redacted };
+}
