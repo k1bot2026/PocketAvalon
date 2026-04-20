@@ -1,0 +1,75 @@
+.pa-quest-track {
+  display: flex; flex-direction: column; gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-accent-lo);
+  position: sticky; top: 0; z-index: 10;
+}
+.pa-quest-circles {
+  display: flex; justify-content: center; gap: var(--s-3);
+}
+.pa-quest-circle {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif); font-size: 1rem; font-weight: 600;
+  border: 2px solid var(--color-accent-lo);
+  color: var(--color-ink-muted);
+  background: var(--color-base);
+  transition: all var(--t-med) var(--ease);
+}
+.pa-quest-circle[data-result="success"] {
+  background: var(--color-good);
+  color: #1A140B;
+  border-color: var(--color-accent-hi);
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+}
+.pa-quest-circle[data-result="fail"] {
+  background: var(--color-evil);
+  color: var(--color-ink);
+  border-color: var(--color-evil);
+  box-shadow: 0 0 12px rgba(122, 28, 30, 0.6);
+}
+.pa-quest-circle[data-current="true"] {
+  border-color: var(--color-accent-hi);
+  color: var(--color-accent-hi);
+  animation: pa-quest-pulse 1.8s ease-in-out infinite;
+}
+@keyframes pa-quest-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(230, 190, 82, 0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(230, 190, 82, 0); }
+}
+
+.pa-reject-track {
+  display: flex; justify-content: center; gap: var(--s-2);
+}
+.pa-reject-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-accent-lo);
+}
+.pa-reject-dot[data-filled="true"] { background: var(--color-accent); }
+.pa-reject-dot[data-danger="true"] { border-color: var(--color-evil); }
+.pa-reject-dot[data-danger="true"][data-filled="true"] { background: var(--color-danger); }
+
+.pa-leader-badge {
+  display: flex; align-items: center; gap: var(--s-2);
+  justify-content: center;
+  color: var(--color-ink-muted); font-size: 0.85rem;
+}
+.pa-leader-halo {
+  width: 16px; height: 16px; border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(230, 190, 82, 0.35);
+  animation: pa-leader-pulse 2s ease-in-out infinite;
+}
+@keyframes pa-leader-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(230, 190, 82, 0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(230, 190, 82, 0.15); }
+}
+
+.pa-lady-marker {
+  text-align: center;
+  color: var(--color-ink-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
