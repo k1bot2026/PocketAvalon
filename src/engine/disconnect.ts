@@ -20,3 +20,24 @@ export function setReconnected(state: GameState, playerId: PlayerId): GameState 
   );
   return { ...state, players };
 }
+
+export function autoFillTeamVote(state: GameState): GameState {
+  if (state.phase !== 'TEAM_VOTE') return state;
+  const quest = state.quests[state.quests.length - 1];
+  if (!quest) return state;
+
+  let teamVotes = quest.teamVotes;
+  let changed = false;
+  for (const p of state.players) {
+    if (!p.disconnected) continue;
+    if (teamVotes[p.id]) continue;
+    if (!changed) teamVotes = { ...teamVotes };
+    teamVotes[p.id] = 'reject';
+    changed = true;
+  }
+  if (!changed) return state;
+
+  const quests = state.quests.slice();
+  quests[quests.length - 1] = { ...quest, teamVotes };
+  return { ...state, quests };
+}
