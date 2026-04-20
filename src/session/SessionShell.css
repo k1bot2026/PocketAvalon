@@ -1,7 +1,17 @@
 .pa-session-shell {
   min-height: 100dvh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+}
+/* Each phase screen flex-fills the available space below QuestTrack + DisconnectBanner */
+.pa-session-shell > *:not(.pa-quest-track):not(.pa-dc-banner):not(.pa-toast-layer):not(.pa-leader-crown):not(.pa-view-role-badge) {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 .pa-session-empty {
   min-height: 100dvh;

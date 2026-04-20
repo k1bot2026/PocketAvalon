@@ -7,6 +7,9 @@ export interface QuestTrackProps {
 
 export function QuestTrack({ state }: QuestTrackProps) {
   const leader: Player | undefined = state.players[state.leaderIndex];
+  const ladyHolder = state.config.modules.ladyOfTheLake && state.ladyHolderId
+    ? state.players.find(p => p.id === state.ladyHolderId)
+    : null;
 
   return (
     <div className="pa-quest-track">
@@ -28,28 +31,34 @@ export function QuestTrack({ state }: QuestTrackProps) {
         })}
       </div>
 
-      <div className="pa-reject-track">
-        {[0, 1, 2, 3, 4].map((i) => (
-          <div
-            key={i}
-            className="pa-reject-dot"
-            data-filled={i < state.rejectsThisRound}
-            data-danger={i === 4}
-            aria-label={i === 4 ? 'final reject (evil wins)' : `reject ${i + 1}`}
-          />
-        ))}
-      </div>
+      <div className="pa-quest-meta">
+        {leader && (
+          <div className="pa-leader-badge">
+            <span className="pa-leader-halo" style={{ background: leader.avatarColor }} />
+            <span className="pa-leader-name">{leader.name}</span>
+          </div>
+        )}
 
-      {leader && (
-        <div className="pa-leader-badge">
-          <span className="pa-leader-halo" style={{ background: leader.avatarColor }} />
-          <span>Leader: {leader.name}</span>
+        <div
+          className="pa-reject-track"
+          aria-label={`Rejects this round: ${state.rejectsThisRound} of 5`}
+        >
+          {[0, 1, 2, 3, 4].map((i) => (
+            <span
+              key={i}
+              className="pa-reject-dot"
+              data-filled={i < state.rejectsThisRound}
+              data-danger={i === 4}
+            />
+          ))}
         </div>
-      )}
 
-      {state.config.modules.ladyOfTheLake && state.ladyHolderId && (
-        <div className="pa-lady-marker">Lady: {state.players.find(p => p.id === state.ladyHolderId)?.name ?? '—'}</div>
-      )}
+        {ladyHolder && (
+          <div className="pa-lady-marker" title={`Lady of the Lake: ${ladyHolder.name}`}>
+            ⚱ {ladyHolder.name}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

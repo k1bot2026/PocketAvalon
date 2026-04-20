@@ -27,7 +27,6 @@ export function TeamProposal({
       } else if (prev.length < requiredSize) {
         next = [...prev, id];
       } else {
-        // At capacity — deselect the oldest, push the new one
         next = [...prev.slice(1), id];
       }
       onPropose?.(next);
@@ -41,14 +40,15 @@ export function TeamProposal({
     <div className="pa-team-proposal">
       <header className="pa-team-proposal-header">
         <h1>Team Proposal</h1>
-        {!isLeader
-          ? <p>Waiting for <strong>{leaderName}</strong> to propose a team of {requiredSize}.</p>
-          : <p>Select {requiredSize} {requiredSize === 1 ? 'player' : 'players'} for the quest.</p>
-        }
+        <p>
+          {!isLeader
+            ? <>Waiting for <strong>{leaderName}</strong> to pick {requiredSize}.</>
+            : <>Select {requiredSize} {requiredSize === 1 ? 'player' : 'players'} for the quest.</>}
+        </p>
         <div className="pa-team-counter">{team.length}/{requiredSize}</div>
       </header>
 
-      <div className="pa-team-grid">
+      <div className="pa-team-grid" data-count={players.length}>
         {players.map(p => {
           const selected = team.includes(p.id);
           const order = team.indexOf(p.id);
@@ -72,7 +72,9 @@ export function TeamProposal({
 
       {isLeader && (
         <div className="pa-team-actions">
-          <Button disabled={!ready} onClick={() => onConfirm?.(team)}>Confirm Team</Button>
+          <Button disabled={!ready} onClick={() => onConfirm?.(team)}>
+            {ready ? 'Confirm Team' : `Pick ${requiredSize - team.length} more…`}
+          </Button>
         </div>
       )}
     </div>

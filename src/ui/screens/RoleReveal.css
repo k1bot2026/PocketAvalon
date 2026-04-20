@@ -1,29 +1,35 @@
 .pa-role-reveal {
-  display: flex; flex-direction: column; gap: var(--s-5);
-  padding: var(--s-6) var(--s-4) calc(var(--s-5) + env(safe-area-inset-bottom, 0));
+  display: flex; flex-direction: column; gap: var(--s-4);
+  padding: var(--s-4) var(--s-4) calc(var(--s-4) + env(safe-area-inset-bottom, 0));
   max-width: 480px; margin: 0 auto;
-  min-height: 100dvh;
+  flex: 1;
   background: var(--texture-vellum), var(--color-base);
   justify-content: center;
+  overflow-y: auto;
 }
-.pa-role-reveal-header { text-align: center; }
+.pa-role-reveal-header { text-align: center; flex-shrink: 0; }
 .pa-role-reveal-greeting {
   font-family: var(--font-serif);
   color: var(--color-accent);
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   letter-spacing: 0.03em;
 }
 .pa-role-reveal-cover {
   background: var(--color-surface);
   border-radius: var(--r-lg);
   border: 1px solid var(--color-accent-lo);
-  padding: var(--s-7) var(--s-5);
-  display: flex; flex-direction: column; align-items: center; gap: var(--s-5);
+  padding: var(--s-6) var(--s-5);
+  display: flex; flex-direction: column; align-items: center; gap: var(--s-4);
   box-shadow: var(--shadow-card);
+  flex-shrink: 0;
 }
 .pa-role-reveal-cover p {
   color: var(--color-ink-muted);
   font-style: italic;
   margin: 0;
+  text-align: center;
 }
-.pa-role-reveal-actions { display: flex; flex-direction: column; gap: var(--s-3); }
+.pa-role-reveal-actions {
+  display: flex; flex-direction: column; gap: var(--s-3);
+  flex-shrink: 0;
+}

@@ -34,29 +34,31 @@ export function Summary({ state, reason, onPlayAgain }: SummaryProps) {
         <div className="pa-summary-reason">{reasonText(reason, state.winner)}</div>
       </header>
 
-      <section className="pa-summary-section">
-        <h2>Roles</h2>
-        <ul className="pa-summary-roles">
-          {state.players.map(p => (
-            <li key={p.id} className="pa-summary-role" data-allegiance={p.allegiance}>
-              <span className="pa-summary-dot" style={{ background: p.avatarColor }} />
-              <span className="pa-summary-player-name">{p.name}</span>
-              <span className="pa-summary-role-name">{ROLE_NAMES[p.role]}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <div className="pa-summary-body">
+        <section className="pa-summary-section">
+          <h2>Roles</h2>
+          <ul className="pa-summary-roles">
+            {state.players.map(p => (
+              <li key={p.id} className="pa-summary-role" data-allegiance={p.allegiance}>
+                <span className="pa-summary-dot" style={{ background: p.avatarColor }} />
+                <span className="pa-summary-player-name">{p.name}</span>
+                <span className="pa-summary-role-name">{ROLE_NAMES[p.role]}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      <section className="pa-summary-section">
-        <h2>Quests</h2>
-        <ol className="pa-summary-quests">
-          {state.questResults.map((r, i) => (
-            <li key={i} data-result={r ?? 'pending'}>
-              Quest {i + 1} — {r === 'success' ? 'Success' : r === 'fail' ? 'Fail' : '—'}
-            </li>
-          ))}
-        </ol>
-      </section>
+        <section className="pa-summary-section">
+          <h2>Quests</h2>
+          <ol className="pa-summary-quests">
+            {state.questResults.map((r, i) => (
+              <li key={i} data-result={r ?? 'pending'}>
+                Quest {i + 1} — {r === 'success' ? 'Success' : r === 'fail' ? 'Fail' : '—'}
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
 
       {onPlayAgain && (
         <div className="pa-summary-actions">
