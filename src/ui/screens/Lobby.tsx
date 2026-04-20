@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Button } from '@/ui/primitives/Button';
 import './Lobby.css';
 
@@ -7,25 +7,23 @@ const COLORS = ['#B8922E', '#7A1C1E', '#5AA068', '#4B6E9E', '#9A5AB0', '#C8944B'
 const STORAGE_NAME = 'pa.lobby.name';
 const STORAGE_COLOR = 'pa.lobby.color';
 
+function readStored(key: string, fallback: string): string {
+  if (typeof window === 'undefined') return fallback;
+  try {
+    return localStorage?.getItem?.(key) ?? fallback;
+  } catch { return fallback; }
+}
+
 export interface LobbyProps {
   onHost: (me: { id: string; name: string; avatarColor: string }) => void;
   onJoin: (roomCode: string, me: { id: string; name: string; avatarColor: string }) => void;
 }
 
 export function Lobby({ onHost, onJoin }: LobbyProps) {
-  const [name, setName] = useState('');
-  const [color, setColor] = useState(COLORS[0]!);
+  const [name, setName] = useState(() => readStored(STORAGE_NAME, ''));
+  const [color, setColor] = useState(() => readStored(STORAGE_COLOR, COLORS[0]!));
   const [roomCode, setRoomCode] = useState('');
   const [joining, setJoining] = useState(false);
-
-  useEffect(() => {
-    try {
-      const n = localStorage?.getItem?.(STORAGE_NAME);
-      const c = localStorage?.getItem?.(STORAGE_COLOR);
-      if (n) setName(n);
-      if (c) setColor(c);
-    } catch { /* no storage available */ }
-  }, []);
 
   const persist = (nextName: string, nextColor: string) => {
     try {

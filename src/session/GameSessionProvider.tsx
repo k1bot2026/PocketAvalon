@@ -1,5 +1,6 @@
+/* eslint-disable react-refresh/only-export-components */
 import {
-  createContext, useCallback, useContext, useMemo, useRef, useState,
+  createContext, useCallback, useContext, useMemo, useState,
   type ReactNode,
 } from 'react';
 import type { GameState, PlayerId } from '@/engine/types';
@@ -27,26 +28,21 @@ export interface GameSessionProviderProps {
 
 export function GameSessionProvider(props: GameSessionProviderProps) {
   const [state, setState] = useState<GameState | null>(props.initialState ?? null);
-  const [privatePayload, setPrivate] = useState<PrivatePayload | null>(null);
+  const [privatePayload] = useState<PrivatePayload | null>(null);
   const [myPlayerId] = useState<PlayerId | null>(props.myPlayerId ?? null);
 
-  const hostRef = useRef<Host | null>(props.host ?? null);
-  const clientRef = useRef<Client | null>(props.client ?? null);
-  const isHost = hostRef.current != null;
+  const host = props.host ?? null;
+  const client = props.client ?? null;
+  const isHost = host != null;
 
   const dispatch = useCallback((action: ActionT) => {
-    if (hostRef.current) {
-      hostRef.current.applyLocalAction(action);
-      setState(hostRef.current.getState());
+    if (host) {
+      host.applyLocalAction(action);
+      setState(host.getState());
       return;
     }
-    clientRef.current?.dispatch(action);
-  }, []);
-
-  // Expose setters for external wiring (host.onStateChange, client.onState etc.)
-  // Not used in this scaffold test but kept for Phase 4+ integration.
-  void setState;
-  void setPrivate;
+    client?.dispatch(action);
+  }, [host, client]);
 
   const value = useMemo<GameSessionCtx>(
     () => ({ state, myPlayerId, privatePayload, dispatch, isHost }),

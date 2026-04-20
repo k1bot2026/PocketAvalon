@@ -9,44 +9,54 @@ interface BeforeInstallPromptEvent extends Event {
 
 const DISMISSED_KEY = 'pocketavalon:install-dismissed';
 
+type InitialState =
+  | { kind: 'hidden' }
+  | { kind: 'listening' }
+  | { kind: 'ios-hint' };
+
+function detectInitialState(): InitialState {
+  if (typeof window === 'undefined') return { kind: 'hidden' };
+  try {
+    if (localStorage?.getItem?.(DISMISSED_KEY) === '1') return { kind: 'hidden' };
+  } catch { /* no storage */ }
+  if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) {
+    return { kind: 'hidden' };
+  }
+  const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
+  const isIos = /iPhone|iPad|iPod/.test(ua) && !/CriOS|FxiOS/.test(ua);
+  if (isIos) return { kind: 'ios-hint' };
+  return { kind: 'listening' };
+}
+
 export function InstallPrompt() {
+  const [initial] = useState(detectInitialState);
   const [event, setEvent] = useState<BeforeInstallPromptEvent | null>(null);
-  const [iosHint, setIosHint] = useState(false);
+  const [dismissed, setDismissed] = useState(initial.kind === 'hidden');
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    try {
-      if (localStorage?.getItem?.(DISMISSED_KEY) === '1') return;
-    } catch { /* no storage */ }
-    if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return;
-
-    const ua = navigator.userAgent;
-    const isIos = /iPhone|iPad|iPod/.test(ua) && !/CriOS|FxiOS/.test(ua);
-    if (isIos) {
-      setIosHint(true);
-      return;
-    }
-
+    if (initial.kind !== 'listening') return;
     const handler = (e: Event) => {
       e.preventDefault();
       setEvent(e as BeforeInstallPromptEvent);
     };
     window.addEventListener('beforeinstallprompt', handler);
     return () => window.removeEventListener('beforeinstallprompt', handler);
-  }, []);
+  }, [initial.kind]);
 
   const dismiss = () => {
     try { localStorage?.setItem?.(DISMISSED_KEY, '1'); } catch { /* no storage */ }
     setEvent(null);
-    setIosHint(false);
+    setDismissed(true);
   };
 
-  if (!event && !iosHint) return null;
+  if (dismissed) return null;
+  const showIos = initial.kind === 'ios-hint';
+  if (!event && !showIos) return null;
 
   return (
     <div className="pa-install" role="region" aria-label="Install PocketAvalon">
       <div className="pa-install-text">
-        {iosHint
+        {showIos
           ? 'Tap Share, then "Add to Home Screen" for a fullscreen app experience.'
           : 'Install PocketAvalon for a fullscreen app experience.'}
       </div>

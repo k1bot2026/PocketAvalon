@@ -24,6 +24,10 @@ const IN_GAME_PHASES = new Set([
 export function SessionShell() {
   const { state, myPlayerId, privatePayload, dispatch, isHost } = useGameSession();
   const [ladyAllegiance, setLadyAllegiance] = useState<Allegiance | null>(null);
+  const requiredTeamSize = useMemo(
+    () => state ? (teamSizeTable(state.config.playerCount)[state.currentRound - 1] ?? 0) : 0,
+    [state],
+  );
 
   if (!state) {
     return (
@@ -40,10 +44,6 @@ export function SessionShell() {
   const showQuestTrack = IN_GAME_PHASES.has(state.phase);
 
   const currentQuest = state.quests.at(-1);
-  const requiredTeamSize = useMemo(
-    () => teamSizeTable(state.config.playerCount)[state.currentRound - 1] ?? 0,
-    [state.config.playerCount, state.currentRound],
-  );
 
   let body: React.ReactNode;
   switch (state.phase) {

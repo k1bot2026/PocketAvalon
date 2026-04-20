@@ -8,7 +8,7 @@ import { castQuestVote, tallyQuest, advanceAfterQuest } from '@/engine/quest';
 import { assassinate } from '@/engine/assassination';
 import { pickWithLady } from '@/engine/modules/lady';
 import { assignExcalibur } from '@/engine/modules/excalibur';
-import { useMagicToken } from '@/engine/modules/sorcerer';
+import { useMagicToken as spendMagicToken } from '@/engine/modules/sorcerer';
 import { drawLancelotCard, shouldDrawThisRound } from '@/engine/modules/lancelot';
 import { visibleOnBeat } from '@/engine/visibility';
 import type { ActionT, ClientMessageT, HostMessageT } from './protocol';
@@ -123,7 +123,7 @@ export function createHost(opts: HostOptions): Host {
           break;
         }
         case 'use-magic-token':
-          state = useMagicToken(state, action.playerId);
+          state = spendMagicToken(state, action.playerId);
           break;
         case 'assassinate':
           state = assassinate(state, action.playerId, action.targetId);
