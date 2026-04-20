@@ -75,11 +75,26 @@
   text-transform: uppercase;
 }
 
+.pa-team-vote-reveal-summary {
+  text-align: center;
+  font-family: var(--font-serif);
+  letter-spacing: 0.1em;
+  font-size: 0.95rem;
+  color: var(--color-ink-muted);
+  padding: var(--s-1) 0;
+}
+.pa-team-vote-reveal-summary[data-approved="true"] { color: var(--color-accent-hi); }
+.pa-team-vote-reveal-summary[data-approved="false"] { color: #E0A8A8; }
+
 .pa-team-vote-reveal {
   display: flex; flex-direction: column; gap: var(--s-1);
   overflow-y: auto;
   flex: 1;
   padding-bottom: var(--s-2);
+}
+.pa-team-vote-continue {
+  display: flex; flex-direction: column; gap: var(--s-1);
+  flex-shrink: 0;
 }
 .pa-team-vote-card {
   display: flex; align-items: center; gap: var(--s-2);

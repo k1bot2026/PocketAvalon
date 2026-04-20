@@ -100,7 +100,8 @@ export function createHost(opts: HostOptions): Host {
           break;
         case 'team-vote':
           state = castTeamVote(state, action.playerId, action.vote);
-          if (allPlayersVoted(state)) state = tallyTeamVote(state);
+          // Hold in TEAM_VOTE with all votes collected so the UI can display
+          // the reveal for a few seconds; resolve-continue triggers the tally.
           break;
         case 'quest-vote':
           state = castQuestVote(state, action.playerId, action.vote);
@@ -112,7 +113,9 @@ export function createHost(opts: HostOptions): Host {
           }
           break;
         case 'resolve-continue':
-          if (state.phase === 'QUEST_RESOLVED') {
+          if (state.phase === 'TEAM_VOTE' && allPlayersVoted(state)) {
+            state = tallyTeamVote(state);
+          } else if (state.phase === 'QUEST_RESOLVED') {
             if (state.config.modules.lancelot && shouldDrawThisRound(state.currentRound)) {
               state = drawLancelotCard(state);
             }

@@ -94,15 +94,15 @@ export function SessionShell() {
 
     case 'TEAM_VOTE': {
       const votes = currentQuest?.teamVotes ?? {};
-      const myVote = me ? votes[me.id] : undefined;
       body = (
         <TeamVote
           proposedTeam={currentQuest?.proposedTeam ?? []}
           players={state.players}
           totalVoters={state.players.length}
           votesCastCount={Object.keys(votes).length}
-          reveal={myVote && Object.keys(votes).length === state.players.length ? votes : undefined}
+          reveal={Object.keys(votes).length === state.players.length ? votes : undefined}
           onVote={(v) => dispatch({ type: 'team-vote', playerId: me?.id ?? '', vote: v })}
+          onContinue={() => dispatch({ type: 'resolve-continue', playerId: me?.id ?? '' })}
         />
       );
       break;
