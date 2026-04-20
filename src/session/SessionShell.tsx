@@ -9,7 +9,6 @@ import { QuestVote } from '@/ui/screens/QuestVote';
 import { Lady } from '@/ui/screens/Lady';
 import { Assassination } from '@/ui/screens/Assassination';
 import { Summary } from '@/ui/screens/Summary';
-import { ToastLayer } from '@/ui/primitives/Toast';
 import { DisconnectBanner } from '@/ui/primitives/DisconnectBanner';
 import { LeaderOverlay } from '@/ui/leader/LeaderOverlay';
 import { teamSizeTable } from '@/engine/config';
@@ -33,7 +32,6 @@ export function SessionShell() {
   if (!state) {
     return (
       <div className="pa-session-empty">
-        <ToastLayer />
         <div className="pa-session-empty-sigil" aria-hidden>✦</div>
         <div>Waiting for session…</div>
       </div>
@@ -182,7 +180,6 @@ export function SessionShell() {
 
   return (
     <div className="pa-session-shell" data-phase={state.phase}>
-      <ToastLayer />
       <DisconnectBanner
         players={state.players}
         phase={state.phase}

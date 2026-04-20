@@ -4,6 +4,7 @@ import { Lobby } from './ui/screens/Lobby';
 import { HostSession } from './session/HostSession';
 import { ClientSession } from './session/ClientSession';
 import { InstallPrompt } from './ui/primitives/InstallPrompt';
+import { ToastLayer } from './ui/primitives/Toast';
 import type { MeInfo } from './session/useHostRoom';
 
 type View =
@@ -28,6 +29,7 @@ export default function App() {
       {view.kind === 'client' && (
         <ClientSession me={view.me} roomCode={view.roomCode} onLeave={() => setView({ kind: 'lobby' })} />
       )}
+      <ToastLayer />
       <InstallPrompt />
     </ToastProvider>
   );
