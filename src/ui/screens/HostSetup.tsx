@@ -6,6 +6,7 @@ import './HostSetup.css';
 
 export interface HostSetupProps {
   onStart: (config: GameConfig) => void;
+  onBack?: () => void;
 }
 
 const DEFAULT_CFG: GameConfig = {
@@ -15,7 +16,7 @@ const DEFAULT_CFG: GameConfig = {
   narration: { tts: true, language: 'en', beatTimerSeconds: 6, revealTimerSeconds: 10, hapticsOnly: false },
 };
 
-export function HostSetup({ onStart }: HostSetupProps) {
+export function HostSetup({ onStart, onBack }: HostSetupProps) {
   const [cfg, setCfg] = useState<GameConfig>(DEFAULT_CFG);
   const result = useMemo(() => validateConfig(cfg), [cfg]);
   const split = goodEvilSplit(cfg.playerCount);
@@ -30,70 +31,81 @@ export function HostSetup({ onStart }: HostSetupProps) {
 
   return (
     <div className="pa-hostsetup">
-      <h1>Host a Game</h1>
+      <header className="pa-hostsetup-top">
+        {onBack && (
+          <button className="pa-backlink" onClick={onBack} aria-label="Back to lobby">← Lobby</button>
+        )}
+        <h1>Host a Game</h1>
+      </header>
 
-      <section className="pa-section">
-        <h2>Players</h2>
-        <div className="pa-stepper">
-          <Button variant="ghost" size="md" disabled={cfg.playerCount <= 5}
-            onClick={() => setCount(Math.max(5, cfg.playerCount - 1) as GameConfig['playerCount'])}>−</Button>
-          <div className="pa-stepper-value">{cfg.playerCount}</div>
-          <Button variant="ghost" size="md" disabled={cfg.playerCount >= 10}
-            onClick={() => setCount(Math.min(10, cfg.playerCount + 1) as GameConfig['playerCount'])}>+</Button>
-        </div>
-        <div className="pa-split">Good {split.good} · Evil {split.evil}</div>
-      </section>
+      <div className="pa-hostsetup-body">
+        <section className="pa-section">
+          <h2>Players</h2>
+          <div className="pa-stepper">
+            <Button variant="ghost" size="md" disabled={cfg.playerCount <= 5}
+              onClick={() => setCount(Math.max(5, cfg.playerCount - 1) as GameConfig['playerCount'])}>−</Button>
+            <div className="pa-stepper-value">{cfg.playerCount}</div>
+            <Button variant="ghost" size="md" disabled={cfg.playerCount >= 10}
+              onClick={() => setCount(Math.min(10, cfg.playerCount + 1) as GameConfig['playerCount'])}>+</Button>
+          </div>
+          <div className="pa-split">
+            <span className="pa-split-good">● Good {split.good}</span>
+            <span className="pa-split-sep">·</span>
+            <span className="pa-split-evil">● Evil {split.evil}</span>
+          </div>
+        </section>
 
-      <section className="pa-section">
-        <h2>Roles</h2>
-        {(['merlin', 'percival', 'assassin', 'morgana', 'mordred', 'oberon'] as const).map(role => (
-          <label key={role} className="pa-toggle">
-            <input type="checkbox" checked={cfg.roles[role]} onChange={() => toggleRole(role)} />
-            <span>{label(role)}</span>
+        <section className="pa-section">
+          <h2>Roles</h2>
+          {(['merlin', 'percival', 'assassin', 'morgana', 'mordred', 'oberon'] as const).map(role => (
+            <label key={role} className="pa-toggle">
+              <input type="checkbox" checked={cfg.roles[role]} onChange={() => toggleRole(role)} />
+              <span>{label(role)}</span>
+            </label>
+          ))}
+        </section>
+
+        <section className="pa-section">
+          <h2>Modules</h2>
+          {(['ladyOfTheLake', 'excalibur', 'sorcerer', 'lancelot'] as const).map(mod => (
+            <label key={mod} className="pa-toggle">
+              <input type="checkbox" checked={cfg.modules[mod]} onChange={() => toggleModule(mod)} />
+              <span>{label(mod)}</span>
+            </label>
+          ))}
+        </section>
+
+        <section className="pa-section">
+          <h2>Narration</h2>
+          <label className="pa-toggle">
+            <input type="checkbox" checked={cfg.narration.tts} onChange={toggleTts} />
+            <span>Text-to-speech narration</span>
           </label>
-        ))}
-      </section>
-
-      <section className="pa-section">
-        <h2>Modules</h2>
-        {(['ladyOfTheLake', 'excalibur', 'sorcerer', 'lancelot'] as const).map(mod => (
-          <label key={mod} className="pa-toggle">
-            <input type="checkbox" checked={cfg.modules[mod]} onChange={() => toggleModule(mod)} />
-            <span>{label(mod)}</span>
+          <label className="pa-toggle">
+            <input type="checkbox" checked={cfg.narration.hapticsOnly} onChange={toggleHapticsOnly} />
+            <span>Haptics only (silent mode)</span>
           </label>
-        ))}
-      </section>
+          <label className="pa-slider">
+            <span>Beat timer: {cfg.narration.beatTimerSeconds}s</span>
+            <input type="range" min={3} max={15} value={cfg.narration.beatTimerSeconds} onChange={(e) => setBeatTimer(Number(e.target.value))} />
+          </label>
+          <label className="pa-slider">
+            <span>Reveal timer: {cfg.narration.revealTimerSeconds}s</span>
+            <input type="range" min={5} max={20} value={cfg.narration.revealTimerSeconds} onChange={(e) => setRevealTimer(Number(e.target.value))} />
+          </label>
+        </section>
 
-      <section className="pa-section">
-        <h2>Narration</h2>
-        <label className="pa-toggle">
-          <input type="checkbox" checked={cfg.narration.tts} onChange={toggleTts} />
-          <span>Text-to-speech narration</span>
-        </label>
-        <label className="pa-toggle">
-          <input type="checkbox" checked={cfg.narration.hapticsOnly} onChange={toggleHapticsOnly} />
-          <span>Haptics only (silent mode)</span>
-        </label>
-        <label className="pa-slider">
-          <span>Beat timer: {cfg.narration.beatTimerSeconds}s</span>
-          <input type="range" min={3} max={15} value={cfg.narration.beatTimerSeconds} onChange={(e) => setBeatTimer(Number(e.target.value))} />
-        </label>
-        <label className="pa-slider">
-          <span>Reveal timer: {cfg.narration.revealTimerSeconds}s</span>
-          <input type="range" min={5} max={20} value={cfg.narration.revealTimerSeconds} onChange={(e) => setRevealTimer(Number(e.target.value))} />
-        </label>
-      </section>
+        {!result.ok && (
+          <div className="pa-warnings" role="alert">
+            <strong>Config issues</strong>
+            <ul>
+              {result.reasons.map((r, i) => <li key={i}>{r}</li>)}
+            </ul>
+          </div>
+        )}
+      </div>
 
-      {!result.ok && (
-        <div className="pa-warnings" role="alert">
-          <strong>Config issues</strong>
-          <ul>
-            {result.reasons.map((r, i) => <li key={i}>{r}</li>)}
-          </ul>
-        </div>
-      )}
-
-      <div className="pa-actions">
+      <div className="pa-hostsetup-footer">
         <Button disabled={!result.ok} onClick={() => onStart(cfg)}>Start Game</Button>
       </div>
     </div>

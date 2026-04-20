@@ -13,13 +13,14 @@ export function ClientSession({ me, roomCode, onLeave }: ClientSessionProps) {
   const room = useClientRoom(me, roomCode);
 
   if (!room.state) {
-    void onLeave;
     return (
       <Waiting
         roomCode={roomCode}
-        players={[me]}
-        targetCount={5}
+        players={room.connected ? [me] : []}
+        targetCount={0}
         isHost={false}
+        connecting={!room.connected}
+        onLeave={onLeave}
       />
     );
   }

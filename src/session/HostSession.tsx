@@ -16,8 +16,7 @@ export function HostSession({ me, onLeave }: HostSessionProps) {
   const [config, setConfig] = useState<GameConfig | null>(null);
 
   if (!config) {
-    void onLeave; // future: wire a Back button
-    return <HostSetup onStart={setConfig} />;
+    return <HostSetup onStart={setConfig} onBack={onLeave} />;
   }
 
   if (!room.state) {
@@ -31,6 +30,7 @@ export function HostSession({ me, onLeave }: HostSessionProps) {
           try { room.startGame(config); }
           catch (e) { console.warn('start failed', e); }
         }}
+        onLeave={onLeave}
       />
     );
   }

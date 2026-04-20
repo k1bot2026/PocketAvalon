@@ -15,6 +15,20 @@ const NAMES: Record<Role, string> = {
   'lancelot-evil': 'Evil Lancelot',
 };
 
+const GLYPHS: Record<Role, string> = {
+  merlin: '✦',
+  percival: '☆',
+  'loyal-servant': '⚜',
+  assassin: '✦',
+  morgana: '☾',
+  mordred: '♆',
+  oberon: '◈',
+  minion: '☗',
+  sorcerer: '✶',
+  'lancelot-good': '⚔',
+  'lancelot-evil': '⚔',
+};
+
 const DESCRIPTIONS: Record<Role, string> = {
   merlin: 'You know the agents of evil — but they have a mind to kill you. Whisper the truth to the loyal, but not loud enough for the shadows to hear.',
   percival: 'You see two figures of power; one is Merlin, the other is Morgana. You must guess who to trust.',
@@ -50,6 +64,7 @@ export function RoleCard({ role }: RoleCardProps) {
 
   return (
     <div className="pa-role-card" data-allegiance={isEvil ? 'evil' : 'good'}>
+      <div className="pa-role-glyph" aria-hidden>{GLYPHS[role]}</div>
       <div className="pa-role-name">{NAMES[role]}</div>
       <div className="pa-role-description">{DESCRIPTIONS[role]}</div>
       <div className="pa-role-visibility">{VISIBILITY[role]}</div>
