@@ -149,9 +149,27 @@ export function useHostRoom(hostPlayer: MeInfo, initialRoomCode?: string): HostR
 
   // Bot driver: after every state change, if there is a bot action to dispatch,
   // dispatch it on a small timer so the UI gets to render each step.
+  // ROLE_ASSIGNMENT is special: the host's confirmations set is internal so
+  // confirm-role-reveal doesn't produce a visible state change; we blast all
+  // bot confirms in one staggered loop instead of polling per state update.
   useEffect(() => {
     if (!state) return;
-    if (!roster.some(p => isBot(p.id))) return;
+    const bots = roster.filter(p => isBot(p.id));
+    if (bots.length === 0) return;
+
+    if (state.phase === 'ROLE_ASSIGNMENT') {
+      const timers: number[] = [];
+      bots.forEach((bot, i) => {
+        timers.push(window.setTimeout(() => {
+          const host = hostRef.current;
+          if (!host) return;
+          host.applyLocalAction({ type: 'confirm-role-reveal', playerId: bot.id });
+          setState(host.getState());
+        }, 250 + i * 180));
+      });
+      return () => timers.forEach(clearTimeout);
+    }
+
     const next = nextBotAction(state, hostPlayer.id);
     if (!next) return;
     const h = setTimeout(() => {
