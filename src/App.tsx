@@ -1,3 +1,10 @@
+import { GameSessionProvider } from './session/GameSessionProvider';
+import { SessionShell } from './session/SessionShell';
+
 export default function App() {
-  return <div>PocketAvalon boot</div>;
+  return (
+    <GameSessionProvider>
+      <SessionShell />
+    </GameSessionProvider>
+  );
 }
