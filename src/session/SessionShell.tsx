@@ -11,6 +11,7 @@ import { Assassination } from '@/ui/screens/Assassination';
 import { Summary } from '@/ui/screens/Summary';
 import { DisconnectBanner } from '@/ui/primitives/DisconnectBanner';
 import { LeaderOverlay } from '@/ui/leader/LeaderOverlay';
+import { ViewRoleBadge } from '@/ui/role/ViewRoleBadge';
 import { teamSizeTable } from '@/engine/config';
 import { allegianceOf } from '@/engine/roles';
 import './SessionShell.css';
@@ -63,6 +64,7 @@ export function SessionShell() {
       const visibility = privatePayload?.observations.find(o => o.beat === beat)?.playerIds ?? [];
       body = (
         <Night
+          key={`${beat}-${state.nightBeatIndex}`}
           beat={beat}
           beatTimerSeconds={state.config.narration.beatTimerSeconds}
           revealTimerSeconds={state.config.narration.revealTimerSeconds}
@@ -178,6 +180,9 @@ export function SessionShell() {
     }
   }
 
+  const showRoleBadge =
+    !!me && state.phase !== 'WAITING' && state.phase !== 'ROLE_ASSIGNMENT' && state.phase !== 'GAME_OVER';
+
   return (
     <div className="pa-session-shell" data-phase={state.phase}>
       <DisconnectBanner
@@ -188,6 +193,7 @@ export function SessionShell() {
       />
       {showQuestTrack && <QuestTrack state={state} />}
       {body}
+      {showRoleBadge && me && <ViewRoleBadge role={me.role} />}
       <LeaderOverlay
         isLeader={isLeader}
         phase={state.phase}

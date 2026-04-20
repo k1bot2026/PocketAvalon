@@ -26,6 +26,44 @@ const REVEAL_BEATS = new Set<NightBeat>([
   'NIGHT_LANCELOT_WAKE',
 ]);
 
+const BEAT_GLYPH: Record<NightBeat, string> = {
+  NIGHT_ALL_CLOSE: '☾',
+  NIGHT_EVIL_WAKE: '☠',
+  NIGHT_EVIL_IDENTIFY: '☠',
+  NIGHT_EVIL_SLEEP: '☠',
+  NIGHT_THUMBS_UP: '☝',
+  NIGHT_MERLIN_WAKE: '✧',
+  NIGHT_THUMBS_DOWN: '☟',
+  NIGHT_MERLIN_SLEEP: '✧',
+  NIGHT_PERCIVAL_CANDIDATES: '☆',
+  NIGHT_PERCIVAL_WAKE: '☆',
+  NIGHT_PERCIVAL_SLEEP: '☆',
+  NIGHT_SORCERER_WAKE: '✶',
+  NIGHT_SORCERER_SLEEP: '✶',
+  NIGHT_LANCELOT_WAKE: '⚔',
+  NIGHT_LANCELOT_SLEEP: '⚔',
+  NIGHT_ALL_WAKE: '☀',
+};
+
+const BEAT_TITLE: Record<NightBeat, string> = {
+  NIGHT_ALL_CLOSE: 'Eyes close',
+  NIGHT_EVIL_WAKE: 'Evil wakes',
+  NIGHT_EVIL_IDENTIFY: 'Evil regards itself',
+  NIGHT_EVIL_SLEEP: 'Evil sleeps',
+  NIGHT_THUMBS_UP: 'Minions raise a thumb',
+  NIGHT_MERLIN_WAKE: 'Merlin wakes',
+  NIGHT_THUMBS_DOWN: 'Minions lower their thumbs',
+  NIGHT_MERLIN_SLEEP: 'Merlin sleeps',
+  NIGHT_PERCIVAL_CANDIDATES: 'Merlin and Morgana reveal themselves',
+  NIGHT_PERCIVAL_WAKE: 'Percival wakes',
+  NIGHT_PERCIVAL_SLEEP: 'Percival sleeps',
+  NIGHT_SORCERER_WAKE: 'The Sorcerer wakes',
+  NIGHT_SORCERER_SLEEP: 'The Sorcerer sleeps',
+  NIGHT_LANCELOT_WAKE: 'The Lancelots acknowledge',
+  NIGHT_LANCELOT_SLEEP: 'The Lancelots sleep',
+  NIGHT_ALL_WAKE: 'Dawn breaks',
+};
+
 export function Night({
   beat, beatTimerSeconds, revealTimerSeconds,
   ttsEnabled, hapticsOnly,
@@ -47,10 +85,21 @@ export function Night({
   }, [beat, hapticsOnly, speak, cancel]);
 
   const visibleSet = new Set(visiblePlayerIds);
+  const isReveal = REVEAL_BEATS.has(beat);
+  const progress = remaining / (durationSeconds * 1000);
 
   return (
-    <div className="pa-night">
-      <div className="pa-night-beat">{beat.replace(/_/g, ' ')}</div>
+    <div className="pa-night" data-reveal={isReveal}>
+      <div className="pa-night-embers" aria-hidden>
+        <div className="pa-night-ember" style={{ '--delay': '0s' } as React.CSSProperties} />
+        <div className="pa-night-ember" style={{ '--delay': '2s' } as React.CSSProperties} />
+        <div className="pa-night-ember" style={{ '--delay': '4s' } as React.CSSProperties} />
+        <div className="pa-night-ember" style={{ '--delay': '6s' } as React.CSSProperties} />
+        <div className="pa-night-ember" style={{ '--delay': '8s' } as React.CSSProperties} />
+      </div>
+
+      <div className="pa-night-glyph" aria-hidden>{BEAT_GLYPH[beat]}</div>
+      <div className="pa-night-beat">{BEAT_TITLE[beat]}</div>
       <div className="pa-night-script">{NIGHT_SCRIPT[beat]}</div>
 
       {visiblePlayerIds.length > 0 && (
@@ -67,8 +116,8 @@ export function Night({
         </div>
       )}
 
-      <div className="pa-night-timer">
-        <div className="pa-night-timer-bar" style={{ width: `${(remaining / (durationSeconds * 1000)) * 100}%` }} />
+      <div className="pa-night-timer" aria-label={`${Math.ceil(remaining / 1000)} seconds remaining`}>
+        <div className="pa-night-timer-bar" style={{ width: `${progress * 100}%` }} />
         <div className="pa-night-timer-seconds">{Math.ceil(remaining / 1000)}s</div>
       </div>
 

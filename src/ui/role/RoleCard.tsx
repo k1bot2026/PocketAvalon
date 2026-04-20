@@ -16,10 +16,10 @@ const NAMES: Record<Role, string> = {
 };
 
 const GLYPHS: Record<Role, string> = {
-  merlin: '✦',
+  merlin: '✧',
   percival: '☆',
   'loyal-servant': '⚜',
-  assassin: '✦',
+  assassin: '☠',
   morgana: '☾',
   mordred: '♆',
   oberon: '◈',

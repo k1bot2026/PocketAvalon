@@ -1,0 +1,36 @@
+.pa-view-role-badge {
+  position: fixed;
+  top: calc(var(--s-3) + env(safe-area-inset-top, 0));
+  right: calc(var(--s-3) + env(safe-area-inset-right, 0));
+  display: flex; align-items: center; gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  background: rgba(18, 38, 64, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--color-accent-lo);
+  border-radius: var(--r-md);
+  color: var(--color-ink);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  z-index: 40;
+  box-shadow: var(--shadow-card);
+  transition: transform var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.pa-view-role-badge:active { transform: scale(0.96); }
+.pa-view-role-badge:hover { border-color: var(--color-accent); }
+.pa-view-role-icon { font-size: 1rem; line-height: 1; }
+.pa-view-role-label { font-family: var(--font-serif); }
+
+.pa-view-role-cover {
+  text-align: center;
+  padding: var(--s-3) 0 var(--s-2);
+  display: flex; flex-direction: column; gap: var(--s-3);
+}
+.pa-view-role-cover p {
+  color: var(--color-ink-muted);
+  font-style: italic;
+  margin: 0 0 var(--s-2);
+}
+.pa-view-role-body {
+  display: flex; flex-direction: column; gap: var(--s-4);
+}
