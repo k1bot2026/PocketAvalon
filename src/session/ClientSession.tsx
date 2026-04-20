@@ -1,0 +1,38 @@
+import { Waiting } from '@/ui/screens/Waiting';
+import { GameSessionProvider } from './GameSessionProvider';
+import { SessionShell } from './SessionShell';
+import { useClientRoom, type MeInfo } from './useClientRoom';
+
+export interface ClientSessionProps {
+  me: MeInfo;
+  roomCode: string;
+  onLeave: () => void;
+}
+
+export function ClientSession({ me, roomCode, onLeave }: ClientSessionProps) {
+  const room = useClientRoom(me, roomCode);
+
+  if (!room.state) {
+    void onLeave;
+    return (
+      <Waiting
+        roomCode={roomCode}
+        players={[me]}
+        targetCount={5}
+        isHost={false}
+      />
+    );
+  }
+
+  return (
+    <GameSessionProvider
+      state={room.state}
+      myPlayerId={me.id}
+      privatePayload={room.privatePayload}
+      dispatch={room.dispatch}
+      isHost={false}
+    >
+      <SessionShell />
+    </GameSessionProvider>
+  );
+}
