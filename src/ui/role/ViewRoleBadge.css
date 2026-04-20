@@ -1,25 +1,23 @@
 .pa-view-role-badge {
   position: fixed;
-  top: calc(var(--s-3) + env(safe-area-inset-top, 0));
-  right: calc(var(--s-3) + env(safe-area-inset-right, 0));
-  display: flex; align-items: center; gap: var(--s-2);
-  padding: var(--s-2) var(--s-3);
-  background: rgba(18, 38, 64, 0.88);
+  left: calc(var(--s-3) + env(safe-area-inset-left, 0));
+  bottom: calc(var(--s-4) + env(safe-area-inset-bottom, 0));
+  width: 48px; height: 48px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(18, 38, 64, 0.92);
   backdrop-filter: blur(8px);
   border: 1px solid var(--color-accent-lo);
-  border-radius: var(--r-md);
-  color: var(--color-ink);
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  z-index: 40;
+  border-radius: 50%;
+  color: var(--color-accent-hi);
+  font-size: 1.4rem;
+  line-height: 1;
+  z-index: 50;
   box-shadow: var(--shadow-card);
-  transition: transform var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+  transition: transform var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
 }
-.pa-view-role-badge:active { transform: scale(0.96); }
-.pa-view-role-badge:hover { border-color: var(--color-accent); }
-.pa-view-role-icon { font-size: 1rem; line-height: 1; }
-.pa-view-role-label { font-family: var(--font-serif); }
+.pa-view-role-badge:active { transform: scale(0.94); }
+.pa-view-role-badge:hover { border-color: var(--color-accent); background: rgba(26, 50, 84, 0.95); }
+.pa-view-role-icon { pointer-events: none; }
 
 .pa-view-role-cover {
   text-align: center;

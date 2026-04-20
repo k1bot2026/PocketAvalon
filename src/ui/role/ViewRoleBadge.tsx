@@ -26,8 +26,7 @@ export function ViewRoleBadge({ role }: ViewRoleBadgeProps) {
         aria-label="View my role"
         title="View your role"
       >
-        <span className="pa-view-role-icon" aria-hidden>👁</span>
-        <span className="pa-view-role-label">Role</span>
+        <span className="pa-view-role-icon" aria-hidden>☰</span>
       </button>
 
       <Sheet open={open} onClose={handleClose} title="Your role">
