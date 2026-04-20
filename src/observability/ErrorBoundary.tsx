@@ -20,7 +20,7 @@ export class ErrorBoundary extends Component<Props, State> {
     if (!this.state.hasError) return this.props.children;
     return (
       <div className="error-boundary">
-        <div className="error-boundary__card">
+        <div className="error-boundary__card" role="alert">
           <h1>Oeps.</h1>
           <p>Er ging iets mis. Laad de pagina opnieuw om verder te gaan.</p>
           <button onClick={() => window.location.reload()}>Ververs</button>
