@@ -17,3 +17,5 @@ export interface DeployOptions {
 }
 
 export function deploy(opts: DeployOptions): Promise<void>;
+
+export function walk(dir: string, base?: string): string[];

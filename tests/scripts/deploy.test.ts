@@ -1,5 +1,8 @@
-import { describe, it, expect } from 'vitest';
-import { loadDeployConfig } from '../../scripts/deploy.mjs';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import { loadDeployConfig, walk } from '../../scripts/deploy.mjs';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 describe('loadDeployConfig', () => {
   it('reads Strato credentials from env', () => {
@@ -81,5 +84,50 @@ describe('loadDeployConfig robustness', () => {
     expect(cfg.user).toBe('u');
     expect(cfg.password).toBe('p');
     expect(cfg.remotePath).toBe('/avalon/');
+  });
+
+  it('refuses STRATO_REMOTE_PATH=/ (would wipe webspace root)', () => {
+    const env = {
+      STRATO_HOST: 'h',
+      STRATO_USER: 'u',
+      STRATO_PASSWORD: 'p',
+      STRATO_REMOTE_PATH: '/',
+    };
+    expect(() => loadDeployConfig(env as unknown as NodeJS.ProcessEnv)).toThrow(/subdirectory/);
+  });
+});
+
+describe('walk', () => {
+  let dir: string;
+
+  beforeEach(() => {
+    dir = mkdtempSync(join(tmpdir(), 'deploy-walk-'));
+  });
+
+  afterEach(() => {
+    rmSync(dir, { recursive: true, force: true });
+  });
+
+  it('returns empty array for empty dir', () => {
+    expect(walk(dir)).toEqual([]);
+  });
+
+  it('returns files at root', () => {
+    writeFileSync(join(dir, 'a.txt'), 'a');
+    writeFileSync(join(dir, 'b.js'), 'b');
+    expect(walk(dir).sort()).toEqual(['a.txt', 'b.js']);
+  });
+
+  it('returns nested files with posix separators', () => {
+    mkdirSync(join(dir, 'sub', 'inner'), { recursive: true });
+    writeFileSync(join(dir, 'sub', 'inner', 'deep.js'), 'x');
+    expect(walk(dir)).toEqual(['sub/inner/deep.js']);
+  });
+
+  it('skips .DS_Store and Thumbs.db', () => {
+    writeFileSync(join(dir, '.DS_Store'), 'mac');
+    writeFileSync(join(dir, 'Thumbs.db'), 'win');
+    writeFileSync(join(dir, 'real.js'), 'x');
+    expect(walk(dir)).toEqual(['real.js']);
   });
 });

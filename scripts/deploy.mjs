@@ -2,7 +2,7 @@
 import SftpClient from 'ssh2-sftp-client';
 import { readFileSync, statSync, readdirSync } from 'node:fs';
 import { join, relative, posix, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export function loadDeployConfig(env = process.env) {
   const host = env.STRATO_HOST?.trim();
@@ -31,6 +31,10 @@ export function loadDeployConfig(env = process.env) {
     throw new Error(`Missing deploy env vars: ${missing.join(', ')}`);
   }
 
+  if (remotePath === '/' || remotePath === '') {
+    throw new Error('STRATO_REMOTE_PATH must be a subdirectory, not the webspace root');
+  }
+
   return {
     host,
     port,
@@ -41,9 +45,12 @@ export function loadDeployConfig(env = process.env) {
   };
 }
 
-function walk(dir, base = dir) {
+const IGNORE_FILES = new Set(['.DS_Store', 'Thumbs.db']);
+
+export function walk(dir, base = dir) {
   const out = [];
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (IGNORE_FILES.has(entry.name)) continue;
     const full = join(dir, entry.name);
     if (entry.isDirectory()) out.push(...walk(full, base));
     else if (entry.isFile()) out.push(relative(base, full).split(/[\\/]/).join('/'));
@@ -67,6 +74,8 @@ async function collectRemote(sftp, base, prefix = '') {
   return out;
 }
 
+const ENTRY_FILES = ['index.html', 'sw.js', 'registerSW.js'];
+
 export async function deploy({ distDir, config, logger = console }) {
   const sftp = new SftpClient();
 
@@ -85,9 +94,30 @@ export async function deploy({ distDir, config, logger = console }) {
     await ensureRemoteDir(sftp, config.remotePath);
 
     const localFiles = walk(distDir);
+    const localSet = new Set(localFiles);
+
+    if (localFiles.length === 0) {
+      throw new Error('[deploy] refusing to deploy: walk() returned 0 files — is dist/ empty?');
+    }
+    if (!localSet.has('index.html')) {
+      throw new Error('[deploy] refusing to deploy: dist/index.html missing — build produced unexpected output');
+    }
+
     logger.log(`[deploy] uploading ${localFiles.length} files → ${config.remotePath}`);
 
-    for (const rel of localFiles) {
+    const entryFiles = localFiles.filter(f => ENTRY_FILES.includes(f));
+    const otherFiles = localFiles.filter(f => !ENTRY_FILES.includes(f));
+
+    for (const rel of otherFiles) {
+      const local = join(distDir, rel);
+      const remote = posix.join(config.remotePath, rel);
+      await ensureRemoteDir(sftp, posix.dirname(remote));
+      await sftp.fastPut(local, remote);
+    }
+
+    // Upload entry files LAST — if mid-deploy fails, the old index.html still
+    // references old (still-present) assets, so the site stays working.
+    for (const rel of entryFiles) {
       const local = join(distDir, rel);
       const remote = posix.join(config.remotePath, rel);
       await ensureRemoteDir(sftp, posix.dirname(remote));
@@ -95,7 +125,6 @@ export async function deploy({ distDir, config, logger = console }) {
     }
 
     // Remove remote files not present locally (garbage collect old build output)
-    const localSet = new Set(localFiles);
     const remoteAll = await collectRemote(sftp, config.remotePath);
     for (const rel of remoteAll) {
       if (localSet.has(rel)) continue;
@@ -111,7 +140,7 @@ export async function deploy({ distDir, config, logger = console }) {
 }
 
 // CLI entrypoint — runs when invoked as `node scripts/deploy.mjs`
-if (import.meta.url.startsWith('file://') && import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   await import('dotenv/config');
   const projectRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
   const distDir = join(projectRoot, 'dist');
