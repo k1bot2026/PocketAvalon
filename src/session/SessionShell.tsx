@@ -23,7 +23,7 @@ const IN_GAME_PHASES = new Set([
 ]);
 
 export function SessionShell() {
-  const { state, myPlayerId, privatePayload, dispatch, isHost } = useGameSession();
+  const { state, myPlayerId, privatePayload, dispatch, isHost, onPlayAgain } = useGameSession();
   const [ladyAllegiance, setLadyAllegiance] = useState<Allegiance | null>(null);
   const requiredTeamSize = useMemo(
     () => state ? (teamSizeTable(state.config.playerCount)[state.currentRound - 1] ?? 0) : 0,
@@ -129,17 +129,25 @@ export function SessionShell() {
     case 'QUEST_RESOLVED': {
       const fails = currentQuest?.failCount ?? 0;
       const result = currentQuest?.result ?? 'success';
+      const canUseMagic =
+        !!me &&
+        state.config.modules.sorcerer &&
+        me.role === 'sorcerer' &&
+        !!currentQuest?.proposedTeam.includes(me.id) &&
+        !state.magicTokenUsed;
       body = (
         <QuestVote
-          key={`resolved-${state.currentRound}`}
+          key={`resolved-${state.currentRound}-${state.magicTokenUsed ? '1' : '0'}`}
           canFail={false}
           teamSize={currentQuest?.proposedTeam.length ?? 0}
           votesCastCount={currentQuest?.proposedTeam.length ?? 0}
           failCount={fails}
           result={result}
           questNumber={state.currentRound}
+          canUseMagicToken={canUseMagic}
           onVote={() => {}}
           onContinue={() => dispatch({ type: 'resolve-continue', playerId: me?.id ?? '' })}
+          onUseMagicToken={() => dispatch({ type: 'use-magic-token', playerId: me?.id ?? '' })}
         />
       );
       break;
@@ -180,7 +188,7 @@ export function SessionShell() {
 
     case 'GAME_OVER': {
       const reason = deriveReason(state);
-      body = <Summary state={state} reason={reason} />;
+      body = <Summary state={state} reason={reason} onPlayAgain={isHost ? onPlayAgain : undefined} />;
       break;
     }
   }

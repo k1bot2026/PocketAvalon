@@ -44,6 +44,10 @@ export function HostSession({ me, onLeave }: HostSessionProps) {
       privatePayload={room.privatePayload}
       dispatch={room.dispatch}
       isHost={true}
+      onPlayAgain={() => {
+        room.resetGame();
+        setConfig(null);
+      }}
     >
       <SessionShell />
     </GameSessionProvider>

@@ -23,6 +23,8 @@ export interface HostRoom {
   addBot: () => void;
   /** Dev: fill the roster to targetCount with bots. */
   fillBots: (targetCount: number) => void;
+  /** Reset a finished game back to setup, preserving the roster + room. */
+  resetGame: () => void;
   leave: () => void;
 }
 
@@ -147,6 +149,14 @@ export function useHostRoom(hostPlayer: MeInfo, initialRoomCode?: string): HostR
     });
   };
 
+  /** Reset the game so the host can configure and start a new one with the same roster. */
+  const resetGame = () => {
+    hostRef.current = null;
+    setState(null);
+    setPrivate(null);
+    setLastRejection(null);
+  };
+
   // Bot driver: after every state change, if there is a bot action to dispatch,
   // dispatch it on a small timer so the UI gets to render each step.
   // ROLE_ASSIGNMENT is special: the host's confirmations set is internal so
@@ -188,7 +198,7 @@ export function useHostRoom(hostPlayer: MeInfo, initialRoomCode?: string): HostR
   };
 
   return useMemo(
-    () => ({ roomCode, selfId, roster, state, privatePayload, lastRejection, startGame, dispatch, addBot, fillBots, leave }),
+    () => ({ roomCode, selfId, roster, state, privatePayload, lastRejection, startGame, dispatch, addBot, fillBots, resetGame, leave }),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- startGame/dispatch/leave captured by closure
     [roomCode, selfId, roster, state, privatePayload, lastRejection],
   );

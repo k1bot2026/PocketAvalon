@@ -10,6 +10,7 @@ export interface GameSessionCtx {
   privatePayload: PrivatePayload | null;
   dispatch: (action: ActionT) => void;
   isHost: boolean;
+  onPlayAgain?: () => void;
 }
 
 const Ctx = createContext<GameSessionCtx | null>(null);
@@ -21,14 +22,15 @@ export interface GameSessionProviderProps {
   privatePayload: PrivatePayload | null;
   dispatch: (action: ActionT) => void;
   isHost: boolean;
+  onPlayAgain?: () => void;
 }
 
 export function GameSessionProvider({
-  children, state, myPlayerId, privatePayload, dispatch, isHost,
+  children, state, myPlayerId, privatePayload, dispatch, isHost, onPlayAgain,
 }: GameSessionProviderProps) {
   const value = useMemo<GameSessionCtx>(
-    () => ({ state, myPlayerId, privatePayload, dispatch, isHost }),
-    [state, myPlayerId, privatePayload, dispatch, isHost],
+    () => ({ state, myPlayerId, privatePayload, dispatch, isHost, onPlayAgain }),
+    [state, myPlayerId, privatePayload, dispatch, isHost, onPlayAgain],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

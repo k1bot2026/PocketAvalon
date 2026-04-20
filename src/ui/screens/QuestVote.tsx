@@ -11,8 +11,10 @@ export interface QuestVoteProps {
   failCount?: number;
   result?: QuestResult;
   questNumber?: number;
+  canUseMagicToken?: boolean;
   onVote: (vote: 'success' | 'fail') => void;
   onContinue?: () => void;
+  onUseMagicToken?: () => void;
 }
 
 const AUTO_CONTINUE_MS = 5000;
@@ -20,7 +22,8 @@ const AUTO_CONTINUE_MS = 5000;
 export function QuestVote({
   canFail, teamSize, votesCastCount,
   failCount, result, questNumber,
-  onVote, onContinue,
+  canUseMagicToken,
+  onVote, onContinue, onUseMagicToken,
 }: QuestVoteProps) {
   const [myVote, setMyVote] = useState<'success' | 'fail' | null>(null);
   const [autoCountdown, setAutoCountdown] = useState(Math.ceil(AUTO_CONTINUE_MS / 1000));
@@ -61,6 +64,12 @@ export function QuestVote({
               : `${failCount} fail vote${failCount > 1 ? 's' : ''} cast.`}
           </div>
           <div className="pa-quest-reveal-identity">Identities remain hidden.</div>
+          {canUseMagicToken && onUseMagicToken && (
+            <div className="pa-quest-magic-token">
+              <div className="pa-quest-magic-label">✶ You hold the Sorcerer's magic token</div>
+              <Button variant="danger" onClick={onUseMagicToken}>Reverse this quest</Button>
+            </div>
+          )}
           {onContinue && (
             <div className="pa-quest-reveal-continue">
               <Button onClick={onContinue}>Continue</Button>
