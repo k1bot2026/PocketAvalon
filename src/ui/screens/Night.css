@@ -1,0 +1,70 @@
+.pa-night {
+  display: flex; flex-direction: column; gap: var(--s-5);
+  padding: var(--s-6) var(--s-4) calc(var(--s-5) + env(safe-area-inset-bottom, 0));
+  max-width: 480px; margin: 0 auto;
+  min-height: 100dvh;
+  background: radial-gradient(ellipse at top, rgba(230, 190, 82, 0.08) 0%, transparent 60%),
+              var(--color-base);
+  justify-content: center; text-align: center;
+}
+.pa-night-beat {
+  font-family: var(--font-serif);
+  color: var(--color-accent);
+  font-size: 0.9rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.pa-night-script {
+  font-family: var(--font-serif);
+  color: var(--color-ink);
+  font-size: 1.35rem;
+  line-height: 1.6;
+  font-style: italic;
+}
+.pa-night-visible {
+  background: var(--color-surface);
+  border-radius: var(--r-md);
+  border: 1px solid var(--color-accent-lo);
+  padding: var(--s-4);
+  display: flex; flex-direction: column; gap: var(--s-3);
+}
+.pa-night-visible-label {
+  color: var(--color-ink-muted); letter-spacing: 0.1em;
+  text-transform: uppercase; font-size: 0.8rem;
+}
+.pa-night-visible-list { display: flex; flex-wrap: wrap; gap: var(--s-3); justify-content: center; }
+.pa-night-visible-player {
+  display: flex; align-items: center; gap: var(--s-2);
+  color: var(--color-ink);
+  background: var(--color-surface-2);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-md);
+}
+.pa-night-dot { width: 20px; height: 20px; border-radius: 50%; }
+.pa-night-timer {
+  position: relative;
+  height: 8px;
+  background: var(--color-surface);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+.pa-night-timer-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent-hi), var(--color-accent));
+  transition: width 100ms linear;
+}
+.pa-night-timer-seconds {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-ink-muted); font-size: 0.75rem;
+  transform: translateY(14px);
+}
+.pa-night-skip {
+  margin-top: var(--s-5);
+  background: transparent;
+  color: var(--color-ink-muted);
+  padding: var(--s-2) var(--s-3);
+  font-size: 0.85rem;
+  border: 1px dashed var(--color-accent-lo);
+  border-radius: var(--r-sm);
+}
