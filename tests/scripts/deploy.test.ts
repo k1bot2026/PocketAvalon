@@ -35,3 +35,51 @@ describe('loadDeployConfig', () => {
     expect(() => loadDeployConfig({} as NodeJS.ProcessEnv)).toThrow(/STRATO_HOST/);
   });
 });
+
+describe('loadDeployConfig robustness', () => {
+  it('rejects whitespace-only required values', () => {
+    const env = {
+      STRATO_HOST: '   ',
+      STRATO_USER: 'u',
+      STRATO_REMOTE_PATH: '/avalon/',
+      STRATO_PASSWORD: 'p',
+    };
+    expect(() => loadDeployConfig(env as unknown as NodeJS.ProcessEnv)).toThrow(/STRATO_HOST/);
+  });
+
+  it('throws on non-numeric STRATO_PORT', () => {
+    const env = {
+      STRATO_HOST: 'h',
+      STRATO_USER: 'u',
+      STRATO_REMOTE_PATH: '/avalon/',
+      STRATO_PASSWORD: 'p',
+      STRATO_PORT: 'abc',
+    };
+    expect(() => loadDeployConfig(env as unknown as NodeJS.ProcessEnv)).toThrow(/STRATO_PORT/);
+  });
+
+  it('throws on out-of-range STRATO_PORT', () => {
+    const env = {
+      STRATO_HOST: 'h',
+      STRATO_USER: 'u',
+      STRATO_REMOTE_PATH: '/avalon/',
+      STRATO_PASSWORD: 'p',
+      STRATO_PORT: '99999',
+    };
+    expect(() => loadDeployConfig(env as unknown as NodeJS.ProcessEnv)).toThrow(/STRATO_PORT/);
+  });
+
+  it('trims surrounding whitespace from valid values', () => {
+    const env = {
+      STRATO_HOST: '  ssh.strato.de  ',
+      STRATO_USER: '  u  ',
+      STRATO_PASSWORD: '  p  ',
+      STRATO_REMOTE_PATH: '  /avalon/  ',
+    };
+    const cfg = loadDeployConfig(env as unknown as NodeJS.ProcessEnv);
+    expect(cfg.host).toBe('ssh.strato.de');
+    expect(cfg.user).toBe('u');
+    expect(cfg.password).toBe('p');
+    expect(cfg.remotePath).toBe('/avalon/');
+  });
+});
