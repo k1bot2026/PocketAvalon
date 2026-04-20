@@ -1,0 +1,30 @@
+.pa-dc-banner {
+  position: sticky; top: 0;
+  display: flex; align-items: center; gap: var(--s-3);
+  background: rgba(122, 28, 30, 0.2);
+  border-bottom: 1px solid var(--color-evil);
+  color: var(--color-ink);
+  padding: var(--s-2) var(--s-4);
+  font-size: 0.85rem;
+  z-index: 20;
+}
+.pa-dc-banner-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--color-danger);
+  box-shadow: 0 0 8px rgba(200, 80, 80, 0.8);
+  animation: pa-dc-pulse 1.5s ease-in-out infinite;
+}
+@keyframes pa-dc-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.pa-dc-banner-text { flex: 1; }
+.pa-dc-banner-kick {
+  padding: var(--s-1) var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--color-evil);
+  color: var(--color-ink);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}

@@ -10,6 +10,7 @@ import { Lady } from '@/ui/screens/Lady';
 import { Assassination } from '@/ui/screens/Assassination';
 import { Summary } from '@/ui/screens/Summary';
 import { ToastLayer } from '@/ui/primitives/Toast';
+import { DisconnectBanner } from '@/ui/primitives/DisconnectBanner';
 import { LeaderOverlay } from '@/ui/leader/LeaderOverlay';
 import { teamSizeTable } from '@/engine/config';
 import { allegianceOf } from '@/engine/roles';
@@ -180,6 +181,12 @@ export function SessionShell() {
   return (
     <div className="pa-session-shell" data-phase={state.phase}>
       <ToastLayer />
+      <DisconnectBanner
+        players={state.players}
+        phase={state.phase}
+        isLeader={isLeader}
+        onKick={(targetId) => dispatch({ type: 'kick', playerId: me?.id ?? '', targetId })}
+      />
       {showQuestTrack && <QuestTrack state={state} />}
       {body}
       <LeaderOverlay
