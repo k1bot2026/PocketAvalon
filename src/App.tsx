@@ -1,10 +1,13 @@
 import { GameSessionProvider } from './session/GameSessionProvider';
 import { SessionShell } from './session/SessionShell';
+import { ToastProvider } from './hooks/useToast';
 
 export default function App() {
   return (
-    <GameSessionProvider>
-      <SessionShell />
-    </GameSessionProvider>
+    <ToastProvider>
+      <GameSessionProvider>
+        <SessionShell />
+      </GameSessionProvider>
+    </ToastProvider>
   );
 }
