@@ -106,12 +106,17 @@ export function createHost(opts: HostOptions): Host {
           state = castQuestVote(state, action.playerId, action.vote);
           if (teamAllVoted(state)) {
             state = tallyQuest(state);
-            if (state.phase === 'QUEST_RESOLVED') {
-              if (state.config.modules.lancelot && shouldDrawThisRound(state.currentRound)) {
-                state = drawLancelotCard(state);
-              }
-              state = advanceAfterQuest(state);
+            // Hold on QUEST_RESOLVED so players can see the outcome. The UI
+            // dispatches `resolve-continue` (via button or auto-timer) to
+            // advance to the next round or assassination.
+          }
+          break;
+        case 'resolve-continue':
+          if (state.phase === 'QUEST_RESOLVED') {
+            if (state.config.modules.lancelot && shouldDrawThisRound(state.currentRound)) {
+              state = drawLancelotCard(state);
             }
+            state = advanceAfterQuest(state);
           }
           break;
         case 'assign-excalibur':

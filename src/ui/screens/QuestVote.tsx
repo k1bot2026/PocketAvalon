@@ -1,16 +1,44 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Button } from '@/ui/primitives/Button';
+import type { QuestResult } from '@/engine/types';
 import './QuestVote.css';
 
 export interface QuestVoteProps {
   canFail: boolean;
   teamSize: number;
   votesCastCount: number;
-  failCount?: number; // revealed after tally
+  /** If set, we are in the resolved-reveal view (read-only). */
+  failCount?: number;
+  result?: QuestResult;
+  questNumber?: number;
   onVote: (vote: 'success' | 'fail') => void;
+  onContinue?: () => void;
 }
 
-export function QuestVote({ canFail, teamSize, votesCastCount, failCount, onVote }: QuestVoteProps) {
+const AUTO_CONTINUE_MS = 5000;
+
+export function QuestVote({
+  canFail, teamSize, votesCastCount,
+  failCount, result, questNumber,
+  onVote, onContinue,
+}: QuestVoteProps) {
   const [myVote, setMyVote] = useState<'success' | 'fail' | null>(null);
+  const [autoCountdown, setAutoCountdown] = useState(Math.ceil(AUTO_CONTINUE_MS / 1000));
+
+  useEffect(() => {
+    if (failCount == null || !onContinue) return;
+    let remaining = AUTO_CONTINUE_MS;
+    const tick = 250;
+    const h = setInterval(() => {
+      remaining -= tick;
+      setAutoCountdown(Math.max(0, Math.ceil(remaining / 1000)));
+      if (remaining <= 0) {
+        clearInterval(h);
+        onContinue();
+      }
+    }, tick);
+    return () => clearInterval(h);
+  }, [failCount, onContinue]);
 
   const cast = (v: 'success' | 'fail') => {
     if (myVote) return;
@@ -19,14 +47,26 @@ export function QuestVote({ canFail, teamSize, votesCastCount, failCount, onVote
   };
 
   if (failCount != null) {
+    const succeeded = result === 'success';
     return (
       <div className="pa-quest-vote">
-        <h1>Quest Outcome</h1>
-        <div className="pa-quest-reveal">
-          <div className="pa-quest-reveal-fails" data-failed={failCount > 0}>
-            {failCount === 0 ? 'No fail votes' : `${failCount} fail vote${failCount > 1 ? 's' : ''}`}
+        <h1>{questNumber ? `Quest ${questNumber} — ` : ''}{succeeded ? 'Succeeded' : 'Failed'}</h1>
+        <div className="pa-quest-reveal" data-result={result ?? 'success'}>
+          <div className="pa-quest-reveal-glyph" aria-hidden>
+            {succeeded ? '✦' : '☠'}
           </div>
-          <div className="pa-quest-reveal-identity">(identities remain hidden)</div>
+          <div className="pa-quest-reveal-fails" data-failed={failCount > 0}>
+            {failCount === 0
+              ? 'No fail votes were cast.'
+              : `${failCount} fail vote${failCount > 1 ? 's' : ''} cast.`}
+          </div>
+          <div className="pa-quest-reveal-identity">Identities remain hidden.</div>
+          {onContinue && (
+            <div className="pa-quest-reveal-continue">
+              <Button onClick={onContinue}>Continue</Button>
+              <div className="pa-quest-vote-progress">auto-advance in {autoCountdown}s</div>
+            </div>
+          )}
         </div>
       </div>
     );
@@ -35,7 +75,9 @@ export function QuestVote({ canFail, teamSize, votesCastCount, failCount, onVote
   return (
     <div className="pa-quest-vote">
       <h1>Your Quest Vote</h1>
-      <p className="pa-quest-vote-sub">Cast your secret vote. {canFail ? 'You may choose either.' : 'As an agent of good, you cannot fail the quest.'}</p>
+      <p className="pa-quest-vote-sub">
+        {canFail ? 'Cast your secret vote.' : 'As an agent of good, you cannot fail the quest.'}
+      </p>
 
       {!myVote ? (
         <div className="pa-quest-vote-buttons">

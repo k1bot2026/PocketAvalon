@@ -18,6 +18,7 @@ export const ActionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('assassinate'), playerId: z.string(), targetId: z.string() }),
   z.object({ type: z.literal('advance-night-beat'), playerId: z.string() }),
   z.object({ type: z.literal('confirm-role-reveal'), playerId: z.string() }),
+  z.object({ type: z.literal('resolve-continue'), playerId: z.string() }),
   z.object({ type: z.literal('pause'), playerId: z.string() }),
   z.object({ type: z.literal('resume'), playerId: z.string() }),
   z.object({ type: z.literal('kick'), playerId: z.string(), targetId: z.string() }),

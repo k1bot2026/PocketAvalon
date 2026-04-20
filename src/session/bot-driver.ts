@@ -73,6 +73,14 @@ export function nextBotAction(state: GameState, myPlayerId: PlayerId): ActionT |
       };
     }
 
+    case 'QUEST_RESOLVED': {
+      // When the host player (myPlayerId) is handling this, the UI auto-timer
+      // or Continue button will dispatch resolve-continue. This handler exists
+      // so a scripted solo bot (if ever added) would advance as well — for
+      // now, we return null and let the UI timer fire.
+      return null;
+    }
+
     case 'ASSASSINATION': {
       const assassin = state.players.find(p => p.role === 'assassin');
       if (!assassin || !isBot(assassin.id)) return null;

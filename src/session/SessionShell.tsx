@@ -128,13 +128,18 @@ export function SessionShell() {
 
     case 'QUEST_RESOLVED': {
       const fails = currentQuest?.failCount ?? 0;
+      const result = currentQuest?.result ?? 'success';
       body = (
         <QuestVote
+          key={`resolved-${state.currentRound}`}
           canFail={false}
           teamSize={currentQuest?.proposedTeam.length ?? 0}
           votesCastCount={currentQuest?.proposedTeam.length ?? 0}
           failCount={fails}
+          result={result}
+          questNumber={state.currentRound}
           onVote={() => {}}
+          onContinue={() => dispatch({ type: 'resolve-continue', playerId: me?.id ?? '' })}
         />
       );
       break;

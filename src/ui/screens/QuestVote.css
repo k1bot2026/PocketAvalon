@@ -67,26 +67,52 @@
 
 .pa-quest-reveal {
   background: var(--color-surface);
-  padding: var(--s-5);
+  padding: var(--s-4);
   border-radius: var(--r-lg);
   border: 1px solid var(--color-accent-lo);
   text-align: center;
-  display: flex; flex-direction: column; gap: var(--s-3);
+  display: flex; flex-direction: column; gap: var(--s-3); align-items: center;
   justify-content: center;
   flex: 1;
 }
+.pa-quest-reveal[data-result="success"] {
+  border-color: var(--color-good);
+  box-shadow: 0 0 24px rgba(212, 175, 55, 0.25);
+}
+.pa-quest-reveal[data-result="fail"] {
+  border-color: var(--color-evil);
+  box-shadow: 0 0 24px rgba(122, 28, 30, 0.3);
+}
+.pa-quest-reveal-glyph {
+  font-size: 3.5rem;
+  line-height: 1;
+  animation: pa-quest-glyph 3s ease-in-out infinite;
+}
+.pa-quest-reveal[data-result="success"] .pa-quest-reveal-glyph {
+  color: var(--color-accent-hi);
+  text-shadow: 0 0 36px rgba(230, 190, 82, 0.7);
+}
+.pa-quest-reveal[data-result="fail"] .pa-quest-reveal-glyph {
+  color: #E0A8A8;
+  text-shadow: 0 0 36px rgba(200, 80, 80, 0.6);
+}
+@keyframes pa-quest-glyph {
+  0%, 100% { transform: scale(1); opacity: 0.95; }
+  50%      { transform: scale(1.08); opacity: 1; }
+}
 .pa-quest-reveal-fails {
   font-family: var(--font-serif);
-  font-size: 2rem;
-  color: var(--color-good);
+  font-size: 1.2rem;
+  color: var(--color-ink);
 }
-.pa-quest-reveal-fails[data-failed="true"] { color: var(--color-danger); }
+.pa-quest-reveal-fails[data-failed="true"] { color: #E0A8A8; }
 .pa-quest-reveal-identity {
   color: var(--color-ink-muted);
   font-size: 0.85rem;
   font-style: italic;
 }
 .pa-quest-reveal-continue {
-  margin-top: var(--s-3);
-  display: flex; flex-direction: column; gap: var(--s-2);
+  margin-top: var(--s-2);
+  display: flex; flex-direction: column; gap: var(--s-1);
+  width: 100%;
 }
