@@ -1,0 +1,27 @@
+RewriteEngine On
+
+# HTTPS redirect (belt-and-braces; Strato should already force SSL)
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# SPA fallback — serve index.html for any non-file, non-directory route
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.html [L]
+
+# Service worker must never be cached
+<FilesMatch "^(sw\.js|registerSW\.js|workbox-.*\.js)$">
+  Header set Cache-Control "no-cache, no-store, must-revalidate"
+  Header set Pragma "no-cache"
+  Header set Expires "0"
+</FilesMatch>
+
+# Manifest + index.html: short cache, revalidate
+<FilesMatch "^(index\.html|manifest\.webmanifest)$">
+  Header set Cache-Control "public, max-age=300, must-revalidate"
+</FilesMatch>
+
+# Hashed assets: immutable
+<FilesMatch "\.(js|css|woff2?|png|jpg|svg)$">
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
