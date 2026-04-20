@@ -103,8 +103,9 @@ docs/plans/          # design doc + implementation plan
 - **Trust model.** The host's phone holds every player's role locally. A technically-sophisticated host could inspect them. This is acceptable for a friends-only in-person game; a future version could close this with a cryptographic shuffle.
 - **Double-death.** If the host phone and the current leader's phone both die simultaneously, the game is unrecoverable.
 - **Public signaling dependency.** Trystero uses public BitTorrent trackers for peer discovery. If those trackers are unreachable, pairing fails. Probability is low in practice; self-hosted signaling would be a follow-up.
-- **Pre-game flow integration.** The Lobby → HostSetup → Waiting screens exist and are independently tested, but they are not yet wired into `App.tsx`'s shell router (which currently renders only in-game phases). Wiring them is a follow-up pass; the Playwright happy-path spec is scaffolded but `.skip`-ed until that lands.
-- **Multi-peer end-to-end testing requires real devices.** Unit tests cover the engine, protocol, and UI components; the integration surface (real WebRTC, host migration, disconnect handling) needs devices on a real network.
+- **Disconnect + host migration.** If a client drops mid-vote the game waits on them — no auto-vote or kick-and-continue yet. If the host drops, clients are stranded; the migration primitives (`pickNewHost`, snapshot broadcast) exist but the session layer doesn't promote yet.
+- **Multi-peer end-to-end testing requires real devices.** Unit tests cover the engine, protocol, and UI components; the integration surface (real WebRTC, host migration, disconnect handling) needs devices on a real network. The Playwright happy-path spec is scaffolded but `.skip`-ed.
+- **Solo test mode.** The Waiting room shows "+ Add bot" / "Fill seats" controls that synthesize Arthurian-named bot players with deterministic strategies — good enough to walk through a full game alone, not meant for competitive play.
 
 ## Out of scope for v1
 

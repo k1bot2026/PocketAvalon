@@ -15,9 +15,26 @@ const DEFAULT_CFG: GameConfig = {
   modules: { ladyOfTheLake: false, excalibur: false, sorcerer: false, lancelot: false },
   narration: { tts: true, language: 'en', beatTimerSeconds: 6, revealTimerSeconds: 10, hapticsOnly: false },
 };
+const STORAGE_CFG = 'pa.hostsetup.cfg';
+
+function readStoredCfg(): GameConfig {
+  if (typeof window === 'undefined') return DEFAULT_CFG;
+  try {
+    const raw = localStorage?.getItem?.(STORAGE_CFG);
+    if (!raw) return DEFAULT_CFG;
+    const parsed = JSON.parse(raw) as GameConfig;
+    if (parsed && typeof parsed === 'object' && 'playerCount' in parsed) return parsed;
+  } catch { /* bad JSON or no storage */ }
+  return DEFAULT_CFG;
+}
 
 export function HostSetup({ onStart, onBack }: HostSetupProps) {
-  const [cfg, setCfg] = useState<GameConfig>(DEFAULT_CFG);
+  const [cfg, _setCfg] = useState<GameConfig>(readStoredCfg);
+  const setCfg: typeof _setCfg = (updater) => _setCfg(prev => {
+    const next = typeof updater === 'function' ? (updater as (p: GameConfig) => GameConfig)(prev) : updater;
+    try { localStorage?.setItem?.(STORAGE_CFG, JSON.stringify(next)); } catch { /* no storage */ }
+    return next;
+  });
   const result = useMemo(() => validateConfig(cfg), [cfg]);
   const split = goodEvilSplit(cfg.playerCount);
 

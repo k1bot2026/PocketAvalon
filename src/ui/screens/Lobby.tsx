@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Button } from '@/ui/primitives/Button';
+import { RulesHelp } from './RulesHelp';
 import './Lobby.css';
 
 const COLORS = ['#B8922E', '#7A1C1E', '#5AA068', '#4B6E9E', '#9A5AB0', '#C8944B', '#468E8E', '#D45E5E'];
@@ -42,6 +43,7 @@ export function Lobby({ onHost, onJoin }: LobbyProps) {
 
   return (
     <div className="pa-lobby">
+      <RulesHelp />
       <header className="pa-lobby-header">
         <div className="pa-lobby-sigil" aria-hidden>✦</div>
         <h1>PocketAvalon</h1>
