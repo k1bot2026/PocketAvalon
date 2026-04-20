@@ -12,7 +12,10 @@
     "test:ui": "vitest --ui",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "e2e": "playwright test --config=tests/e2e/playwright.config.ts"
+    "e2e": "playwright test --config=tests/e2e/playwright.config.ts",
+    "deploy": "npm run typecheck && npm test && npm run e2e && npm run build && node scripts/deploy.mjs",
+    "deploy:fast": "npm run typecheck && npm test && npm run build && node scripts/deploy.mjs",
+    "deploy:dry": "npm run build && echo 'dry run — not uploading'"
   },
   "dependencies": {
     "@sentry/react": "^10.49.0",
