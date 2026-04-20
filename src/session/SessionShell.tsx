@@ -14,6 +14,7 @@ import { DisconnectBanner } from '@/ui/primitives/DisconnectBanner';
 import { LeaderOverlay } from '@/ui/leader/LeaderOverlay';
 import { teamSizeTable } from '@/engine/config';
 import { allegianceOf } from '@/engine/roles';
+import './SessionShell.css';
 import type { Allegiance, NightBeat } from '@/engine/types';
 
 const IN_GAME_PHASES = new Set([
@@ -33,7 +34,8 @@ export function SessionShell() {
     return (
       <div className="pa-session-empty">
         <ToastLayer />
-        Waiting for session…
+        <div className="pa-session-empty-sigil" aria-hidden>✦</div>
+        <div>Waiting for session…</div>
       </div>
     );
   }

@@ -1,0 +1,33 @@
+.pa-session-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.pa-session-empty {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-4);
+  padding: var(--s-6);
+  color: var(--color-ink-muted);
+  font-style: italic;
+  background: var(--texture-vellum), var(--color-base);
+}
+.pa-session-empty-sigil {
+  font-size: 3rem;
+  color: var(--color-accent-hi);
+  text-shadow: 0 0 28px rgba(230, 190, 82, 0.5);
+  animation: pa-session-empty-flicker 3s ease-in-out infinite;
+}
+@keyframes pa-session-empty-flicker {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.6; }
+}
+.pa-session-notice {
+  padding: var(--s-6) var(--s-4);
+  color: var(--color-ink-muted);
+  font-style: italic;
+  text-align: center;
+}

@@ -11,12 +11,29 @@
 .pa-role-card[data-allegiance="evil"] {
   box-shadow: var(--shadow-card), 0 0 28px rgba(122, 28, 30, 0.45);
   border-color: var(--color-evil);
+  background: linear-gradient(180deg, rgba(122, 28, 30, 0.18) 0%, var(--color-surface) 100%);
+}
+.pa-role-glyph {
+  font-size: 2.75rem;
+  color: var(--color-accent-hi);
+  text-shadow: 0 0 24px rgba(230, 190, 82, 0.5);
+  line-height: 1;
+  animation: pa-role-glyph-flicker 4s ease-in-out infinite;
+}
+.pa-role-card[data-allegiance="evil"] .pa-role-glyph {
+  color: #E0A8A8;
+  text-shadow: 0 0 24px rgba(200, 80, 80, 0.55);
+}
+@keyframes pa-role-glyph-flicker {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.85; }
 }
 .pa-role-name {
   font-family: var(--font-serif);
   color: var(--color-accent-hi);
   font-size: 2.25rem;
   letter-spacing: 0.04em;
+  margin-top: calc(var(--s-2) * -1);
 }
 .pa-role-card[data-allegiance="evil"] .pa-role-name { color: #E0A8A8; }
 .pa-role-description {

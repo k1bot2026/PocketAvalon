@@ -43,6 +43,7 @@ export function Lobby({ onHost, onJoin }: LobbyProps) {
   return (
     <div className="pa-lobby">
       <header className="pa-lobby-header">
+        <div className="pa-lobby-sigil" aria-hidden>✦</div>
         <h1>PocketAvalon</h1>
         <p>The shadowy courts of King Arthur, in your pocket.</p>
       </header>
@@ -56,6 +57,7 @@ export function Lobby({ onHost, onJoin }: LobbyProps) {
           placeholder="Enter your name"
           onChange={(e) => { setName(e.target.value); persist(e.target.value, color); }}
           aria-label="Your name"
+          autoFocus={!name}
         />
       </label>
 
@@ -93,6 +95,10 @@ export function Lobby({ onHost, onJoin }: LobbyProps) {
               placeholder="ABCDEF"
               onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
               aria-label="Room code"
+              autoCapitalize="characters"
+              autoCorrect="off"
+              spellCheck={false}
+              autoFocus
             />
           </label>
           <div className="pa-lobby-actions">
