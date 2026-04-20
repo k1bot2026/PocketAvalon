@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { setDisconnected, setReconnected, autoFillTeamVote } from '@/engine/disconnect';
+import { setDisconnected, setReconnected, autoFillTeamVote, autoFillQuestVote } from '@/engine/disconnect';
 import type { GameState, Player } from '@/engine/types';
 
 const mkPlayer = (id: string, overrides: Partial<Player> = {}): Player => ({
@@ -84,5 +84,45 @@ describe('autoFillTeamVote', () => {
     s = setDisconnected(s, 'b');
     s = autoFillTeamVote(s);
     expect(s.quests[0]!.teamVotes['b']).toBe('approve');
+  });
+});
+
+describe('autoFillQuestVote', () => {
+  const questState = (overrides: Partial<GameState>): GameState => ({
+    ...baseState,
+    phase: 'QUEST',
+    quests: [{
+      leaderId: 'a', proposedTeam: ['a', 'b'],
+      teamVotes: { a: 'approve', b: 'approve', c: 'approve' },
+      approved: true,
+      questVotes: [],
+    }],
+    ...overrides,
+  });
+
+  it('good disconnected player on team auto-votes success', () => {
+    let s = questState({});
+    s = { ...s, players: s.players.map(p => p.id === 'b' ? { ...p, allegiance: 'good', disconnected: true } : p) };
+    s = autoFillQuestVote(s);
+    expect(s.quests[0]!.questVotes).toEqual(['success']);
+  });
+
+  it('evil disconnected player on team auto-votes fail', () => {
+    let s = questState({});
+    s = { ...s, players: s.players.map(p => p.id === 'b' ? { ...p, allegiance: 'evil', disconnected: true } : p) };
+    s = autoFillQuestVote(s);
+    expect(s.quests[0]!.questVotes).toEqual(['fail']);
+  });
+
+  it('is a no-op if disconnected player is not on the team', () => {
+    let s = questState({});
+    s = { ...s, players: s.players.map(p => p.id === 'c' ? { ...p, disconnected: true } : p) };
+    const result = autoFillQuestVote(s);
+    expect(result).toBe(s);
+  });
+
+  it('is a no-op outside QUEST phase', () => {
+    const s: GameState = { ...baseState, phase: 'TEAM_VOTE' };
+    expect(autoFillQuestVote(s)).toBe(s);
   });
 });

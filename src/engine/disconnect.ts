@@ -41,3 +41,25 @@ export function autoFillTeamVote(state: GameState): GameState {
   quests[quests.length - 1] = { ...quest, teamVotes };
   return { ...state, quests };
 }
+
+export function autoFillQuestVote(state: GameState): GameState {
+  if (state.phase !== 'QUEST') return state;
+  const quest = state.quests[state.quests.length - 1];
+  if (!quest) return state;
+  if (!quest.questVotes) return state;
+
+  const onTeamDisconnected = quest.proposedTeam
+    .map(id => state.players.find(p => p.id === id))
+    .filter((p): p is NonNullable<typeof p> => !!p && p.disconnected);
+
+  if (onTeamDisconnected.length === 0) return state;
+
+  const votesToAdd: ('success' | 'fail')[] = onTeamDisconnected.map(p =>
+    p.allegiance === 'evil' ? 'fail' : 'success',
+  );
+
+  const newVotes = [...quest.questVotes, ...votesToAdd];
+  const quests = state.quests.slice();
+  quests[quests.length - 1] = { ...quest, questVotes: newVotes };
+  return { ...state, quests };
+}
