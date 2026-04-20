@@ -11,8 +11,9 @@ export interface DeployConfig {
 export function loadDeployConfig(env?: NodeJS.ProcessEnv): DeployConfig;
 
 export interface DeployOptions {
-  localDir?: string;
-  dryRun?: boolean;
+  distDir: string;
+  config: DeployConfig;
+  logger?: { log: (msg: string) => void };
 }
 
-export function deploy(opts?: DeployOptions): Promise<void>;
+export function deploy(opts: DeployOptions): Promise<void>;
