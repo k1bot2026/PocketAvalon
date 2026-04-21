@@ -3,6 +3,17 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import path from 'node:path';
+import { execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const __dirnameVite = dirname(fileURLToPath(import.meta.url));
+const pkg = JSON.parse(readFileSync(join(__dirnameVite, 'package.json'), 'utf-8'));
+const commitHash = (() => {
+  try { return execSync('git rev-parse --short HEAD', { cwd: __dirnameVite }).toString().trim(); }
+  catch { return 'dev'; }
+})();
 
 const shouldUploadSourceMaps =
   !!process.env.SENTRY_AUTH_TOKEN &&
@@ -36,6 +47,10 @@ export default defineConfig({
     })] : []),
   ],
   build: { sourcemap: true },
+  define: {
+    __APP_VERSION__: JSON.stringify(pkg.version ?? '0.0.0'),
+    __APP_COMMIT__: JSON.stringify(commitHash),
+  },
   resolve: { alias: { '@': path.resolve(__dirname, './src') } },
   server: { host: true, port: 8084 },
   test: {
