@@ -15,6 +15,8 @@ export interface ClientRoom {
   lastRejection: string | null;
   dispatch: (action: ActionT) => void;
   leave: () => void;
+  latestSnapshot: () => GameState | null;
+  latestState: () => GameState | null;
 }
 
 export function useClientRoom(me: MeInfo, roomCode: string): ClientRoom {
@@ -27,6 +29,8 @@ export function useClientRoom(me: MeInfo, roomCode: string): ClientRoom {
   const clientRef = useRef<Client | null>(null);
   /** The host is the first peer that sends us a welcome. We track their peerId for targeted sends. */
   const hostPeerRef = useRef<string | null>(null);
+  const snapshotRef = useRef<GameState | null>(null);
+  const lastStateRef = useRef<GameState | null>(null);
 
   useEffect(() => {
     const room = joinAvalonRoom(roomCode);
@@ -39,9 +43,9 @@ export function useClientRoom(me: MeInfo, roomCode: string): ClientRoom {
         else room.sendClient(msg); // pre-welcome broadcast (host picks it up)
       },
       me,
-      onState: (s) => setState(s),
+      onState: (s) => { lastStateRef.current = s; setState(s); },
       onPrivate: (p) => setPrivate(p),
-      onSnapshot: () => { /* clients ignore snapshots unless promoting to host */ },
+      onSnapshot: (s) => { snapshotRef.current = s; },
       onReject: (reason) => setLastRejection(reason),
       onWelcome: () => setConnected(true),
     });
@@ -97,7 +101,17 @@ export function useClientRoom(me: MeInfo, roomCode: string): ClientRoom {
   };
 
   return useMemo(
-    () => ({ roomCode, connected, state, privatePayload, lastRejection, dispatch, leave }),
+    () => ({
+      roomCode,
+      connected,
+      state,
+      privatePayload,
+      lastRejection,
+      dispatch,
+      leave,
+      latestSnapshot: () => snapshotRef.current,
+      latestState: () => lastStateRef.current,
+    }),
     [roomCode, connected, state, privatePayload, lastRejection],
   );
 }
