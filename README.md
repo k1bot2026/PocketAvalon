@@ -4,6 +4,12 @@ A mobile web app that replaces every physical accessory needed to play *The Resi
 
 Arthurian hidden-role deduction · 5–10 players · configurable from a minimal Merlin+Assassin setup to the full ten-player maximum with every expansion module · WebRTC peer-to-peer · no backend.
 
+## Live
+
+Play it at **https://avalon.k1dev.nl**. Mobile-first PWA — install by opening the URL in Chrome or Safari on your phone and tapping "Add to home screen".
+
+The app is stateless — no accounts, no stats, no servers holding your data. See the FAQ on the landing page for details on trust model, known limitations, and troubleshooting (including the `?signal=nostr` fallback if BitTorrent trackers are blocked on your network).
+
 ## Configuration
 
 Every game is fully configurable, constrained by the canonical rules:
