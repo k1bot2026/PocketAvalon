@@ -42,6 +42,19 @@ export function autoFillTeamVote(state: GameState): GameState {
   return { ...state, quests };
 }
 
+export function kickPlayer(state: GameState, kickerId: PlayerId, targetId: PlayerId): GameState {
+  const leader = state.players[state.leaderIndex];
+  if (!leader || leader.id !== kickerId) {
+    throw new Error('only the leader may kick a player');
+  }
+  const target = state.players.find(p => p.id === targetId);
+  if (!target) throw new Error('target not in game');
+  if (target.disconnected) throw new Error('target already disconnected');
+  if (target.id === leader.id) throw new Error('cannot kick the leader');
+
+  return setDisconnected(state, targetId);
+}
+
 export function autoFillQuestVote(state: GameState): GameState {
   if (state.phase !== 'QUEST') return state;
   const quest = state.quests[state.quests.length - 1];

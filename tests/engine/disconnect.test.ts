@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { setDisconnected, setReconnected, autoFillTeamVote, autoFillQuestVote } from '@/engine/disconnect';
+import { setDisconnected, setReconnected, autoFillTeamVote, autoFillQuestVote, kickPlayer } from '@/engine/disconnect';
 import type { GameState, Player } from '@/engine/types';
 
 const mkPlayer = (id: string, overrides: Partial<Player> = {}): Player => ({
@@ -124,5 +124,32 @@ describe('autoFillQuestVote', () => {
   it('is a no-op outside QUEST phase', () => {
     const s: GameState = { ...baseState, phase: 'TEAM_VOTE' };
     expect(autoFillQuestVote(s)).toBe(s);
+  });
+});
+
+describe('kickPlayer', () => {
+  it('marks the target as disconnected', () => {
+    // baseState has leaderIndex: 0 → player 'a' is leader.
+    // Target 'b' is not the leader.
+    const s = kickPlayer(baseState, 'a', 'b');
+    expect(s.players.find(p => p.id === 'b')?.disconnected).toBe(true);
+  });
+
+  it('throws if kicker is not the leader', () => {
+    // Player 'c' tries to kick 'b', but the leader is 'a'.
+    expect(() => kickPlayer(baseState, 'c', 'b')).toThrow(/only the leader/i);
+  });
+
+  it('throws if target does not exist', () => {
+    expect(() => kickPlayer(baseState, 'a', 'ghost')).toThrow(/not in game/i);
+  });
+
+  it('throws if target is already disconnected', () => {
+    const s = setDisconnected(baseState, 'b');
+    expect(() => kickPlayer(s, 'a', 'b')).toThrow(/already disconnected/i);
+  });
+
+  it('throws if target is the leader (cannot kick current leader)', () => {
+    expect(() => kickPlayer(baseState, 'a', 'a')).toThrow(/cannot kick.*leader/i);
   });
 });
