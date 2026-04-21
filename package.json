@@ -18,6 +18,8 @@
     "deploy:dry": "npm run build && echo 'dry run — not uploading'"
   },
   "dependencies": {
+    "@noble/ciphers": "^2.2.0",
+    "@noble/hashes": "^1.8.0",
     "@sentry/react": "^10.49.0",
     "@trystero-p2p/mqtt": "^0.23.1",
     "@trystero-p2p/torrent": "^0.23.1",
