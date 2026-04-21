@@ -1,4 +1,6 @@
-import { joinRoom as trysteroJoin, selfId as trysteroSelfId } from 'trystero';
+import { joinRoom as joinTorrent, selfId as trysteroSelfId } from '@trystero-p2p/torrent';
+import { joinRoom as joinNostr } from '@trystero-p2p/nostr';
+import { joinRoom as joinMqtt } from '@trystero-p2p/mqtt';
 import { ClientMessage, HostMessage, type ClientMessageT, type HostMessageT } from './protocol';
 
 export interface AvalonRoom {
@@ -12,13 +14,28 @@ export interface AvalonRoom {
   leave: () => void;
 }
 
+type Strategy = 'torrent' | 'nostr' | 'mqtt';
+
+function selectStrategy(): Strategy {
+  if (typeof window === 'undefined') return 'torrent';
+  const params = new URLSearchParams(window.location.search);
+  const s = params.get('signal');
+  if (s === 'nostr' || s === 'mqtt' || s === 'torrent') return s;
+  return 'torrent';
+}
+
+const STRATEGY: Strategy = selectStrategy();
+
 const APP_ID = 'pocketavalon';
 const CLIENT_CHANNEL = 'cli';
 const HOST_CHANNEL = 'hst';
 
 export function joinAvalonRoom(roomCode: string): AvalonRoom {
   const lowered = roomCode.toLowerCase();
-  const room = trysteroJoin({ appId: APP_ID }, lowered);
+  const join = STRATEGY === 'nostr' ? joinNostr
+             : STRATEGY === 'mqtt' ? joinMqtt
+             : joinTorrent;
+  const room = join({ appId: APP_ID }, lowered);
   const [sendCliRaw, onCliRaw] = room.makeAction(CLIENT_CHANNEL);
   const [sendHstRaw, onHstRaw] = room.makeAction(HOST_CHANNEL);
 
@@ -68,4 +85,15 @@ export function generateRoomCode(): string {
     code += letters[Math.floor(Math.random() * letters.length)];
   }
   return code;
+}
+
+export function buildJoinUrl(roomCode: string): string {
+  if (typeof window === 'undefined') {
+    return `/play?room=${roomCode}`;
+  }
+  const url = new URL(window.location.origin);
+  url.pathname = '/play';
+  url.searchParams.set('room', roomCode);
+  if (STRATEGY !== 'torrent') url.searchParams.set('signal', STRATEGY);
+  return url.toString();
 }

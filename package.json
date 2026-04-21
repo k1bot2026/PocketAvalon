@@ -19,6 +19,8 @@
   },
   "dependencies": {
     "@sentry/react": "^10.49.0",
+    "@trystero-p2p/mqtt": "^0.23.1",
+    "@trystero-p2p/torrent": "^0.23.1",
     "qrcode": "^1.5.4",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
