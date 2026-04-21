@@ -10,6 +10,7 @@ import { pickWithLady } from '@/engine/modules/lady';
 import { assignExcalibur } from '@/engine/modules/excalibur';
 import { useMagicToken as spendMagicToken } from '@/engine/modules/sorcerer';
 import { drawLancelotCard, shouldDrawThisRound } from '@/engine/modules/lancelot';
+import { setDisconnected, setReconnected, kickPlayer, autoFillTeamVote, autoFillQuestVote } from '@/engine/disconnect';
 import { visibleOnBeat } from '@/engine/visibility';
 import type { ActionT, ClientMessageT, HostMessageT } from './protocol';
 
@@ -142,7 +143,22 @@ export function createHost(opts: HostOptions): Host {
         case 'resume':
           state = { ...state, pausedAt: undefined };
           break;
-        case 'kick':
+        case 'kick': {
+          state = kickPlayer(state, action.playerId, action.targetId);
+          state = autoFillTeamVote(state);
+          state = autoFillQuestVote(state);
+          break;
+        }
+        case 'set-disconnected': {
+          state = setDisconnected(state, action.playerId);
+          state = autoFillTeamVote(state);
+          state = autoFillQuestVote(state);
+          break;
+        }
+        case 'set-reconnected': {
+          state = setReconnected(state, action.playerId);
+          break;
+        }
         case 'excalibur-flip':
           reject(senderPlayerId, `action ${action.type} not yet implemented by host`);
           return;
