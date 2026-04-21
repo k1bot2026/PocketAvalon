@@ -52,9 +52,17 @@ export function useHostRoom(hostPlayer: MeInfo, initialRoomCode?: string): HostR
 
     room.onClient((msg, peerId) => {
       if (msg.type === 'join') {
+        const existingRoster = roster.find((x) => x.id === msg.player.id);
         peerToPlayerRef.current.set(peerId, msg.player.id);
         playerToPeerRef.current.set(msg.player.id, peerId);
-        setRoster((r) => r.find((x) => x.id === msg.player.id) ? r : [...r, msg.player]);
+
+        if (!existingRoster) {
+          setRoster((r) => r.find((x) => x.id === msg.player.id) ? r : [...r, msg.player]);
+        } else if (hostRef.current) {
+          // Reconnect mid-game — clear disconnected flag and resend state.
+          hostRef.current.applyLocalAction({ type: 'set-reconnected', playerId: msg.player.id });
+        }
+
         room.sendHost({ type: 'welcome', yourPlayerId: msg.player.id }, peerId);
         if (hostRef.current) {
           room.sendHost({ type: 'state', state: hostRef.current.getState() }, peerId);
@@ -72,9 +80,12 @@ export function useHostRoom(hostPlayer: MeInfo, initialRoomCode?: string): HostR
       peerToPlayerRef.current.delete(peerId);
       playerToPeerRef.current.delete(playerId);
       if (!hostRef.current) {
+        // Pre-game: drop from roster.
         setRoster((r) => r.filter((p) => p.id !== playerId));
+        return;
       }
-      // In-game: the engine layer doesn't model disconnect-mid-game yet; just drop mapping.
+      // Mid-game: mark player disconnected and let engine handle auto-vote.
+      hostRef.current.applyLocalAction({ type: 'set-disconnected', playerId });
     });
 
     return () => {
