@@ -18,13 +18,14 @@ function readStored(key: string, fallback: string): string {
 export interface LobbyProps {
   onHost: (me: { id: string; name: string; avatarColor: string }) => void;
   onJoin: (roomCode: string, me: { id: string; name: string; avatarColor: string }) => void;
+  initialRoomCode?: string | null;
 }
 
-export function Lobby({ onHost, onJoin }: LobbyProps) {
+export function Lobby({ onHost, onJoin, initialRoomCode }: LobbyProps) {
   const [name, setName] = useState(() => readStored(STORAGE_NAME, ''));
   const [color, setColor] = useState(() => readStored(STORAGE_COLOR, COLORS[0]!));
-  const [roomCode, setRoomCode] = useState('');
-  const [joining, setJoining] = useState(false);
+  const [roomCode, setRoomCode] = useState(() => (initialRoomCode ?? '').toUpperCase());
+  const [joining, setJoining] = useState(() => !!initialRoomCode);
 
   const persist = (nextName: string, nextColor: string) => {
     try {
