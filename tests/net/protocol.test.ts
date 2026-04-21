@@ -21,3 +21,27 @@ describe('protocol', () => {
     expect(ClientMessage.safeParse({ type: 'action' }).success).toBe(false);
   });
 });
+
+describe('set-disconnected action', () => {
+  it('accepts valid message', () => {
+    const msg = { type: 'action', action: { type: 'set-disconnected', playerId: 'a' } };
+    expect(ClientMessage.safeParse(msg).success).toBe(true);
+  });
+
+  it('rejects missing playerId', () => {
+    const msg = { type: 'action', action: { type: 'set-disconnected' } };
+    expect(ClientMessage.safeParse(msg).success).toBe(false);
+  });
+});
+
+describe('set-reconnected action', () => {
+  it('accepts valid message', () => {
+    const msg = { type: 'action', action: { type: 'set-reconnected', playerId: 'a' } };
+    expect(ClientMessage.safeParse(msg).success).toBe(true);
+  });
+
+  it('rejects missing playerId', () => {
+    const msg = { type: 'action', action: { type: 'set-reconnected' } };
+    expect(ClientMessage.safeParse(msg).success).toBe(false);
+  });
+});
