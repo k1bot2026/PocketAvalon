@@ -32,6 +32,9 @@ export interface HostOptions {
   sendSnapshot: (playerId: PlayerId, state: GameState) => void;
   sendRejectTo?: (playerId: PlayerId, reason: string) => void;
   onStateChange?: (state: GameState) => void;
+  /** If provided, skips startGame and uses this as the host's authoritative state.
+   *  Used by promoteSession() for host-migration. */
+  initialState?: GameState;
 }
 
 export interface Host {
@@ -41,7 +44,7 @@ export interface Host {
 }
 
 export function createHost(opts: HostOptions): Host {
-  let state: GameState = startGame(opts.seats, opts.config, opts.seed);
+  let state: GameState = opts.initialState ?? startGame(opts.seats, opts.config, opts.seed);
   const confirmations = new Set<PlayerId>();
 
   const reject = (playerId: PlayerId, reason: string) => {

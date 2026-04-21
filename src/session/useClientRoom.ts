@@ -2,8 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { GameState, PlayerId } from '@/engine/types';
 import type { ActionT } from '@/net/protocol';
 import { createClient, type Client } from '@/net/client';
-import type { PrivatePayload } from '@/net/host';
+import type { Host, PrivatePayload } from '@/net/host';
 import { joinAvalonRoom, type AvalonRoom } from '@/net/room';
+import { shouldPromoteSelf } from '@/net/promoteToHost';
+import { promoteSession } from './promoteSession';
 
 export interface MeInfo { id: PlayerId; name: string; avatarColor: string; }
 
@@ -31,11 +33,40 @@ export function useClientRoom(me: MeInfo, roomCode: string): ClientRoom {
   const hostPeerRef = useRef<string | null>(null);
   const snapshotRef = useRef<GameState | null>(null);
   const lastStateRef = useRef<GameState | null>(null);
+  const promotedHostRef = useRef<Host | null>(null);
+  // These maps are populated by presence messages (Task 2.5). For now they're empty,
+  // so promotion is partially functional: shouldPromoteSelf works, but broadcasting to
+  // other peers needs Task 2.5's peer/player mapping.
+  const playerToPeerRef = useRef(new Map<string, string>());
+  // Populated by presence broadcasts in Task 2.5. Until then, handleHostDrop
+  // early-returns so we never promote with wrong data.
+  const deadHostPlayerIdRef = useRef<string | null>(null);
 
   const handleHostDrop = async () => {
-    // Promotion logic lands in Tasks 2.3–2.5. For now, just log so we can
-    // verify the detection is wired correctly.
-    console.warn('[client] host dropped — promotion not yet implemented');
+    const snapshot = snapshotRef.current ?? lastStateRef.current;
+    if (!snapshot) return;
+    const deadHostId = deadHostPlayerIdRef.current;
+    if (!deadHostId) return;
+
+    if (!shouldPromoteSelf(snapshot, deadHostId, me.id)) {
+      // Someone else will promote; wait for host-migration message (Task 2.5) to rebind.
+      return;
+    }
+
+    const room = roomRef.current;
+    if (!room) return;
+
+    const newHost = promoteSession({
+      snapshot,
+      selfPlayerId: me.id,
+      playerIdToPeerId: (playerId) => playerToPeerRef.current.get(playerId),
+      room,
+      onStateChange: (s) => setState(s),
+    });
+    promotedHostRef.current = newHost;
+
+    // Broadcast host-migration so other clients rebind their hostPeerRef (Task 2.5).
+    room.sendHost({ type: 'host-migration', newHostId: me.id });
   };
 
   useEffect(() => {
