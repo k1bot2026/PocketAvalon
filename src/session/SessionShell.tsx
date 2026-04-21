@@ -210,6 +210,8 @@ export function SessionShell() {
         paused={state.pausedAt != null}
         onAdvanceBeat={() => dispatch({ type: 'advance-night-beat', playerId: me?.id ?? '' })}
         onPauseToggle={() => dispatch({ type: state.pausedAt != null ? 'resume' : 'pause', playerId: me?.id ?? '' })}
+        kickables={state.players.filter(p => p.disconnected && p.id !== leader?.id)}
+        onKickPlayer={(targetId) => dispatch({ type: 'kick', playerId: me?.id ?? '', targetId })}
       />
     </div>
   );

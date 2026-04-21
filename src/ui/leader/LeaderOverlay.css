@@ -12,3 +12,35 @@
   transition: transform var(--t-fast) var(--ease);
 }
 .pa-leader-crown:active { transform: scale(0.95); }
+
+.leader-overlay__kick {
+  padding: var(--s-4);
+  border-top: 1px solid var(--color-surface-2);
+  margin-top: var(--s-4);
+}
+.leader-overlay__kick p {
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+  margin-bottom: var(--s-3);
+}
+.leader-overlay__kick button {
+  display: block;
+  width: 100%;
+  background: transparent;
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger);
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-md);
+  margin-bottom: var(--s-2);
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.leader-overlay__kick button:hover {
+  background: var(--color-danger);
+  color: var(--color-ink);
+}
+.leader-overlay__kick button:focus-visible {
+  outline: 2px solid var(--color-accent-hi);
+  outline-offset: 2px;
+}
