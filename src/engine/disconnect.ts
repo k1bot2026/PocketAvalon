@@ -49,9 +49,9 @@ export function kickPlayer(state: GameState, kickerId: PlayerId, targetId: Playe
   }
   const target = state.players.find(p => p.id === targetId);
   if (!target) throw new Error('target not in game');
-  if (target.disconnected) throw new Error('target already disconnected');
   if (target.id === leader.id) throw new Error('cannot kick the leader');
 
+  // Idempotent on the disconnected flag: setDisconnected is already no-op when already disconnected.
   return setDisconnected(state, targetId);
 }
 

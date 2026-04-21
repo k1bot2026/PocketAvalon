@@ -144,9 +144,10 @@ describe('kickPlayer', () => {
     expect(() => kickPlayer(baseState, 'a', 'ghost')).toThrow(/not in game/i);
   });
 
-  it('throws if target is already disconnected', () => {
-    const s = setDisconnected(baseState, 'b');
-    expect(() => kickPlayer(s, 'a', 'b')).toThrow(/already disconnected/i);
+  it('is idempotent on an already-disconnected player (returns same state)', () => {
+    const s1 = setDisconnected(baseState, 'b');
+    const s2 = kickPlayer(s1, 'a', 'b');
+    expect(s2).toBe(s1); // setDisconnected returns same reference when already disconnected
   });
 
   it('throws if target is the leader (cannot kick current leader)', () => {
