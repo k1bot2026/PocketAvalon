@@ -34,12 +34,10 @@ export function useClientRoom(me: MeInfo, roomCode: string): ClientRoom {
   const snapshotRef = useRef<GameState | null>(null);
   const lastStateRef = useRef<GameState | null>(null);
   const promotedHostRef = useRef<Host | null>(null);
-  // These maps are populated by presence messages (Task 2.5). For now they're empty,
-  // so promotion is partially functional: shouldPromoteSelf works, but broadcasting to
-  // other peers needs Task 2.5's peer/player mapping.
+  // Populated by presence broadcasts from the host (Task 2.5).
   const playerToPeerRef = useRef(new Map<string, string>());
-  // Populated by presence broadcasts in Task 2.5. Until then, handleHostDrop
-  // early-returns so we never promote with wrong data.
+  const peerToPlayerRef = useRef(new Map<string, string>());
+  // Tracks the playerId of the most-recently-known host (updated on presence + host-migration).
   const deadHostPlayerIdRef = useRef<string | null>(null);
 
   const handleHostDrop = async () => {
@@ -85,6 +83,23 @@ export function useClientRoom(me: MeInfo, roomCode: string): ClientRoom {
       onSnapshot: (s) => { snapshotRef.current = s; },
       onReject: (reason) => setLastRejection(reason),
       onWelcome: () => setConnected(true),
+      onPresence: (roster) => {
+        peerToPlayerRef.current.clear();
+        playerToPeerRef.current.clear();
+        for (const { peerId, playerId } of roster) {
+          peerToPlayerRef.current.set(peerId, playerId);
+          playerToPeerRef.current.set(playerId, peerId);
+        }
+        if (hostPeerRef.current) {
+          const hostPlayerId = peerToPlayerRef.current.get(hostPeerRef.current);
+          if (hostPlayerId) deadHostPlayerIdRef.current = hostPlayerId;
+        }
+      },
+      onHostMigration: (newHostId) => {
+        const newPeerId = playerToPeerRef.current.get(newHostId);
+        if (newPeerId) hostPeerRef.current = newPeerId;
+        deadHostPlayerIdRef.current = newHostId;
+      },
     });
     clientRef.current = client;
 

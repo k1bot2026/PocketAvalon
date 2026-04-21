@@ -48,6 +48,10 @@ export const HostMessage = z.discriminatedUnion('type', [
   z.object({ type: z.literal('snapshot'), state: z.any() }),
   z.object({ type: z.literal('reject'), reason: z.string() }),
   z.object({ type: z.literal('host-migration'), newHostId: z.string() }),
+  z.object({ type: z.literal('presence'), roster: z.array(z.object({
+    peerId: z.string(),
+    playerId: z.string(),
+  })) }),
 ]);
 
 export type ActionT = z.infer<typeof ActionSchema>;

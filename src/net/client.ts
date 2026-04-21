@@ -16,6 +16,8 @@ export interface ClientOptions {
   onSnapshot?: (state: GameState) => void;
   onReject?: (reason: string) => void;
   onWelcome?: (yourPlayerId: string) => void;
+  onPresence?: (roster: Array<{ peerId: string; playerId: string }>) => void;
+  onHostMigration?: (newHostId: string) => void;
 }
 
 export interface Client {
@@ -71,7 +73,11 @@ export function createClient(opts: ClientOptions): Client {
         case 'reject':
           opts.onReject?.(msg.reason);
           break;
+        case 'presence':
+          opts.onPresence?.(msg.roster);
+          break;
         case 'host-migration':
+          opts.onHostMigration?.(msg.newHostId);
           break;
       }
     },

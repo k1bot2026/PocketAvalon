@@ -50,6 +50,15 @@ export function useHostRoom(hostPlayer: MeInfo, initialRoomCode?: string): HostR
     setSelfId(room.selfId);
     peerToPlayerRef.current.set(room.selfId, hostPlayer.id);
 
+    const broadcastPresence = () => {
+      const r = roomRef.current;
+      if (!r) return;
+      const roster = Array.from(peerToPlayerRef.current.entries()).map(
+        ([peerId, playerId]) => ({ peerId, playerId })
+      );
+      r.sendHost({ type: 'presence', roster });
+    };
+
     room.onClient((msg, peerId) => {
       if (msg.type === 'join') {
         const existingRoster = roster.find((x) => x.id === msg.player.id);
@@ -67,6 +76,7 @@ export function useHostRoom(hostPlayer: MeInfo, initialRoomCode?: string): HostR
         if (hostRef.current) {
           room.sendHost({ type: 'state', state: hostRef.current.getState() }, peerId);
         }
+        broadcastPresence();
         return;
       }
       if (msg.type === 'action') {
@@ -82,10 +92,12 @@ export function useHostRoom(hostPlayer: MeInfo, initialRoomCode?: string): HostR
       if (!hostRef.current) {
         // Pre-game: drop from roster.
         setRoster((r) => r.filter((p) => p.id !== playerId));
+        broadcastPresence();
         return;
       }
       // Mid-game: mark player disconnected and let engine handle auto-vote.
       hostRef.current.applyLocalAction({ type: 'set-disconnected', playerId });
+      broadcastPresence();
     });
 
     return () => {
