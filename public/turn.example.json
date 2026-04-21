@@ -1,0 +1,11 @@
+[
+  {
+    "urls": [
+      "turn:turn.example.com:3478?transport=udp",
+      "turn:turn.example.com:3478?transport=tcp",
+      "turns:turn.example.com:5349?transport=tcp"
+    ],
+    "username": "REPLACE_WITH_YOUR_USERNAME",
+    "credential": "REPLACE_WITH_YOUR_PASSWORD"
+  }
+]

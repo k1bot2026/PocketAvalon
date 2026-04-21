@@ -1,6 +1,7 @@
 import { joinRoom as joinTorrent, selfId as trysteroSelfId } from '@trystero-p2p/torrent';
 import { joinRoom as joinNostr } from '@trystero-p2p/nostr';
 import { joinRoom as joinMqtt } from '@trystero-p2p/mqtt';
+import { TURN_SERVERS } from './turn';
 import { ClientMessage, HostMessage, type ClientMessageT, type HostMessageT } from './protocol';
 
 export interface AvalonRoom {
@@ -17,11 +18,11 @@ export interface AvalonRoom {
 type Strategy = 'torrent' | 'nostr' | 'mqtt';
 
 function selectStrategy(): Strategy {
-  if (typeof window === 'undefined') return 'torrent';
+  if (typeof window === 'undefined') return 'mqtt';
   const params = new URLSearchParams(window.location.search);
   const s = params.get('signal');
   if (s === 'nostr' || s === 'mqtt' || s === 'torrent') return s;
-  return 'torrent';
+  return 'mqtt'; // MQTT is more reliable than BitTorrent across restrictive networks
 }
 
 const STRATEGY: Strategy = selectStrategy();
@@ -33,9 +34,12 @@ const HOST_CHANNEL = 'hst';
 export function joinAvalonRoom(roomCode: string): AvalonRoom {
   const lowered = roomCode.toLowerCase();
   const join = STRATEGY === 'nostr' ? joinNostr
-             : STRATEGY === 'mqtt' ? joinMqtt
-             : joinTorrent;
-  const room = join({ appId: APP_ID }, lowered);
+             : STRATEGY === 'torrent' ? joinTorrent
+             : joinMqtt;
+  const room = join(
+    { appId: APP_ID, turnConfig: TURN_SERVERS },
+    lowered,
+  );
   const [sendCliRaw, onCliRaw] = room.makeAction(CLIENT_CHANNEL);
   const [sendHstRaw, onHstRaw] = room.makeAction(HOST_CHANNEL);
 
@@ -94,6 +98,6 @@ export function buildJoinUrl(roomCode: string): string {
   const url = new URL(window.location.origin);
   url.pathname = '/play';
   url.searchParams.set('room', roomCode);
-  if (STRATEGY !== 'torrent') url.searchParams.set('signal', STRATEGY);
+  if (STRATEGY !== 'mqtt') url.searchParams.set('signal', STRATEGY);
   return url.toString();
 }
