@@ -32,6 +32,12 @@ export function useClientRoom(me: MeInfo, roomCode: string): ClientRoom {
   const snapshotRef = useRef<GameState | null>(null);
   const lastStateRef = useRef<GameState | null>(null);
 
+  const handleHostDrop = async () => {
+    // Promotion logic lands in Tasks 2.3–2.5. For now, just log so we can
+    // verify the detection is wired correctly.
+    console.warn('[client] host dropped — promotion not yet implemented');
+  };
+
   useEffect(() => {
     const room = joinAvalonRoom(roomCode);
     roomRef.current = room;
@@ -56,6 +62,12 @@ export function useClientRoom(me: MeInfo, roomCode: string): ClientRoom {
         hostPeerRef.current = peerId;
       }
       client.handleHostMessage(msg);
+    });
+
+    room.onPeerLeave((peerId) => {
+      if (hostPeerRef.current === peerId) {
+        void handleHostDrop();
+      }
     });
 
     // Once at least one peer has joined, send the join message.
