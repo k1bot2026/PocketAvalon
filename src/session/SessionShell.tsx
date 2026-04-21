@@ -199,10 +199,7 @@ export function SessionShell() {
   return (
     <div className="pa-session-shell" data-phase={state.phase}>
       <DisconnectBanner
-        players={state.players}
-        phase={state.phase}
-        isLeader={isLeader}
-        onKick={(targetId) => dispatch({ type: 'kick', playerId: me?.id ?? '', targetId })}
+        disconnectedNames={state.players.filter(p => p.disconnected).map(p => p.name)}
       />
       {showQuestTrack && <QuestTrack state={state} />}
       {body}
