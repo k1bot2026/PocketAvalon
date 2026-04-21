@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/ui/primitives/Button';
 import { RulesHelp } from './RulesHelp';
 import './Lobby.css';
@@ -26,6 +26,13 @@ export function Lobby({ onHost, onJoin, initialRoomCode }: LobbyProps) {
   const [color, setColor] = useState(() => readStored(STORAGE_COLOR, COLORS[0]!));
   const [roomCode, setRoomCode] = useState(() => (initialRoomCode ?? '').toUpperCase());
   const [joining, setJoining] = useState(() => !!initialRoomCode);
+  const nameInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    if (initialRoomCode) {
+      nameInputRef.current?.focus();
+    }
+  }, [initialRoomCode]);
 
   const persist = (nextName: string, nextColor: string) => {
     try {
@@ -54,6 +61,7 @@ export function Lobby({ onHost, onJoin, initialRoomCode }: LobbyProps) {
       <label className="pa-lobby-field">
         <span>Your name</span>
         <input
+          ref={nameInputRef}
           type="text"
           value={name}
           maxLength={16}
