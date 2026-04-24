@@ -1,5 +1,6 @@
-import type { GameState, PlayerId } from './types';
+import type { Allegiance, GameState, PlayerId } from './types';
 import type { PlotCardId } from './plot-cards';
+import { resolveClaimedAllegiance, troublemakerReveal } from './reveal';
 
 export interface PlotPlayContext {
   state: GameState;
@@ -49,12 +50,32 @@ function effectRestoreYourHonor({ state, casterId, targets }: PlotPlayContext): 
   };
 }
 
-function effectAmbush(_ctx: PlotPlayContext): PlotPlayResult {
-  throw new Error('ambush: not yet implemented');
+function effectAmbush({ state, casterId, targets }: PlotPlayContext): PlotPlayResult {
+  const indexStr = targets['questVoterIndex'];
+  if (indexStr === undefined) throw new Error('ambush: missing questVoterIndex target');
+  const index = parseInt(indexStr, 10);
+  const quest = state.quests[state.quests.length - 1];
+  if (!quest || !quest.questVotes || quest.questVotes.length === 0) {
+    throw new Error('ambush: no quest votes available');
+  }
+  const vote = quest.questVotes[index];
+  if (vote === undefined) throw new Error(`ambush: questVoterIndex ${index} out of range`);
+  return {
+    state,
+    publicRevealed: { cardId: 'ambush', casterId },
+    privatePayload: { vote, voterIndex: index },
+  };
 }
 
-function effectCharge(_ctx: PlotPlayContext): PlotPlayResult {
-  throw new Error('charge: not yet implemented');
+function effectCharge({ state, casterId }: PlotPlayContext): PlotPlayResult {
+  const players = state.players.map(p =>
+    p.id === casterId ? { ...p, publicVote: true } : p,
+  );
+  return {
+    state: { ...state, players },
+    publicRevealed: { cardId: 'charge', casterId },
+    privatePayload: null,
+  };
 }
 
 function effectLeadToVictory({ state, casterId }: PlotPlayContext): PlotPlayResult {
@@ -68,22 +89,105 @@ function effectLeadToVictory({ state, casterId }: PlotPlayContext): PlotPlayResu
   };
 }
 
-function effectShowYourTrueNature(_ctx: PlotPlayContext): PlotPlayResult {
-  throw new Error('show-your-true-nature: not yet implemented');
+function effectShowYourTrueNature({ state, casterId, targets }: PlotPlayContext): PlotPlayResult {
+  const recipientId = targets['recipient'];
+  const audienceId = targets['audience'];
+  if (!recipientId || !audienceId) throw new Error('show-your-true-nature: missing recipient or audience');
+  const recipient = state.players.find(p => p.id === recipientId);
+  if (!recipient) throw new Error('show-your-true-nature: recipient not found');
+  // Transfer card to recipient — they'll reveal to audience via follow-up UI
+  const players = state.players.map(p =>
+    p.id === recipientId
+      ? { ...p, plotHand: [...(p.plotHand ?? []), 'show-your-true-nature'] }
+      : p,
+  );
+  return {
+    state: { ...state, players },
+    publicRevealed: {
+      cardId: 'show-your-true-nature',
+      casterId,
+      recipientId,
+      audienceId,
+    },
+    privatePayload: null,
+  };
 }
 
-function effectShowYourStrength(_ctx: PlotPlayContext): PlotPlayResult {
-  throw new Error('show-your-strength: not yet implemented');
+function effectShowYourStrength({ state, casterId, targets }: PlotPlayContext): PlotPlayResult {
+  const audienceId = targets['audience'];
+  if (!audienceId) throw new Error('show-your-strength: missing audience target');
+  const caster = state.players.find(p => p.id === casterId);
+  if (!caster) throw new Error('show-your-strength: caster not found');
+
+  let revealResult;
+  if (caster.role === 'troublemaker') {
+    revealResult = troublemakerReveal(caster, state.lancelotSwapped);
+  } else {
+    const claimed = (targets['claimed'] ?? caster.allegiance) as Allegiance;
+    revealResult = resolveClaimedAllegiance(caster, claimed, state.lancelotSwapped);
+  }
+
+  return {
+    state,
+    publicRevealed: {
+      cardId: 'show-your-strength',
+      casterId,
+      audienceId,
+      revealed: revealResult.revealed,
+      wasLie: revealResult.wasLie,
+    },
+    privatePayload: null,
+  };
 }
 
-function effectTheKingReturns(_ctx: PlotPlayContext): PlotPlayResult {
-  throw new Error('the-king-returns: not yet implemented');
+function effectTheKingReturns({ state, casterId }: PlotPlayContext): PlotPlayResult {
+  const quest = state.quests[state.quests.length - 1];
+  if (!quest || !quest.approved) {
+    throw new Error('the-king-returns: no approved team vote to flip');
+  }
+  const nextLeaderIndex = (state.leaderIndex + 1) % state.players.length;
+  return {
+    state: {
+      ...state,
+      phase: 'TEAM_VOTE',
+      leaderIndex: nextLeaderIndex,
+      quests: state.quests.slice(0, -1),
+    },
+    publicRevealed: { cardId: 'the-king-returns', casterId, newLeaderIndex: nextLeaderIndex },
+    privatePayload: null,
+  };
 }
 
-function effectWeFoundYou(_ctx: PlotPlayContext): PlotPlayResult {
-  throw new Error('we-found-you: not yet implemented');
+function effectWeFoundYou({ state, casterId, targets }: PlotPlayContext): PlotPlayResult {
+  const victimId = targets['victim'];
+  if (!victimId) throw new Error('we-found-you: missing victim target');
+  const players = state.players.map(p =>
+    p.id === victimId ? { ...p, nextQuestCardFaceUp: true } : p,
+  );
+  return {
+    state: { ...state, players },
+    publicRevealed: { cardId: 'we-found-you', casterId, victimId },
+    privatePayload: null,
+  };
 }
 
-function effectAreYouTheOne(_ctx: PlotPlayContext): PlotPlayResult {
-  throw new Error('are-you-the-one: not yet implemented');
+function effectAreYouTheOne({ state, casterId, targets }: PlotPlayContext): PlotPlayResult {
+  const neighborId = targets['neighbor'];
+  if (!neighborId) throw new Error('are-you-the-one: missing neighbor target');
+  const neighbor = state.players.find(p => p.id === neighborId);
+  if (!neighbor) throw new Error('are-you-the-one: neighbor not found');
+
+  let revealResult;
+  if (neighbor.role === 'troublemaker') {
+    revealResult = troublemakerReveal(neighbor, state.lancelotSwapped);
+  } else {
+    const claimed = (targets['neighborClaimed'] ?? neighbor.allegiance) as Allegiance;
+    revealResult = resolveClaimedAllegiance(neighbor, claimed, state.lancelotSwapped);
+  }
+
+  return {
+    state,
+    publicRevealed: { cardId: 'are-you-the-one', casterId, neighborId },
+    privatePayload: { revealed: revealResult.revealed, wasLie: revealResult.wasLie, neighborId },
+  };
 }
