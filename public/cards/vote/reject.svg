@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 270" width="200" height="270" role="img" aria-label="Vote reject token">
+  <title>Reject Vote</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A0B0B"/>
+      <stop offset="100%" stop-color="#0B1A2E"/>
+    </linearGradient>
+    <linearGradient id="diamond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A93431"/>
+      <stop offset="100%" stop-color="#7A1C1E"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="40%">
+      <stop offset="0%" stop-color="#7A1C1E" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0B1A2E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="200" height="270" fill="url(#bg)"/>
+  <rect width="200" height="270" fill="url(#glow)"/>
+
+  <!-- Crimson border -->
+  <rect x="8" y="8" width="184" height="254" rx="6" fill="none" stroke="#A93431" stroke-width="2.5"/>
+  <rect x="13" y="13" width="174" height="244" rx="4" fill="none" stroke="#7A1C1E" stroke-width="1" stroke-opacity="0.5"/>
+
+  <!-- Corner ornaments — dark spikes -->
+  <polygon points="8,8 24,8 8,24" fill="#A93431" opacity="0.8"/>
+  <polygon points="192,8 176,8 192,24" fill="#A93431" opacity="0.8"/>
+  <polygon points="8,262 24,262 8,246" fill="#A93431" opacity="0.8"/>
+  <polygon points="192,262 176,262 192,246" fill="#A93431" opacity="0.8"/>
+
+  <!-- Large diamond shape -->
+  <polygon points="100,52 164,135 100,218 36,135" fill="url(#diamond)"/>
+  <!-- Diamond facet shading -->
+  <polygon points="100,52 36,135 100,135" fill="#0B1A2E" opacity="0.3"/>
+  <polygon points="100,218 164,135 100,135" fill="#F3E6C8" opacity="0.08"/>
+  <!-- Inner diamond ring -->
+  <polygon points="100,72 144,135 100,198 56,135" fill="none" stroke="#F3E6C8" stroke-width="1.5" stroke-opacity="0.3"/>
+
+  <!-- Skull/dark crown above diamond -->
+  <polygon points="78,46 82,32 100,28 118,32 122,46" fill="#7A1C1E"/>
+  <polygon points="78,46 84,38 90,46" fill="#0B1A2E" opacity="0.6"/>
+  <polygon points="110,46 116,38 122,46" fill="#0B1A2E" opacity="0.6"/>
+  <rect x="76" y="44" width="48" height="8" rx="2" fill="#A93431"/>
+
+  <!-- X / reject symbol -->
+  <line x1="75" y1="110" x2="125" y2="160" stroke="#F3E6C8" stroke-width="8" stroke-linecap="round"/>
+  <line x1="125" y1="110" x2="75" y2="160" stroke="#F3E6C8" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- "REJECT" text label -->
+  <rect x="35" y="228" width="130" height="22" rx="4" fill="#A93431" opacity="0.2"/>
+  <text x="100" y="243" font-family="Georgia,serif" font-size="11" font-weight="bold" fill="#A93431" text-anchor="middle" letter-spacing="1.5">REJECT</text>
+
+  <!-- Bottom label -->
+  <rect x="0" y="248" width="200" height="22" fill="#0B1A2E" opacity="0.85"/>
+  <rect x="0" y="248" width="200" height="2" fill="#A93431"/>
+  <text x="100" y="264" font-family="Georgia,serif" font-size="9" fill="#F3E6C8" text-anchor="middle" letter-spacing="1" opacity="0.7">TEAM VOTE</text>
+</svg>

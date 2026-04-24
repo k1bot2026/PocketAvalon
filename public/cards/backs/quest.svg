@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 270" width="200" height="270" role="img" aria-label="Quest card back">
+  <title>Quest Card Back</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E3048"/>
+      <stop offset="100%" stop-color="#0B1A2E"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="45%" r="40%">
+      <stop offset="0%" stop-color="#D4A843" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0B1A2E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="200" height="270" fill="url(#bg)"/>
+  <rect width="200" height="270" fill="url(#glow)"/>
+
+  <!-- Border — double gold rule -->
+  <rect x="8" y="8" width="184" height="254" rx="6" fill="none" stroke="#B8922E" stroke-width="2"/>
+  <rect x="12" y="12" width="176" height="246" rx="4" fill="none" stroke="#D4A843" stroke-width="1" stroke-opacity="0.4"/>
+
+  <!-- Radiating lines from center (quest/sun motif) -->
+  <g opacity="0.12" stroke="#D4A843" stroke-width="1">
+    <line x1="100" y1="135" x2="100" y2="30"/>
+    <line x1="100" y1="135" x2="100" y2="240"/>
+    <line x1="100" y1="135" x2="30" y2="135"/>
+    <line x1="100" y1="135" x2="170" y2="135"/>
+    <line x1="100" y1="135" x2="51" y2="86"/>
+    <line x1="100" y1="135" x2="149" y2="184"/>
+    <line x1="100" y1="135" x2="149" y2="86"/>
+    <line x1="100" y1="135" x2="51" y2="184"/>
+  </g>
+
+  <!-- Central chalice (quest = the grail) -->
+  <!-- Cup bowl -->
+  <polygon points="76,95 124,95 118,145 82,145" fill="#B8922E" opacity="0.9"/>
+  <polygon points="76,95 82,145 100,135 118,145 124,95" fill="#D4A843" opacity="0.5"/>
+  <!-- Cup rim -->
+  <rect x="72" y="90" width="56" height="8" rx="3" fill="#D4A843"/>
+  <!-- Stem -->
+  <rect x="95" y="145" width="10" height="28" rx="2" fill="#B8922E"/>
+  <!-- Base -->
+  <ellipse cx="100" cy="176" rx="24" ry="6" fill="#D4A843"/>
+  <!-- Star/glow highlight in cup -->
+  <polygon points="100,100 104,112 116,112 106,120 110,132 100,124 90,132 94,120 84,112 96,112" fill="#F3E6C8" opacity="0.5"/>
+
+  <!-- Corner ornaments -->
+  <polygon points="8,8 20,8 8,20" fill="#B8922E" opacity="0.7"/>
+  <polygon points="192,8 180,8 192,20" fill="#B8922E" opacity="0.7"/>
+  <polygon points="8,262 20,262 8,250" fill="#B8922E" opacity="0.7"/>
+  <polygon points="192,262 180,262 192,250" fill="#B8922E" opacity="0.7"/>
+
+  <!-- Bottom label -->
+  <rect x="0" y="240" width="200" height="30" fill="#0B1A2E" opacity="0.9"/>
+  <rect x="0" y="240" width="200" height="2" fill="#B8922E"/>
+  <text x="100" y="260" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#F3E6C8" text-anchor="middle" letter-spacing="2">QUEST</text>
+</svg>

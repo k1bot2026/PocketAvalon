@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 270" width="200" height="270" role="img" aria-label="Vote card back">
+  <title>Vote Card Back</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0B1A2E"/>
+      <stop offset="50%" stop-color="#1E3048"/>
+      <stop offset="100%" stop-color="#0B1A2E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="200" height="270" fill="url(#bg)"/>
+
+  <!-- Border — split purple/gold (approve left, reject right) -->
+  <rect x="8" y="8" width="88" height="254" rx="6" fill="#468E8E" opacity="0.08"/>
+  <rect x="104" y="8" width="88" height="254" rx="6" fill="#7A1C1E" opacity="0.08"/>
+  <rect x="8" y="8" width="184" height="254" rx="6" fill="none" stroke="#B8922E" stroke-width="2"/>
+
+  <!-- Divider line -->
+  <line x1="100" y1="20" x2="100" y2="250" stroke="#B8922E" stroke-width="1" stroke-opacity="0.4" stroke-dasharray="4,4"/>
+
+  <!-- Left: APPROVE diamond -->
+  <!-- Diamond shape -->
+  <polygon points="52,82 76,135 52,188 28,135" fill="#468E8E" opacity="0.7"/>
+  <polygon points="52,82 76,135 52,188" fill="#5AA068" opacity="0.5"/>
+  <polygon points="52,82 28,135 52,108" fill="#F3E6C8" opacity="0.15"/>
+  <!-- Crown on diamond -->
+  <polygon points="40,72 46,66 52,72 58,66 64,72" fill="#D4A843" opacity="0.8"/>
+  <!-- A glyph -->
+  <text x="52" y="140" font-family="Georgia,serif" font-size="20" font-weight="bold" fill="#F3E6C8" text-anchor="middle" opacity="0.8">✓</text>
+
+  <!-- Right: REJECT diamond -->
+  <polygon points="148,82 172,135 148,188 124,135" fill="#7A1C1E" opacity="0.7"/>
+  <polygon points="148,82 172,135 148,188" fill="#A93431" opacity="0.5"/>
+  <polygon points="148,82 124,135 148,108" fill="#F3E6C8" opacity="0.15"/>
+  <!-- X on diamond -->
+  <text x="148" y="140" font-family="Georgia,serif" font-size="18" font-weight="bold" fill="#F3E6C8" text-anchor="middle" opacity="0.8">✕</text>
+
+  <!-- Corner ornaments -->
+  <polygon points="8,8 22,8 8,22" fill="#B8922E" opacity="0.6"/>
+  <polygon points="192,8 178,8 192,22" fill="#B8922E" opacity="0.6"/>
+  <polygon points="8,262 22,262 8,248" fill="#B8922E" opacity="0.6"/>
+  <polygon points="192,262 178,262 192,248" fill="#B8922E" opacity="0.6"/>
+
+  <!-- Bottom label -->
+  <rect x="0" y="240" width="200" height="30" fill="#0B1A2E" opacity="0.9"/>
+  <rect x="0" y="240" width="200" height="2" fill="#B8922E"/>
+  <text x="100" y="260" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#F3E6C8" text-anchor="middle" letter-spacing="2">VOTE</text>
+</svg>

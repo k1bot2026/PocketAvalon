@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 270" width="200" height="270" role="img" aria-label="Quest success — golden chalice">
+  <title>Quest Success</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E3048"/>
+      <stop offset="100%" stop-color="#0B1A2E"/>
+    </linearGradient>
+    <linearGradient id="chalice-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D4A843"/>
+      <stop offset="100%" stop-color="#B8922E"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="45%">
+      <stop offset="0%" stop-color="#D4A843" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0B1A2E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="200" height="270" fill="url(#bg)"/>
+  <rect width="200" height="270" fill="url(#glow)"/>
+
+  <!-- Border — double gold -->
+  <rect x="8" y="8" width="184" height="254" rx="6" fill="none" stroke="#D4A843" stroke-width="2.5"/>
+  <rect x="13" y="13" width="174" height="244" rx="4" fill="none" stroke="#B8922E" stroke-width="1" stroke-opacity="0.5"/>
+
+  <!-- Rays of light from chalice -->
+  <g opacity="0.2" stroke="#D4A843" stroke-width="1.5">
+    <line x1="100" y1="100" x2="100" y2="30"/>
+    <line x1="100" y1="100" x2="140" y2="48"/>
+    <line x1="100" y1="100" x2="60" y2="48"/>
+    <line x1="100" y1="100" x2="160" y2="70"/>
+    <line x1="100" y1="100" x2="40" y2="70"/>
+  </g>
+
+  <!-- Chalice — large golden, angular geometric -->
+  <!-- Handles -->
+  <path d="M 72,105 Q 48,105 48,125 Q 48,145 72,145" fill="none" stroke="url(#chalice-body)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 128,105 Q 152,105 152,125 Q 152,145 128,145" fill="none" stroke="url(#chalice-body)" stroke-width="6" stroke-linecap="round"/>
+  <!-- Bowl — angular trapezoid -->
+  <polygon points="68,85 132,85 128,155 72,155" fill="url(#chalice-body)"/>
+  <!-- Bowl interior (darker) -->
+  <polygon points="75,92 125,92 122,145 78,145" fill="#B8922E" opacity="0.6"/>
+  <!-- Rim -->
+  <rect x="62" y="80" width="76" height="10" rx="4" fill="#D4A843"/>
+  <rect x="64" y="82" width="72" height="6" rx="3" fill="#F3E6C8" opacity="0.3"/>
+  <!-- Stem -->
+  <rect x="93" y="155" width="14" height="30" rx="3" fill="url(#chalice-body)"/>
+  <!-- Base -->
+  <ellipse cx="100" cy="188" rx="32" ry="8" fill="#D4A843"/>
+  <ellipse cx="100" cy="188" rx="28" ry="6" fill="#B8922E" opacity="0.5"/>
+
+  <!-- Star burst in the cup -->
+  <polygon points="100,100 103,110 113,110 105,116 108,126 100,120 92,126 95,116 87,110 97,110"
+    fill="#F3E6C8" opacity="0.8"/>
+
+  <!-- "SUCCESS" label at top -->
+  <rect x="30" y="30" width="140" height="24" rx="4" fill="#D4A843" opacity="0.15"/>
+  <text x="100" y="46" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#D4A843" text-anchor="middle" letter-spacing="1.5">SUCCESS</text>
+
+  <!-- Bottom label -->
+  <rect x="0" y="240" width="200" height="30" fill="#0B1A2E" opacity="0.9"/>
+  <rect x="0" y="240" width="200" height="2" fill="#D4A843"/>
+  <text x="100" y="260" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#D4A843" text-anchor="middle" letter-spacing="2">QUEST RESULT</text>
+</svg>

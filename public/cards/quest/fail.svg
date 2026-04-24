@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 270" width="200" height="270" role="img" aria-label="Quest fail — burning chalice">
+  <title>Quest Fail</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3A0A0C"/>
+      <stop offset="100%" stop-color="#0B1A2E"/>
+    </linearGradient>
+    <linearGradient id="chalice-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A93431"/>
+      <stop offset="100%" stop-color="#7A1C1E"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="35%" r="40%">
+      <stop offset="0%" stop-color="#A93431" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0B1A2E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="200" height="270" fill="url(#bg)"/>
+  <rect width="200" height="270" fill="url(#glow)"/>
+
+  <!-- Border — crimson -->
+  <rect x="8" y="8" width="184" height="254" rx="6" fill="none" stroke="#A93431" stroke-width="2.5"/>
+  <rect x="13" y="13" width="174" height="244" rx="4" fill="none" stroke="#7A1C1E" stroke-width="1" stroke-opacity="0.5"/>
+
+  <!-- Flames above chalice — angular geometric fire -->
+  <!-- Center tall flame -->
+  <polygon points="100,38 92,62 100,58 108,62" fill="#D4A843" opacity="0.9"/>
+  <polygon points="100,38 93,55 100,52 107,55" fill="#F3E6C8" opacity="0.6"/>
+  <!-- Left flame -->
+  <polygon points="82,48 76,68 84,64 88,68" fill="#A93431" opacity="0.85"/>
+  <!-- Right flame -->
+  <polygon points="118,48 112,68 120,64 124,68" fill="#A93431" opacity="0.85"/>
+  <!-- Outer left -->
+  <polygon points="68,58 62,74 70,70" fill="#7A1C1E" opacity="0.7"/>
+  <!-- Outer right -->
+  <polygon points="132,58 126,74 134,70" fill="#7A1C1E" opacity="0.7"/>
+
+  <!-- Chalice — cracked, dark -->
+  <!-- Handles -->
+  <path d="M 72,105 Q 48,105 48,125 Q 48,145 72,145" fill="none" stroke="url(#chalice-body)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M 128,105 Q 152,105 152,125 Q 152,145 128,145" fill="none" stroke="url(#chalice-body)" stroke-width="6" stroke-linecap="round"/>
+  <!-- Bowl -->
+  <polygon points="68,85 132,85 128,155 72,155" fill="url(#chalice-body)"/>
+  <!-- Interior fire glow -->
+  <polygon points="75,92 125,92 122,145 78,145" fill="#D4A843" opacity="0.25"/>
+  <!-- Crack line -->
+  <polyline points="102,90 98,108 106,125 100,150" fill="none" stroke="#0B1A2E" stroke-width="2" stroke-opacity="0.7"/>
+  <!-- Rim -->
+  <rect x="62" y="80" width="76" height="10" rx="4" fill="#A93431"/>
+  <rect x="64" y="82" width="72" height="6" rx="3" fill="#7A1C1E" opacity="0.5"/>
+  <!-- Stem -->
+  <rect x="93" y="155" width="14" height="30" rx="3" fill="url(#chalice-body)"/>
+  <!-- Base -->
+  <ellipse cx="100" cy="188" rx="32" ry="8" fill="#A93431"/>
+  <ellipse cx="100" cy="188" rx="28" ry="6" fill="#7A1C1E" opacity="0.5"/>
+
+  <!-- "FAIL" label at top -->
+  <rect x="50" y="28" width="100" height="24" rx="4" fill="#A93431" opacity="0.2"/>
+  <text x="100" y="44" font-family="Georgia,serif" font-size="15" font-weight="bold" fill="#A93431" text-anchor="middle" letter-spacing="2">FAIL</text>
+
+  <!-- Bottom label -->
+  <rect x="0" y="240" width="200" height="30" fill="#0B1A2E" opacity="0.9"/>
+  <rect x="0" y="240" width="200" height="2" fill="#A93431"/>
+  <text x="100" y="260" font-family="Georgia,serif" font-size="10" font-weight="bold" fill="#A93431" text-anchor="middle" letter-spacing="2">QUEST RESULT</text>
+</svg>
