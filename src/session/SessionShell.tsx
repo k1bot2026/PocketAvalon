@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useGameSession } from './GameSessionProvider';
 import { PlotHand } from '@/ui/cards/PlotHand';
+import { PlayedPlotCardReveal } from '@/ui/cards/PlayedPlotCardReveal';
+import type { PlotCardId } from '@/ui/cards/PlayedPlotCardReveal';
 import { QuestTrack } from '@/ui/quest-track/QuestTrack';
 import { RoleReveal } from '@/ui/screens/RoleReveal';
 import { Night } from '@/ui/screens/Night';
@@ -28,6 +30,7 @@ const IN_GAME_PHASES = new Set([
 export function SessionShell() {
   const { state, myPlayerId, privatePayload, dispatch, isHost, onPlayAgain } = useGameSession();
   const [ladyAllegiance, setLadyAllegiance] = useState<Allegiance | null>(null);
+  const [playedPlot, setPlayedPlot] = useState<{ cardId: PlotCardId; playerName: string } | null>(null);
   const requiredTeamSize = useMemo(
     () => state ? (teamSizeTable(state.config.playerCount)[state.currentRound - 1] ?? 0) : 0,
     [state],
@@ -219,6 +222,13 @@ export function SessionShell() {
       {body}
       {showRoleBadge && me && <ViewRoleBadge role={me.role} />}
       {SHOW_PLOT_HAND && <PlotHand cards={[]} />}
+      {playedPlot && (
+        <PlayedPlotCardReveal
+          cardId={playedPlot.cardId}
+          playerName={playedPlot.playerName}
+          onDismiss={() => setPlayedPlot(null)}
+        />
+      )}
       <LeaderOverlay
         isLeader={isLeader}
         phase={state.phase}
