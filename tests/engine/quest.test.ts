@@ -256,3 +256,84 @@ describe('Brute role (Task 4.3)', () => {
     expect(() => castQuestVote(mkBruteState(4), 'brute', 'success')).not.toThrow();
   });
 });
+
+describe('Revealer role (Task 4.4)', () => {
+  function mkRevealerState(round: number, questResults: Array<'success' | 'fail' | null>): GameState {
+    const players = [
+      { id: 'revealer', name: 'Revealer', avatarColor: '#aaa', role: 'revealer' as const, allegiance: 'good' as const, disconnected: false, sittingOut: false },
+      { id: 'servant', name: 'Servant', avatarColor: '#aaa', role: 'loyal-servant' as const, allegiance: 'good' as const, disconnected: false, sittingOut: false },
+      { id: 'merlin', name: 'Merlin', avatarColor: '#aaa', role: 'merlin' as const, allegiance: 'good' as const, disconnected: false, sittingOut: false },
+      { id: 'assassin', name: 'Assassin', avatarColor: '#aaa', role: 'assassin' as const, allegiance: 'evil' as const, disconnected: false, sittingOut: false },
+      { id: 'minion', name: 'Minion', avatarColor: '#aaa', role: 'minion' as const, allegiance: 'evil' as const, disconnected: false, sittingOut: false },
+    ];
+    const quest: import('@/engine/types').QuestRecord = {
+      leaderId: 'revealer', proposedTeam: ['revealer', 'assassin'],
+      teamVotes: { revealer: 'approve', servant: 'approve', merlin: 'approve', assassin: 'approve', minion: 'approve' },
+      approved: true, questVotedBy: ['revealer', 'assassin'], questVotes: ['success', 'fail'],
+    };
+    return {
+      config: {
+        playerCount: 5, roles: { merlin: true, percival: false, assassin: true, morgana: false, mordred: false, oberon: false, revealer: true },
+        modules: { ladyOfTheLake: false, excalibur: false, sorcerer: false, lancelot: false },
+        narration: { tts: true, language: 'en', beatTimerSeconds: 6, revealTimerSeconds: 10, hapticsOnly: false },
+      },
+      players, leaderIndex: 0, phase: 'QUEST',
+      nightBeatIndex: 0, nightBeats: [], currentRound: round,
+      currentProposal: ['revealer', 'assassin'], rejectsThisRound: 0,
+      questResults,
+      quests: [quest],
+      ladyHistory: [], lancelotSwapped: false, lancelotDeck: [],
+    };
+  }
+
+  it('Revealer is NOT flagged after first personal fail (no prior revealer-fail in quests)', () => {
+    // No prior quests where Revealer was on a failing team
+    const s = mkRevealerState(1, [null, null, null, null, null]);
+    const result = tallyQuest(s);
+    const revealer = result.players.find(p => p.id === 'revealer')!;
+    expect(revealer.revealed).toBeFalsy();
+  });
+
+  it('Revealer IS flagged after second personal fail (one prior revealer-fail in quests history)', () => {
+    // Add a prior completed quest where Revealer was on the team and it failed
+    const base = mkRevealerState(2, ['fail', null, null, null, null]);
+    const priorQuest: import('@/engine/types').QuestRecord = {
+      leaderId: 'revealer', proposedTeam: ['revealer', 'servant'],
+      teamVotes: {}, approved: true, questVotedBy: ['revealer', 'servant'],
+      questVotes: ['success', 'fail'], result: 'fail', failCount: 1,
+    };
+    const s = { ...base, quests: [priorQuest, base.quests[0]!] };
+    const result = tallyQuest(s);
+    const revealer = result.players.find(p => p.id === 'revealer')!;
+    expect(revealer.revealed).toBe(true);
+  });
+
+  it('non-Revealer on failed quest is not flagged', () => {
+    const base = mkRevealerState(2, ['fail', null, null, null, null]);
+    const priorQuest: import('@/engine/types').QuestRecord = {
+      leaderId: 'revealer', proposedTeam: ['revealer', 'servant'],
+      teamVotes: {}, approved: true, questVotedBy: ['revealer', 'servant'],
+      questVotes: ['success', 'fail'], result: 'fail', failCount: 1,
+    };
+    const s = { ...base, quests: [priorQuest, base.quests[0]!] };
+    const result = tallyQuest(s);
+    const assassin = result.players.find(p => p.id === 'assassin')!;
+    expect(assassin.revealed).toBeFalsy();
+  });
+
+  it('Revealer on a successful quest is not flagged even with one prior fail', () => {
+    const base = mkRevealerState(2, ['fail', null, null, null, null]);
+    const priorQuest: import('@/engine/types').QuestRecord = {
+      leaderId: 'revealer', proposedTeam: ['revealer', 'servant'],
+      teamVotes: {}, approved: true, questVotedBy: ['revealer', 'servant'],
+      questVotes: ['success', 'fail'], result: 'fail', failCount: 1,
+    };
+    const successQuest: import('@/engine/types').QuestRecord = {
+      ...base.quests[0]!, questVotes: ['success', 'success'],
+    };
+    const s = { ...base, quests: [priorQuest, successQuest] };
+    const result = tallyQuest(s);
+    const revealer = result.players.find(p => p.id === 'revealer')!;
+    expect(revealer.revealed).toBeFalsy();
+  });
+});

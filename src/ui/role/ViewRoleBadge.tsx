@@ -7,15 +7,16 @@ import './ViewRoleBadge.css';
 
 export interface ViewRoleBadgeProps {
   role: Role;
+  revealed?: boolean;
 }
 
-export function ViewRoleBadge({ role }: ViewRoleBadgeProps) {
+export function ViewRoleBadge({ role, revealed }: ViewRoleBadgeProps) {
   const [open, setOpen] = useState(false);
-  const [revealed, setRevealed] = useState(false);
+  const [cardShown, setCardShown] = useState(false);
 
   const handleClose = () => {
     setOpen(false);
-    setRevealed(false);
+    setCardShown(false);
   };
 
   return (
@@ -27,13 +28,14 @@ export function ViewRoleBadge({ role }: ViewRoleBadgeProps) {
         title="View your role"
       >
         <span className="pa-view-role-icon" aria-hidden>☰</span>
+        {revealed && <span className="pa-view-role-revealed-flag" aria-label="Revealed" title="You have been revealed to all players" />}
       </button>
 
       <Sheet open={open} onClose={handleClose} title="Your role">
-        {!revealed ? (
+        {!cardShown ? (
           <div className="pa-view-role-cover">
             <p>Hold the phone privately before revealing.</p>
-            <Button onClick={() => setRevealed(true)}>Reveal</Button>
+            <Button onClick={() => setCardShown(true)}>Reveal</Button>
             <Button variant="ghost" onClick={handleClose}>Cancel</Button>
           </div>
         ) : (

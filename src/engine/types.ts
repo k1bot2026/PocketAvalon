@@ -31,6 +31,7 @@ export interface Player {
   allegiance: Allegiance;
   disconnected: boolean;
   sittingOut: boolean;
+  revealed?: boolean;
 }
 
 export interface GameConfig {

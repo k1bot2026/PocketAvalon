@@ -47,8 +47,22 @@ export function tallyQuest(s: GameState): GameState {
   const successes = questResults.filter(r => r === 'success').length;
   const fails = questResults.filter(r => r === 'fail').length;
 
+  // Revealer: flip revealed=true on their second failed quest participation
+  let players = s.players;
+  if (failed) {
+    const completedQuests = s.quests.slice(0, -1); // exclude current (being tallied)
+    players = players.map(p => {
+      if (p.role !== 'revealer' || !q.proposedTeam.includes(p.id)) return p;
+      const priorRevealerFails = completedQuests.filter(
+        cq => cq.result === 'fail' && cq.proposedTeam.includes(p.id),
+      ).length;
+      return priorRevealerFails >= 1 ? { ...p, revealed: true } : p;
+    });
+  }
+
   const nextState: GameState = {
     ...s,
+    players,
     phase: 'QUEST_RESOLVED',
     quests: [...s.quests.slice(0, -1), resolvedQuest],
     questResults,
