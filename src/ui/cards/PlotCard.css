@@ -1,0 +1,76 @@
+.pa-plot-card {
+  display: inline-block;
+}
+
+.pa-plot-card-front {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(160deg, #1A2E48, #0D1E32);
+  border-radius: var(--card-radius, 14px);
+  overflow: hidden;
+  border: 1px solid var(--card-gold, #B8922E);
+}
+
+.pa-plot-card-art {
+  width: 100%;
+  flex: 1;
+  object-fit: cover;
+  min-height: 0;
+  opacity: 0.6;
+}
+
+.pa-plot-card-info {
+  padding: var(--gap-xs, 4px) var(--gap-sm, 8px) var(--gap-sm, 8px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xs, 4px);
+  background: rgba(11, 18, 38, 0.9);
+}
+
+.pa-plot-card-title {
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  color: var(--card-gold-hi, #E6BE52);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.pa-plot-card-rules {
+  font-size: 0.65rem;
+  color: var(--color-ink-muted, #B8B0A0);
+  line-height: 1.3;
+}
+
+.pa-plot-card-play {
+  margin-top: var(--gap-xs, 4px);
+  padding: 4px var(--gap-sm, 8px);
+  background: var(--card-gold, #B8922E);
+  color: #1A140B;
+  border: none;
+  border-radius: var(--r-sm, 6px);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  min-height: 44px;
+  transition: background var(--t-fast, 120ms);
+}
+
+.pa-plot-card-play:hover {
+  background: var(--card-gold-hi, #E6BE52);
+}
+
+.pa-plot-card-play:focus-visible {
+  outline: 2px solid var(--card-gold-hi, #E6BE52);
+  outline-offset: 2px;
+}
+
+.pa-plot-card-back-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--card-radius, 14px);
+}
