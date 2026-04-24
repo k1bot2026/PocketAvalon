@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 270" width="200" height="270" role="img" aria-label="Morgana portrait">
+  <title>Morgana</title>
+  <defs>
+    <clipPath id="card-clip">
+      <rect width="200" height="270" rx="0"/>
+    </clipPath>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7A1C1E"/>
+      <stop offset="100%" stop-color="#1E3048"/>
+    </linearGradient>
+    <linearGradient id="ground-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B8922E" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#7A1C1E" stop-opacity="0.8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="200" height="270" fill="url(#bg-grad)"/>
+
+  <!-- Geometric background planes -->
+  <polygon points="0,0 120,0 60,100 0,80" fill="#B8922E" opacity="0.12"/>
+  <polygon points="200,270 80,270 140,170 200,190" fill="#B8922E" opacity="0.10"/>
+  <polygon points="0,200 50,150 80,270 0,270" fill="#7A1C1E" opacity="0.3"/>
+
+  <!-- Ground plane -->
+  <ellipse cx="100" cy="240" rx="55" ry="14" fill="url(#ground-grad)"/>
+
+  <!-- Figure -->
+  
+  <!-- Helm - crown -->
+  <rect x="78" y="58" width="44" height="24" rx="2" fill="#7A1C1E"/>
+  <polygon points="78,58 84,40 90,58" fill="#7A1C1E"/>
+  <polygon points="96,58 102,38 108,58" fill="#B8922E"/>
+  <polygon points="110,58 116,40 122,58" fill="#7A1C1E"/>
+  <!-- Face plane -->
+  <polygon points="80,82 120,82 118,112 82,112" fill="#F3E6C8"/>
+  <!-- Brow -->
+  <rect x="80" y="82" width="40" height="10" fill="#7A1C1E" opacity="0.5"/>
+  <!-- Eyes -->
+  <ellipse cx="90" cy="96" rx="5" ry="4" fill="#0B1A2E" opacity="0.7"/>
+  <ellipse cx="110" cy="96" rx="5" ry="4" fill="#0B1A2E" opacity="0.7"/><rect x="90" y="110" width="20" height="26" rx="4" fill="#F3E6C8"/>
+  <!-- Shoulders -->
+  <polygon points="52,130 72,115 80,145 62,150" fill="#7A1C1E"/>
+  <polygon points="148,130 128,115 120,145 138,150" fill="#7A1C1E"/>
+  <polygon points="52,130 62,150 50,145" fill="#B8922E" opacity="0.5"/>
+  <polygon points="148,130 138,150 150,145" fill="#B8922E" opacity="0.5"/>
+  <!-- Torso — geometric planes -->
+  <polygon points="72,135 128,135 122,220 78,220" fill="#7A1C1E" opacity="0.85"/>
+  <polygon points="72,135 100,140 78,220" fill="#B8922E" opacity="0.4"/>
+  <!-- Belt line -->
+  <rect x="76" y="190" width="48" height="8" rx="2" fill="#B8922E" opacity="0.5"/>
+
+  <!-- Allegiance badge (top-right) -->
+  
+  <circle cx="168" cy="32" r="16" fill="#7A1C1E" stroke="#0B1A2E" stroke-width="2"/>
+  <circle cx="168" cy="32" r="12" fill="#1E3048"/>
+  <!-- Raven/demon: spread wings, pointed head -->
+  <polygon points="168,22 158,38 168,33 178,38" fill="#A93431"/>
+  <polygon points="158,38 154,34 162,36" fill="#7A1C1E"/>
+  <polygon points="178,38 182,34 174,36" fill="#7A1C1E"/>
+  <polygon points="166,22 170,22 168,26" fill="#B8922E"/>
+
+  <!-- Bottom name plate -->
+  <rect x="0" y="238" width="200" height="32" fill="#0B1A2E" opacity="0.85"/>
+  <rect x="0" y="238" width="200" height="2" fill="#B8922E" opacity="0.8"/>
+  <text
+    x="100" y="258"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="12"
+    font-weight="bold"
+    fill="#F3E6C8"
+    text-anchor="middle"
+    letter-spacing="0.5"
+  >MORGANA</text>
+</svg>

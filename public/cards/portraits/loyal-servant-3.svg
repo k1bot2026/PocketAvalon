@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 270" width="200" height="270" role="img" aria-label="Loyal Servant portrait">
+  <title>Loyal Servant</title>
+  <defs>
+    <clipPath id="card-clip">
+      <rect width="200" height="270" rx="0"/>
+    </clipPath>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#468E8E"/>
+      <stop offset="100%" stop-color="#1E3048"/>
+    </linearGradient>
+    <linearGradient id="ground-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F3E6C8" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#468E8E" stop-opacity="0.8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="200" height="270" fill="url(#bg-grad)"/>
+
+  <!-- Geometric background planes -->
+  <polygon points="0,0 120,0 60,100 0,80" fill="#F3E6C8" opacity="0.12"/>
+  <polygon points="200,270 80,270 140,170 200,190" fill="#F3E6C8" opacity="0.10"/>
+  <polygon points="0,200 50,150 80,270 0,270" fill="#468E8E" opacity="0.3"/>
+
+  <!-- Ground plane -->
+  <ellipse cx="100" cy="240" rx="55" ry="14" fill="url(#ground-grad)"/>
+
+  <!-- Figure -->
+  
+  <!-- Hood - angular drape -->
+  <polygon points="100,42 70,82 130,82" fill="#D4A843"/>
+  <polygon points="70,82 74,115 100,112 126,115 130,82" fill="#D4A843"/>
+  <!-- Face window -->
+  <polygon points="86,76 114,76 112,108 88,108" fill="#E8D4A8"/>
+  <!-- Shadow inside hood top -->
+  <polygon points="86,76 114,76 110,86 90,86" fill="#0B1A2E" opacity="0.4"/>
+  <!-- Eyes -->
+  <polygon points="88,88 96,88 94,96 88,95" fill="#0B1A2E" opacity="0.7"/>
+  <polygon points="112,88 104,88 106,96 112,95" fill="#0B1A2E" opacity="0.7"/><rect x="90" y="110" width="20" height="26" rx="4" fill="#E8D4A8"/>
+  <!-- Shoulders -->
+  <polygon points="52,130 72,115 80,145 62,150" fill="#D4A843"/>
+  <polygon points="148,130 128,115 120,145 138,150" fill="#D4A843"/>
+  <polygon points="52,130 62,150 50,145" fill="#F3E6C8" opacity="0.5"/>
+  <polygon points="148,130 138,150 150,145" fill="#F3E6C8" opacity="0.5"/>
+  <!-- Torso — geometric planes -->
+  <polygon points="72,135 128,135 122,220 78,220" fill="#D4A843" opacity="0.85"/>
+  <polygon points="72,135 100,140 78,220" fill="#F3E6C8" opacity="0.4"/>
+  <!-- Belt line -->
+  <rect x="76" y="190" width="48" height="8" rx="2" fill="#F3E6C8" opacity="0.5"/>
+
+  <!-- Allegiance badge (top-right) -->
+  
+  <circle cx="168" cy="32" r="16" fill="#B8922E" stroke="#468E8E" stroke-width="2"/>
+  <circle cx="168" cy="32" r="12" fill="#0B1A2E"/>
+  <!-- Griffin head: beak, crown, angular cheeks -->
+  <polygon points="168,23 163,28 173,28" fill="#D4A843"/>
+  <polygon points="163,28 160,36 168,34 176,36 173,28" fill="#B8922E"/>
+  <polygon points="165,26 168,22 171,26" fill="#F3E6C8"/>
+
+  <!-- Bottom name plate -->
+  <rect x="0" y="238" width="200" height="32" fill="#0B1A2E" opacity="0.85"/>
+  <rect x="0" y="238" width="200" height="2" fill="#F3E6C8" opacity="0.8"/>
+  <text
+    x="100" y="258"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="12"
+    font-weight="bold"
+    fill="#F3E6C8"
+    text-anchor="middle"
+    letter-spacing="0.5"
+  >LOYAL SERVANT</text>
+</svg>
