@@ -3,6 +3,15 @@ dist
 .DS_Store
 site.json
 *.log
+.env
 .env.deploy
 .env.production
+.env.local
 public/turn-cache.json
+.dev-server.pid
+test-results/
+playwright-report/
+# Reference scans of the physical card set — kept locally for design work,
+# excluded from git due to size and to avoid shipping rights-unclear art.
+Images/
+public/cards/reference/

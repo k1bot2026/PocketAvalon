@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { GameConfig } from '@/engine/types';
 import { HostSetup } from '@/ui/screens/HostSetup';
 import { Waiting } from '@/ui/screens/Waiting';
+import { buildJoinUrl } from '@/net/room';
 import { GameSessionProvider } from './GameSessionProvider';
 import { SessionShell } from './SessionShell';
 import { useHostRoom, type MeInfo } from './useHostRoom';
@@ -23,6 +24,7 @@ export function HostSession({ me, onLeave }: HostSessionProps) {
     return (
       <Waiting
         roomCode={room.roomCode}
+        joinUrl={buildJoinUrl(room.roomCode)}
         players={room.roster}
         targetCount={config.playerCount}
         isHost={true}

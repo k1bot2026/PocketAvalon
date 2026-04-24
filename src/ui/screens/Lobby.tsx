@@ -34,6 +34,24 @@ export function Lobby({ onHost, onJoin, initialRoomCode }: LobbyProps) {
     }
   }, [initialRoomCode]);
 
+  // Deep-link auto-join: if a QR scan brought us here with a room code AND
+  // we already have a stored name, skip the Lobby tap entirely and go
+  // straight into the client session. First-timers (no stored name) still
+  // see the name input and tap Join manually.
+  useEffect(() => {
+    if (!initialRoomCode) return;
+    const stored = readStored(STORAGE_NAME, '');
+    if (stored.trim().length === 0) return;
+    const code = initialRoomCode.toUpperCase();
+    if (code.length !== 6) return;
+    onJoin(code, {
+      id: crypto.randomUUID ? crypto.randomUUID() : `p-${Date.now()}`,
+      name: stored.trim(),
+      avatarColor: readStored(STORAGE_COLOR, COLORS[0]!),
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- fire once on mount when deep-linked
+  }, []);
+
   const persist = (nextName: string, nextColor: string) => {
     try {
       localStorage?.setItem?.(STORAGE_NAME, nextName);

@@ -1,7 +1,11 @@
 RewriteEngine On
 
-# HTTPS redirect (belt-and-braces; Strato should already force SSL)
+# HTTPS redirect (belt-and-braces; Strato should already force SSL).
+# Skip when X-Forwarded-Proto=https — Cloudflare Flexible SSL terminates TLS
+# at the edge and proxies plain HTTP to the origin, which otherwise triggers
+# an infinite redirect loop when the origin tries to force HTTPS itself.
 RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # SPA fallback — serve index.html for any non-file, non-directory route

@@ -31,15 +31,28 @@ const APP_ID = 'pocketavalon';
 const CLIENT_CHANNEL = 'cli';
 const HOST_CHANNEL = 'hst';
 
+// Trystero's default MQTT broker list starts with test.mosquitto.org, which now
+// rejects anonymous wss clients ("Connection refused: Not authorized"). That
+// broker's failed connect Promise never resolves, which — combined with the
+// default redundancy of 4 — stalls peer discovery. Override with the other four
+// defaults and lower redundancy so peers find each other even if more brokers
+// have transient outages.
+const MQTT_RELAY_URLS = [
+  'wss://broker.emqx.io:8084/mqtt',
+  'wss://broker.hivemq.com:8884/mqtt',
+  'wss://public:public@public.cloud.shiftr.io',
+  'wss://broker-cn.emqx.io:8084/mqtt',
+];
+const MQTT_RELAY_REDUNDANCY = 2;
+
 export function joinAvalonRoom(roomCode: string): AvalonRoom {
   const lowered = roomCode.toLowerCase();
-  const join = STRATEGY === 'nostr' ? joinNostr
-             : STRATEGY === 'torrent' ? joinTorrent
-             : joinMqtt;
-  const room = join(
-    { appId: APP_ID, turnConfig: TURN_SERVERS },
-    lowered,
-  );
+  const baseConfig = { appId: APP_ID, turnConfig: TURN_SERVERS };
+  const room = STRATEGY === 'nostr'
+    ? joinNostr(baseConfig, lowered)
+    : STRATEGY === 'torrent'
+    ? joinTorrent(baseConfig, lowered)
+    : joinMqtt({ ...baseConfig, relayUrls: MQTT_RELAY_URLS, relayRedundancy: MQTT_RELAY_REDUNDANCY }, lowered);
   const [sendCliRaw, onCliRaw] = room.makeAction(CLIENT_CHANNEL);
   const [sendHstRaw, onHstRaw] = room.makeAction(HOST_CHANNEL);
 
