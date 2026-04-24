@@ -15,3 +15,5 @@ playwright-report/
 # excluded from git due to size and to avoid shipping rights-unclear art.
 Images/
 public/cards/reference/
+# Keep-working session state (local runtime, not source)
+.keep-working/
