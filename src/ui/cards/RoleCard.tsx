@@ -5,7 +5,21 @@ import './RoleCard.css';
 interface RoleCardProps {
   role: Role;
   revealed: boolean;
+  playerId?: string;
   onTap?: () => void;
+}
+
+/** djb2-style hash — deterministic, no external deps */
+function hashString(s: string): number {
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) {
+    h = (h * 33) ^ s.charCodeAt(i);
+  }
+  return h >>> 0; // unsigned 32-bit
+}
+
+function portraitVariantIndex(playerId: string, count: number): number {
+  return hashString(playerId) % count;
 }
 
 const ROLE_LABELS: Record<Role, string> = {
@@ -55,11 +69,22 @@ const BADGE_GLYPHS: Record<'good' | 'evil', string> = {
   evil: '👿',
 };
 
-function portraitPath(role: Role): string {
+const LOYAL_SERVANT_VARIANTS = 6;
+const MINION_VARIANTS = 3;
+
+function portraitPath(role: Role, playerId?: string): string {
+  if (role === 'loyal-servant') {
+    const idx = playerId ? portraitVariantIndex(playerId, LOYAL_SERVANT_VARIANTS) + 1 : 1;
+    return `/cards/portraits/loyal-servant-${idx}.svg`;
+  }
+  if (role === 'minion') {
+    const idx = playerId ? portraitVariantIndex(playerId, MINION_VARIANTS) + 1 : 1;
+    return `/cards/portraits/minion-${idx}.svg`;
+  }
   return `/cards/portraits/${role}.svg`;
 }
 
-function FrontFace({ role }: { role: Role }) {
+function FrontFace({ role, playerId }: { role: Role; playerId?: string }) {
   const allegiance = ROLE_ALLEGIANCE[role];
   return (
     <div className="pa-role-card-front">
@@ -68,7 +93,7 @@ function FrontFace({ role }: { role: Role }) {
       </span>
       <img
         className="pa-role-card-portrait"
-        src={portraitPath(role)}
+        src={portraitPath(role, playerId)}
         alt={ROLE_LABELS[role]}
         loading="lazy"
       />
@@ -91,11 +116,11 @@ function BackFace() {
   );
 }
 
-export function RoleCard({ role, revealed, onTap }: RoleCardProps) {
+export function RoleCard({ role, revealed, playerId, onTap }: RoleCardProps) {
   return (
     <div className="pa-role-card">
       <Card
-        frontArt={<FrontFace role={role} />}
+        frontArt={<FrontFace role={role} playerId={playerId} />}
         backArt={<BackFace />}
         faceUp={revealed}
         size="lg"
