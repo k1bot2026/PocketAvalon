@@ -38,6 +38,9 @@ export function HostSetup({ onStart, onBack }: HostSetupProps) {
   const result = useMemo(() => validateConfig(cfg), [cfg]);
   const split = goodEvilSplit(cfg.playerCount);
 
+  const setMode = (m: 'full' | 'companion') => setCfg(c => ({ ...c, mode: m }));
+  const mode = cfg.mode ?? 'full';
+
   const setCount = (n: GameConfig['playerCount']) => setCfg(c => ({ ...c, playerCount: n }));
   const toggleRole = (k: keyof GameConfig['roles']) => setCfg(c => ({ ...c, roles: { ...c.roles, [k]: !c.roles[k] } }));
   const toggleModule = (k: keyof GameConfig['modules']) => setCfg(c => ({ ...c, modules: { ...c.modules, [k]: !c.modules[k] } }));
@@ -56,6 +59,28 @@ export function HostSetup({ onStart, onBack }: HostSetupProps) {
       </header>
 
       <div className="pa-hostsetup-body">
+        <section className="pa-section">
+          <h2>Mode</h2>
+          <div className="pa-mode-toggle" role="group" aria-label="Game mode">
+            <button
+              className="pa-mode-btn"
+              aria-pressed={mode === 'full'}
+              onClick={() => setMode('full')}
+            >Full Game</button>
+            <button
+              className="pa-mode-btn"
+              aria-pressed={mode === 'companion'}
+              onClick={() => setMode('companion')}
+            >Companion</button>
+          </div>
+          {mode === 'companion' && (
+            <p className="pa-companion-explainer" data-testid="companion-explainer">
+              Companion mode deals roles and runs the night narration only. Use your physical cards
+              for team proposals, voting, and quests. Tap the score track during play to mark each quest.
+            </p>
+          )}
+        </section>
+
         <section className="pa-section">
           <h2>Players</h2>
           <div className="pa-stepper">

@@ -111,6 +111,43 @@
 }
 .pa-warnings ul { margin: var(--s-2) 0 0; padding-left: var(--s-5); }
 
+.pa-mode-toggle {
+  display: flex;
+  gap: 0;
+  border-radius: var(--r-md, 8px);
+  overflow: hidden;
+  border: 1.5px solid var(--color-accent-lo);
+}
+.pa-mode-btn {
+  flex: 1;
+  min-height: 44px;
+  padding: var(--s-2) var(--s-4);
+  border: none;
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+}
+.pa-mode-btn[aria-pressed='true'] {
+  background: var(--card-gold, #c9a84c);
+  color: #1a1008;
+  font-weight: 700;
+}
+.pa-mode-btn:focus-visible {
+  outline: 2px solid var(--color-accent-hi, #f0c040);
+  outline-offset: -2px;
+}
+.pa-companion-explainer {
+  margin-top: var(--s-3);
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+  line-height: 1.5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pa-mode-btn { transition: none; }
+}
+
 .pa-hostsetup-footer {
   position: sticky; bottom: 0;
   padding: var(--s-3) var(--s-4) calc(var(--s-3) + env(safe-area-inset-bottom, 0));

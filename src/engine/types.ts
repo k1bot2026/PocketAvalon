@@ -69,6 +69,8 @@ export interface GameConfig {
     revealTimerSeconds: number;
     hapticsOnly: boolean;
   };
+  /** 'companion' = roles+night only; physical cards handle the rest. Developer extends in M7 engine PR. */
+  mode?: 'full' | 'companion';
 }
 
 export type NightBeat =
