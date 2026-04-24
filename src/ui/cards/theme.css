@@ -1,0 +1,18 @@
+:root {
+  /* card structure */
+  --card-radius: 14px;
+  --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  --card-aspect: 3 / 4;
+
+  /* card palette — cubist medieval fantasy */
+  --card-gold: #B8922E;
+  --card-gold-hi: #E6BE52;
+  --card-crimson: #7A1C1E;
+  --card-teal: #0D3A48;
+  --card-midnight: #0B1226;
+
+  /* allegiance badge colors */
+  --badge-good: #D4AF37;
+  --badge-evil: #7A1C1E;
+  --badge-unknown: #6B6B6B;
+}
