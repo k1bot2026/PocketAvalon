@@ -73,7 +73,7 @@ const ROLES = [
   // Evil roles
   { slug: 'assassin',             label: 'Assassin',                 allegiance: 'evil',   bg: P.midnight,    accent: P.crimsonMid, faceColor: P.creamDark,helmetColor: P.midnight,   variant: 1 },
   { slug: 'morgana',              label: 'Morgana',                  allegiance: 'evil',   bg: P.crimson,     accent: P.gold,       faceColor: P.cream,    helmetColor: P.crimson,    variant: 2 },
-  { slug: 'mordred',              label: 'Mordred',                  allegiance: 'hidden', bg: P.midnight,    accent: P.crimson,    faceColor: P.creamDark,helmetColor: P.midnight,   variant: 3 },
+  { slug: 'mordred',              label: 'Mordred',                  allegiance: 'hidden', bg: P.midnight,    accent: P.midnightMid,faceColor: P.creamDark,helmetColor: P.midnight,   variant: 0 },
   { slug: 'oberon',               label: 'Oberon',                   allegiance: 'hidden', bg: P.midnightMid,accent: P.midnight,   faceColor: P.cream,    helmetColor: P.midnightMid,variant: 4 },
 
   // Loyal servants (6 variants)
