@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { RoleCard } from './RoleCard';
+import { RoleCard } from '@/ui/cards/RoleCard';
 import type { Role } from '@/engine/types';
 import './ViewRoleBadge.css';
 
@@ -31,7 +31,7 @@ export function ViewRoleBadge({ role, revealed }: ViewRoleBadgeProps) {
           onClick={() => setOpen(false)}
         >
           <div className="pa-view-role-modal" onClick={(e) => e.stopPropagation()}>
-            <RoleCard role={role} />
+            <RoleCard role={role} revealed />
             <div className="pa-view-role-dismiss-hint">Tap anywhere to hide</div>
           </div>
         </div>

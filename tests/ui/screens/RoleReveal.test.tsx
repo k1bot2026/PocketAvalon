@@ -8,7 +8,7 @@ describe('RoleReveal', () => {
     render(<RoleReveal role="merlin" playerName="Arthur" onConfirm={vi.fn()} />);
     await userEvent.click(screen.getByRole('button', { name: /reveal/i }));
     expect(screen.getByText(/^Merlin$/)).toBeInTheDocument();
-    expect(screen.getByText(/all evil except Mordred/i)).toBeInTheDocument();
+    expect(screen.getByText(/evil players/i)).toBeInTheDocument();
   });
 
   it('confirm fires onConfirm', async () => {

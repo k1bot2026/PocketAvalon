@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Role } from '@/engine/types';
 import { Card } from '@/ui/cards/Card';
-import { RoleCard } from '@/ui/role/RoleCard';
+import { RoleCard } from '@/ui/cards/RoleCard';
 import { Button } from '@/ui/primitives/Button';
 import './RoleReveal.css';
 
@@ -35,7 +35,7 @@ export function RoleReveal({ role, playerName, onConfirm, assassinName }: RoleRe
           size="lg"
           faceUp={revealed}
           backArt={<CardBack />}
-          frontArt={<RoleCard role={role} />}
+          frontArt={<RoleCard role={role} revealed />}
           onTap={revealed ? undefined : () => setRevealed(true)}
         />
       </div>
