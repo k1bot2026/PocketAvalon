@@ -157,3 +157,55 @@ describe('quest', () => {
     expect(s.quests.at(-1)?.result).toBe('success');
   });
 });
+
+describe('Lunatic role (Task 4.2)', () => {
+  // Build a minimal 5-player state with a Lunatic on the quest team
+  function mkLunaticState(): GameState {
+    const basePlayers = [
+      { id: 'merlin', name: 'Merlin', avatarColor: '#aaa', role: 'merlin' as const, allegiance: 'good' as const, disconnected: false, sittingOut: false },
+      { id: 'lunatic', name: 'Lunatic', avatarColor: '#aaa', role: 'lunatic' as const, allegiance: 'evil' as const, disconnected: false, sittingOut: false },
+      { id: 'servant', name: 'Servant', avatarColor: '#aaa', role: 'loyal-servant' as const, allegiance: 'good' as const, disconnected: false, sittingOut: false },
+      { id: 'assassin', name: 'Assassin', avatarColor: '#aaa', role: 'assassin' as const, allegiance: 'evil' as const, disconnected: false, sittingOut: false },
+      { id: 'servant2', name: 'Servant2', avatarColor: '#aaa', role: 'loyal-servant' as const, allegiance: 'good' as const, disconnected: false, sittingOut: false },
+    ];
+    const quest: import('@/engine/types').QuestRecord = {
+      leaderId: 'merlin', proposedTeam: ['merlin', 'lunatic'],
+      teamVotes: { merlin: 'approve', lunatic: 'approve', servant: 'approve', assassin: 'approve', servant2: 'approve' },
+      approved: true,
+      questVotedBy: [],
+    };
+    return {
+      config: {
+        playerCount: 5, roles: { merlin: true, percival: false, assassin: true, morgana: false, mordred: false, oberon: false, lunatic: true },
+        modules: { ladyOfTheLake: false, excalibur: false, sorcerer: false, lancelot: false },
+        narration: { tts: true, language: 'en', beatTimerSeconds: 6, revealTimerSeconds: 10, hapticsOnly: false },
+      },
+      players: basePlayers,
+      leaderIndex: 0, phase: 'QUEST',
+      nightBeatIndex: 0, nightBeats: [], currentRound: 1,
+      currentProposal: ['merlin', 'lunatic'], rejectsThisRound: 0,
+      questResults: [null, null, null, null, null],
+      quests: [quest],
+      ladyHistory: [], lancelotSwapped: false, lancelotDeck: [],
+    };
+  }
+
+  it('Lunatic cannot vote Success', () => {
+    const s = mkLunaticState();
+    expect(() => castQuestVote(s, 'lunatic', 'success')).toThrow();
+  });
+
+  it('Lunatic can vote Fail', () => {
+    const s = mkLunaticState();
+    expect(() => castQuestVote(s, 'lunatic', 'fail')).not.toThrow();
+  });
+
+  it('non-Lunatic evil player can still vote Fail', () => {
+    const s = {
+      ...mkLunaticState(),
+      quests: [{ ...mkLunaticState().quests[0]!, proposedTeam: ['merlin', 'assassin'], questVotedBy: [] }],
+      currentProposal: ['merlin', 'assassin'],
+    };
+    expect(() => castQuestVote(s, 'assassin', 'fail')).not.toThrow();
+  });
+});

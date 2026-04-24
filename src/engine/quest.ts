@@ -18,6 +18,9 @@ export function castQuestVote(s: GameState, playerId: PlayerId, vote: QuestResul
   if (allegianceOf(player.role, s.lancelotSwapped) === 'good' && vote === 'fail') {
     throw new Error('good-aligned players cannot vote Fail');
   }
+  if (player.role === 'lunatic' && vote === 'success') {
+    throw new Error('Lunatic is compelled to vote Fail');
+  }
   const votes = [...(q.questVotes ?? []), vote];
   const questVotedBy = [...q.questVotedBy, playerId];
   const updated: QuestRecord = { ...q, questVotes: votes, questVotedBy };
