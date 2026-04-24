@@ -1,0 +1,52 @@
+.pa-quest-result-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-sm, 8px);
+  padding: var(--gap-md, 16px);
+  border-radius: var(--card-radius, 14px);
+  border: 2px solid var(--card-gold, #B8922E);
+  background: var(--color-surface, #122640);
+  box-shadow: var(--card-shadow, 0 8px 20px rgba(0, 0, 0, 0.35));
+  text-align: center;
+}
+
+.pa-quest-result-card[data-result="success"] {
+  border-color: var(--card-gold, #B8922E);
+  box-shadow: 0 0 28px rgba(184, 146, 46, 0.3), var(--card-shadow, 0 8px 20px rgba(0, 0, 0, 0.35));
+}
+
+.pa-quest-result-card[data-result="fail"] {
+  border-color: var(--card-crimson, #7A1C1E);
+  box-shadow: 0 0 28px rgba(122, 28, 30, 0.35), var(--card-shadow, 0 8px 20px rgba(0, 0, 0, 0.35));
+}
+
+.pa-quest-result-art {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.pa-quest-result-label {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.pa-quest-result-card[data-result="success"] .pa-quest-result-label {
+  color: var(--card-gold-hi, #E6BE52);
+}
+
+.pa-quest-result-card[data-result="fail"] .pa-quest-result-label {
+  color: #E0A8A8;
+}
+
+.pa-quest-result-fail-count {
+  font-size: 0.85rem;
+  color: var(--color-ink-muted, #B8B0A0);
+  background: rgba(122, 28, 30, 0.2);
+  border: 1px solid var(--card-crimson, #7A1C1E);
+  padding: 2px var(--gap-sm, 8px);
+  border-radius: var(--r-sm, 6px);
+}
