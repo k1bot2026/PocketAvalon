@@ -25,6 +25,10 @@ export function buildNightBeats(c: GameConfig): NightBeat[] {
     beats.push('NIGHT_LANCELOT_WAKE', 'NIGHT_LANCELOT_SLEEP');
   }
 
+  if (c.roles.cleric) {
+    beats.push('NIGHT_CLERIC_THUMB_CHECK');
+  }
+
   beats.push('NIGHT_ALL_WAKE');
   return beats;
 }

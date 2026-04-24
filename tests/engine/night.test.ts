@@ -61,4 +61,16 @@ describe('buildNightBeats', () => {
     expect(beats).toContain('NIGHT_LANCELOT_WAKE');
     expect(beats).toContain('NIGHT_LANCELOT_SLEEP');
   });
+
+  it('includes NIGHT_CLERIC_THUMB_CHECK when cleric role is enabled', () => {
+    const beats = buildNightBeats(cfg({
+      roles: { merlin: true, percival: false, assassin: true, morgana: false, mordred: false, oberon: false, cleric: true },
+    }));
+    expect(beats).toContain('NIGHT_CLERIC_THUMB_CHECK');
+  });
+
+  it('omits NIGHT_CLERIC_THUMB_CHECK when cleric is not enabled', () => {
+    const beats = buildNightBeats(cfg());
+    expect(beats).not.toContain('NIGHT_CLERIC_THUMB_CHECK');
+  });
 });

@@ -16,5 +16,6 @@ export const NIGHT_SCRIPT: Record<NightBeat, string> = {
   NIGHT_SORCERER_SLEEP: 'Sorcerer, close your eyes.',
   NIGHT_LANCELOT_WAKE: 'Loyal Lancelot and Evil Lancelot — know of each other.',
   NIGHT_LANCELOT_SLEEP: 'Lancelots, close your eyes.',
+  NIGHT_CLERIC_THUMB_CHECK: 'First leader, extend your thumb so the Cleric may know your allegiance.',
   NIGHT_ALL_WAKE: 'Everyone, open your eyes.',
 };

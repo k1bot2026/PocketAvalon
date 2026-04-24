@@ -83,6 +83,7 @@ export type NightBeat =
   | 'NIGHT_SORCERER_SLEEP'
   | 'NIGHT_LANCELOT_WAKE'
   | 'NIGHT_LANCELOT_SLEEP'
+  | 'NIGHT_CLERIC_THUMB_CHECK'
   | 'NIGHT_ALL_WAKE';
 
 export type Phase =

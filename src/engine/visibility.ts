@@ -1,4 +1,4 @@
-import type { NightBeat, Player, PlayerId } from './types';
+import type { Allegiance, NightBeat, Player, PlayerId } from './types';
 import { allegianceOf } from './roles';
 
 export function visibleOnBeat(
@@ -38,4 +38,21 @@ export function visibleOnBeat(
     default:
       return [];
   }
+}
+
+/**
+ * Returns the allegiance of the first leader for a Cleric viewer, or null
+ * for any other player. Called during NIGHT_CLERIC_THUMB_CHECK beat.
+ */
+export function clericObservation(
+  viewerId: PlayerId,
+  players: Player[],
+  firstLeaderId: PlayerId,
+  lancelotSwapped: boolean,
+): Allegiance | null {
+  const viewer = players.find(p => p.id === viewerId);
+  if (!viewer || viewer.role !== 'cleric') return null;
+  const leader = players.find(p => p.id === firstLeaderId);
+  if (!leader) return null;
+  return allegianceOf(leader.role, lancelotSwapped);
 }

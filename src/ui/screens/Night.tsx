@@ -24,6 +24,7 @@ const REVEAL_BEATS = new Set<NightBeat>([
   'NIGHT_PERCIVAL_WAKE',
   'NIGHT_SORCERER_WAKE',
   'NIGHT_LANCELOT_WAKE',
+  'NIGHT_CLERIC_THUMB_CHECK',
 ]);
 
 const BEAT_GLYPH: Record<NightBeat, string> = {
@@ -42,6 +43,7 @@ const BEAT_GLYPH: Record<NightBeat, string> = {
   NIGHT_SORCERER_SLEEP: '✶',
   NIGHT_LANCELOT_WAKE: '⚔',
   NIGHT_LANCELOT_SLEEP: '⚔',
+  NIGHT_CLERIC_THUMB_CHECK: '✙',
   NIGHT_ALL_WAKE: '☀',
 };
 
@@ -61,6 +63,7 @@ const BEAT_TITLE: Record<NightBeat, string> = {
   NIGHT_SORCERER_SLEEP: 'The Sorcerer sleeps',
   NIGHT_LANCELOT_WAKE: 'The Lancelots acknowledge',
   NIGHT_LANCELOT_SLEEP: 'The Lancelots sleep',
+  NIGHT_CLERIC_THUMB_CHECK: 'The Cleric observes',
   NIGHT_ALL_WAKE: 'Dawn breaks',
 };
 

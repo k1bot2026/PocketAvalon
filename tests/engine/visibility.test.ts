@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { visibleOnBeat } from '@/engine/visibility';
+import { visibleOnBeat, clericObservation } from '@/engine/visibility';
 import type { Player } from '@/engine/types';
 
 const P = (id: string, role: Player['role']): Player => ({
@@ -40,5 +40,36 @@ describe('visibleOnBeat', () => {
   it('non-participants see nothing on private beats', () => {
     const v = visibleOnBeat('NIGHT_MERLIN_WAKE', 'p3', players, false);
     expect(v).toEqual([]);
+  });
+});
+
+describe('clericObservation (Task 4.5)', () => {
+  const goodLeaderPlayers: Player[] = [
+    { id: 'cleric', name: 'Cleric', avatarColor: '#aaa', role: 'cleric', allegiance: 'good', disconnected: false, sittingOut: false },
+    { id: 'evil', name: 'Evil', avatarColor: '#aaa', role: 'assassin', allegiance: 'evil', disconnected: false, sittingOut: false },
+    { id: 'leader', name: 'Leader', avatarColor: '#aaa', role: 'merlin', allegiance: 'good', disconnected: false, sittingOut: false },
+  ];
+
+  const evilLeaderPlayers: Player[] = [
+    { id: 'cleric', name: 'Cleric', avatarColor: '#aaa', role: 'cleric', allegiance: 'good', disconnected: false, sittingOut: false },
+    { id: 'good2', name: 'Good2', avatarColor: '#aaa', role: 'loyal-servant', allegiance: 'good', disconnected: false, sittingOut: false },
+    { id: 'leader', name: 'Leader', avatarColor: '#aaa', role: 'assassin', allegiance: 'evil', disconnected: false, sittingOut: false },
+  ];
+
+  it('Cleric sees good allegiance when first leader is good', () => {
+    expect(clericObservation('cleric', goodLeaderPlayers, 'leader', false)).toBe('good');
+  });
+
+  it('Cleric sees evil allegiance when first leader is evil', () => {
+    expect(clericObservation('cleric', evilLeaderPlayers, 'leader', false)).toBe('evil');
+  });
+
+  it('non-Cleric player gets null observation', () => {
+    expect(clericObservation('evil', goodLeaderPlayers, 'leader', false)).toBeNull();
+  });
+
+  it('returns null when cleric is not present in player list', () => {
+    const nonClericPlayers = goodLeaderPlayers.map(p => p.id === 'cleric' ? { ...p, role: 'loyal-servant' as const, id: 'servant' } : p);
+    expect(clericObservation('servant', nonClericPlayers, 'leader', false)).toBeNull();
   });
 });
