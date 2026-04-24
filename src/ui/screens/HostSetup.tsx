@@ -83,6 +83,16 @@ export function HostSetup({ onStart, onBack }: HostSetupProps) {
         </section>
 
         <section className="pa-section">
+          <h2>Expansion Roles</h2>
+          {(['cleric', 'lunatic', 'brute', 'revealer', 'trickster', 'troublemaker', 'untrustworthy-servant'] as const).map(role => (
+            <label key={role} className="pa-toggle">
+              <input type="checkbox" checked={cfg.roles[role] ?? false} onChange={() => toggleRole(role)} />
+              <span>{label(role)}</span>
+            </label>
+          ))}
+        </section>
+
+        <section className="pa-section">
           <h2>Coming Soon</h2>
           {(['Junior Messenger', 'Senior Messenger', 'Rogue (Good)', 'Rogue (Evil)', 'Apprentice'] as const).map(name => (
             <div key={name} className="pa-toggle pa-toggle--coming-soon" aria-disabled="true">
@@ -147,6 +157,13 @@ function label(k: string): string {
     morgana: 'Morgana (appears as Merlin to Percival)',
     mordred: 'Mordred (hidden from Merlin)',
     oberon: 'Oberon (unknown to evil team)',
+    cleric: 'Cleric — good, sees first leader allegiance',
+    lunatic: 'Lunatic — evil, must always vote Fail',
+    brute: 'Brute — good, cannot Fail quests 4+',
+    revealer: 'Revealer — good, revealed on 2nd failed quest',
+    trickster: 'Trickster — good, may claim either allegiance',
+    troublemaker: 'Troublemaker — good, allegiance flips on reveal',
+    'untrustworthy-servant': 'Untrustworthy Servant — appears evil to Merlin',
     ladyOfTheLake: 'Lady of the Lake',
     excalibur: 'Excalibur',
     sorcerer: 'Sorcerer expansion',
