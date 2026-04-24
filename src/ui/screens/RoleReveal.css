@@ -15,20 +15,28 @@
   font-size: 1.1rem;
   letter-spacing: 0.03em;
 }
-.pa-role-reveal-cover {
-  background: var(--color-surface);
-  border-radius: var(--r-lg);
-  border: 1px solid var(--color-accent-lo);
-  padding: var(--s-6) var(--s-5);
-  display: flex; flex-direction: column; align-items: center; gap: var(--s-4);
-  box-shadow: var(--shadow-card);
+.pa-role-reveal-card-wrap {
+  display: flex; justify-content: center;
   flex-shrink: 0;
 }
-.pa-role-reveal-cover p {
-  color: var(--color-ink-muted);
-  font-style: italic;
-  margin: 0;
+
+.pa-role-reveal-card-back {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--s-3);
+  width: 100%; height: 100%;
+  padding: var(--s-4);
+}
+.pa-role-reveal-card-back-sigil {
+  font-size: 3rem; color: var(--color-accent);
+  opacity: 0.7;
+}
+.pa-role-reveal-card-back-hint {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  color: var(--color-accent);
+  letter-spacing: 0.06em;
   text-align: center;
+  opacity: 0.85;
 }
 .pa-role-reveal-assassin-pill {
   background: var(--color-surface);

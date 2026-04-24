@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Role } from '@/engine/types';
+import { Card } from '@/ui/cards/Card';
 import { RoleCard } from '@/ui/role/RoleCard';
 import { Button } from '@/ui/primitives/Button';
 import './RoleReveal.css';
@@ -12,6 +13,13 @@ export interface RoleRevealProps {
   assassinName?: string;
 }
 
+const CardBack = () => (
+  <div className="pa-role-reveal-card-back">
+    <div className="pa-role-reveal-card-back-sigil" aria-hidden>✦</div>
+    <div className="pa-role-reveal-card-back-hint">Tap to reveal your role</div>
+  </div>
+);
+
 export function RoleReveal({ role, playerName, onConfirm, assassinName }: RoleRevealProps) {
   const [revealed, setRevealed] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
@@ -22,14 +30,18 @@ export function RoleReveal({ role, playerName, onConfirm, assassinName }: RoleRe
         <div className="pa-role-reveal-greeting">Hold this phone privately, {playerName}.</div>
       </div>
 
-      {!revealed ? (
-        <div className="pa-role-reveal-cover">
-          <p>Tap to reveal your role.</p>
-          <Button onClick={() => setRevealed(true)}>Reveal</Button>
-        </div>
-      ) : (
+      <div className="pa-role-reveal-card-wrap">
+        <Card
+          size="lg"
+          faceUp={revealed}
+          backArt={<CardBack />}
+          frontArt={<RoleCard role={role} />}
+          onTap={revealed ? undefined : () => setRevealed(true)}
+        />
+      </div>
+
+      {revealed && (
         <>
-          <RoleCard role={role} />
           {role === 'untrustworthy-servant' && assassinName && (
             <div className="pa-role-reveal-assassin-pill">
               You know the Assassin: <strong>{assassinName}</strong>
