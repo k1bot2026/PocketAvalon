@@ -334,6 +334,58 @@ Existing Sorcerer-with-Magic-token implementation stays untouched. If expansion 
 
 ---
 
+## 9.5. Milestone 7 — Companion Mode (physical-set helper)
+
+> Added 2026-04-24 per user request after M1–M6 shipped.
+
+### Goal
+
+Let groups who own the physical Avalon set use the app as a **role-dealer + night-narrator** only. Everything else (team proposals, team votes, quest votes, plot cards, leader rotation) is done with physical cards in-hand at the table. The app does not try to drive gameplay; it just tracks quest outcomes via host taps and fires the end-game assassination/recruitment flow.
+
+### Scope
+
+- New field `GameConfig.mode: 'full' | 'companion'` (default `'full'`; existing games unaffected).
+- New phase `COMPANION_GAME` in the `Phase` union — entered from `NIGHT_ALL_WAKE` when `mode === 'companion'`, instead of `TEAM_PROPOSAL`.
+- New action `{ type: 'companion-quest-tally', playerId, result: 'success' | 'fail' }` — host-only, appends to `questResults` and auto-advances to ASSASSINATION / RECRUITMENT / GAME_OVER per standard rules (3 successes / 3 fails / 5 rejects N/A).
+- HostSetup: new toggle at the top — "Mode: **Full Game** / **Companion**". Selecting Companion collapses/hides plot-related config (plot-deck doesn't build) and Lancelot-deck (still drawable in companion mode — player decides with physical Lancelot cards). Keeps role toggles + modules + narration.
+- New screen `<CompanionBoard />` rendered during `COMPANION_GAME` phase:
+  - Big 5-slot quest score track, each slot tappable by host to mark success/fail (long-press or undo button to revert).
+  - Roster with subtle leader indicator that cycles on each tap (visual-only; players rotate physical leader token at the table).
+  - "Assassination now" manual-trigger button for special cases (e.g. good wins via lady-of-the-lake detection outside 3-quests).
+  - Disconnect banner stays functional; the score track + narration don't break if a player drops.
+- Startup behavior unchanged: role reveal + night narration identical to full mode. Night already works without game-state dependence.
+
+### Engine changes
+
+- `src/engine/types.ts` — add `mode: 'full' | 'companion'` to `GameConfig`; add `COMPANION_GAME` to `Phase` union.
+- `src/engine/phases.ts` — at `NIGHT_ALL_WAKE`, branch on `mode`: `companion` → `COMPANION_GAME`, else `beginProposal` (post-M5-draw-fix).
+- `src/engine/companion.ts` (new) — `tallyCompanionQuest(state, result)`: append to `questResults`, if 3 successes → route to ASSASSINATION or RECRUITMENT; if 3 fails → GAME_OVER evil.
+- `src/engine/startGame.ts` — skip `buildPlotDeck` when `mode === 'companion'` (leave empty array; plot-cards out-of-scope here).
+- `src/net/protocol.ts` — add `companion-quest-tally` action.
+- `src/net/host.ts` — case handler routes to `tallyCompanionQuest`.
+
+### UI changes
+
+- `src/ui/screens/HostSetup.tsx` — mode toggle at top, conditional render (hide plot config in companion).
+- `src/ui/screens/CompanionBoard.tsx` + `.css` (new) — the 5-slot track + roster + trigger buttons.
+- `src/session/SessionShell.tsx` — `case 'COMPANION_GAME':` renders `<CompanionBoard />`.
+
+### Out-of-scope for M7
+
+- Plot cards are OFF in companion mode (physical set has its own cards).
+- Leader-draw mechanic is N/A (app doesn't know whose turn it is).
+- Lady of the Lake module toggle stays (companion players decide who uses it at the table; app doesn't enforce).
+- No need to track leader rotation in-app.
+
+### Acceptance
+
+- Companion game starts, reveals roles, runs night narration, enters `COMPANION_GAME` phase.
+- Host taps success-success-success on the track → phase → ASSASSINATION; assassin picks Merlin → result → GAME_OVER.
+- Host taps fail-fail-fail → phase → GAME_OVER with evil wins.
+- E2E spec `tests/e2e/milestone7-companion.spec.ts` verifies both paths.
+
+---
+
 ## 10. Acceptance — the whole package
 
 The feature is "done" when, in a single 10-player game, the following all work and are visibly polished:
