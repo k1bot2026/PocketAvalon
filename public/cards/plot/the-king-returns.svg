@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 336" width="240" height="336" role="img" aria-label="The King Returns plot card">
+  <title>The King Returns</title>
+
+  <!-- Art zone (0 – 200) -->
+  <g clip-path="url(#art-clip)">
+    <defs>
+      <clipPath id="art-clip">
+        <rect x="0" y="0" width="240" height="200"/>
+      </clipPath>
+    </defs>
+    
+  <defs>
+    <linearGradient id="kr-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7A1C1E"/>
+      <stop offset="100%" stop-color="#0B1A2E"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="240" height="200" fill="url(#kr-bg)"/>
+
+  <!-- Throne silhouette (angular back) -->
+  <polygon points="70,170 70,20 82,16 82,164"
+    fill="#1E3048" opacity="0.9"/>
+  <polygon points="170,170 170,20 158,16 158,164"
+    fill="#1E3048" opacity="0.9"/>
+  <rect x="70" y="160" width="100" height="12" rx="2" fill="#0B1A2E"/>
+  <!-- Throne seat -->
+  <rect x="76" y="108" width="88" height="10" rx="2" fill="#1E3048"/>
+
+  <!-- Crown on top center of throne back -->
+  <!-- Crown base -->
+  <rect x="98" y="40" width="44" height="10" rx="2" fill="#D4A843"/>
+  <!-- Three points -->
+  <polygon points="104,40 110,12 116,40" fill="#D4A843"/>
+  <polygon points="118,40 124,8 130,40" fill="#B8922E"/>
+  <polygon points="124,40 130,12 136,40" fill="#D4A843"/>
+  <!-- Crown gems -->
+  <circle cx="124" cy="14.000000000000002" r="3" fill="#A93431"/>
+  <circle cx="110" cy="20" r="2" fill="#5AA068"/>
+
+  <!-- Rejected scroll diagonal across the scene -->
+  <polygon points="12,84 228,115.99999999999999 228,136 12,104"
+    fill="#E8D4A8" opacity="0.9"/>
+  <!-- Scroll end curls -->
+  <ellipse cx="12" cy="94" rx="6" ry="5" fill="#E8D4A8"/>
+  <ellipse cx="228" cy="126" rx="6" ry="5" fill="#E8D4A8"/>
+  <!-- Red X across scroll (rejected) -->
+  <line x1="36" y1="88" x2="204" y2="132"
+    stroke="#A93431" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+  <line x1="204" y1="88" x2="36" y2="132"
+    stroke="#A93431" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+  </g>
+
+  <!-- Title band (200 – 236) -->
+  <rect x="0" y="200" width="240" height="36" fill="#7A1C1E"/>
+  <rect x="0" y="200" width="240" height="2" fill="#1E3048" opacity="0.7"/>
+  <rect x="0" y="234" width="240" height="2" fill="#1E3048" opacity="0.4"/>
+  <text
+    x="120" y="223"
+    font-family="Georgia,'Times New Roman',serif"
+    font-size="14"
+    font-weight="bold"
+    fill="#FFFFFF"
+    text-anchor="middle"
+    letter-spacing="0.5"
+  >THE KING RETURNS</text>
+
+  <!-- Rule text zone (236 – 314) -->
+  <rect x="0" y="236" width="240" height="78" fill="#0B1A2E"/>
+  <text x="120" y="250"
+      font-family="Georgia,'Times New Roman',serif"
+      font-size="11"
+      fill="#F3E6C8"
+      text-anchor="middle"
+    >Flip the current team vote result from</text>
+  <text x="120" y="264"
+      font-family="Georgia,'Times New Roman',serif"
+      font-size="11"
+      fill="#F3E6C8"
+      text-anchor="middle"
+    >approved to rejected.</text>
+
+  <!-- Bottom strip -->
+  <rect x="0" y="314" width="240" height="22" fill="#1E3048" opacity="0.7"/>
+  <text x="120" y="329"
+    font-family="Georgia,serif" font-size="9" font-weight="bold"
+    fill="#FFFFFF" text-anchor="middle" letter-spacing="2"
+    opacity="0.85"
+  >PLOT CARD</text>
+
+  <!-- Outer border -->
+  <rect x="3" y="3" width="234" height="330" rx="5" fill="none" stroke="#1E3048" stroke-width="1.5" opacity="0.6"/>
+</svg>

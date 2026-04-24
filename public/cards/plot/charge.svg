@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 336" width="240" height="336" role="img" aria-label="Charge plot card">
+  <title>Charge</title>
+
+  <!-- Art zone (0 – 200) -->
+  <g clip-path="url(#art-clip)">
+    <defs>
+      <clipPath id="art-clip">
+        <rect x="0" y="0" width="240" height="200"/>
+      </clipPath>
+    </defs>
+    
+  <defs>
+    <linearGradient id="chg-bg" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7A1C1E"/>
+      <stop offset="100%" stop-color="#1E3048"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="240" height="200" fill="url(#chg-bg)"/>
+
+  <!-- Diagonal sweep lines (motion/charge) -->
+  <g opacity="0.15" stroke="#D4A843" stroke-width="2">
+    <line x1="-20" y1="200" x2="144" y2="0"/>
+    <line x1="10" y1="200" x2="192" y2="0"/>
+    <line x1="40" y1="200" x2="240" y2="20"/>
+  </g>
+
+  <!-- Raised banner pole (diagonal) -->
+  <line x1="72" y1="160" x2="156" y2="10"
+    stroke="#B8922E" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Banner flag (angular parallelogram) -->
+  <polygon points="132,16 216,32 196.79999999999998,76 115.19999999999999,60"
+    fill="#A93431"/>
+  <!-- Banner stripes -->
+  <line x1="132" y1="34" x2="208.8" y2="50"
+    stroke="#D4A843" stroke-width="3" opacity="0.7"/>
+  <line x1="124.80000000000001" y1="52" x2="201.6" y2="68"
+    stroke="#D4A843" stroke-width="2" opacity="0.5"/>
+
+  <!-- Bugle/horn (curved tube shape) -->
+  <path d="M 36 120 Q 60 80 108 90"
+    fill="none" stroke="#D4A843" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="36" cy="120" rx="10" ry="7" fill="#D4A843"/>
+  <!-- Sound waves from horn -->
+  <path d="M 115.19999999999999 84 Q 132 70 115.19999999999999 56.00000000000001"
+    fill="none" stroke="#D4A843" stroke-width="2" opacity="0.5"/>
+  <path d="M 124.80000000000001 88 Q 148.8 70 124.80000000000001 52"
+    fill="none" stroke="#D4A843" stroke-width="1.5" opacity="0.35"/>
+
+  <!-- Fist holding pole -->
+  <polygon points="67.2,144 91.2,136 84,164 60,172"
+    fill="#E8D4A8"/>
+  </g>
+
+  <!-- Title band (200 – 236) -->
+  <rect x="0" y="200" width="240" height="36" fill="#A93431"/>
+  <rect x="0" y="200" width="240" height="2" fill="#B8922E" opacity="0.7"/>
+  <rect x="0" y="234" width="240" height="2" fill="#B8922E" opacity="0.4"/>
+  <text
+    x="120" y="223"
+    font-family="Georgia,'Times New Roman',serif"
+    font-size="14"
+    font-weight="bold"
+    fill="#FFFFFF"
+    text-anchor="middle"
+    letter-spacing="0.5"
+  >CHARGE</text>
+
+  <!-- Rule text zone (236 – 314) -->
+  <rect x="0" y="236" width="240" height="78" fill="#0B1A2E"/>
+  <text x="120" y="250"
+      font-family="Georgia,'Times New Roman',serif"
+      font-size="11"
+      fill="#F3E6C8"
+      text-anchor="middle"
+    >Your team vote is revealed publicly</text>
+  <text x="120" y="264"
+      font-family="Georgia,'Times New Roman',serif"
+      font-size="11"
+      fill="#F3E6C8"
+      text-anchor="middle"
+    >before all others this round.</text>
+
+  <!-- Bottom strip -->
+  <rect x="0" y="314" width="240" height="22" fill="#B8922E" opacity="0.7"/>
+  <text x="120" y="329"
+    font-family="Georgia,serif" font-size="9" font-weight="bold"
+    fill="#FFFFFF" text-anchor="middle" letter-spacing="2"
+    opacity="0.85"
+  >PLOT CARD</text>
+
+  <!-- Outer border -->
+  <rect x="3" y="3" width="234" height="330" rx="5" fill="none" stroke="#B8922E" stroke-width="1.5" opacity="0.6"/>
+</svg>
