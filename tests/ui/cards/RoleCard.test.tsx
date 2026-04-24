@@ -41,15 +41,15 @@ describe('RoleCard', () => {
       const srcA = a.querySelector('.pa-role-card-portrait')?.getAttribute('src');
       const srcB = b.querySelector('.pa-role-card-portrait')?.getAttribute('src');
       expect(srcA).toBe(srcB);
-      expect(srcA).toMatch(/loyal-servant-[1-6]\.svg$/);
+      expect(srcA).toMatch(/loyal-servant-[1-8]\.svg$/);
     });
 
     it('different playerIds may select different loyal-servant variants', () => {
       const { container: a } = render(<RoleCard role="loyal-servant" revealed playerId="alice" />);
       const { container: b } = render(<RoleCard role="loyal-servant" revealed playerId="bob" />);
       // At least verify both resolve to valid variants (they may coincidentally be same)
-      expect(a.querySelector('.pa-role-card-portrait')?.getAttribute('src')).toMatch(/loyal-servant-[1-6]\.svg$/);
-      expect(b.querySelector('.pa-role-card-portrait')?.getAttribute('src')).toMatch(/loyal-servant-[1-6]\.svg$/);
+      expect(a.querySelector('.pa-role-card-portrait')?.getAttribute('src')).toMatch(/loyal-servant-[1-8]\.svg$/);
+      expect(b.querySelector('.pa-role-card-portrait')?.getAttribute('src')).toMatch(/loyal-servant-[1-8]\.svg$/);
     });
 
     it('same playerId always selects the same minion variant', () => {

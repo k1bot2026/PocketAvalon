@@ -90,7 +90,7 @@ const BADGE_GLYPHS: Record<'good' | 'evil', string> = {
   evil: '👿',
 };
 
-const LOYAL_SERVANT_VARIANTS = 6;
+const LOYAL_SERVANT_VARIANTS = 8;
 const MINION_VARIANTS = 3;
 
 function portraitPath(role: Role, playerId?: string): string {

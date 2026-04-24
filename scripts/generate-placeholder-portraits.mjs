@@ -83,6 +83,8 @@ const ROLES = [
   { slug: 'loyal-servant-4',      label: 'Loyal Servant',            allegiance: 'good',   bg: P.midnight,    accent: P.goldLight,  faceColor: P.cream,    helmetColor: P.gold,       variant: 4 },
   { slug: 'loyal-servant-5',      label: 'Loyal Servant',            allegiance: 'good',   bg: P.midnightMid,accent: P.teal,       faceColor: P.cream,    helmetColor: P.tealLight,  variant: 1 },
   { slug: 'loyal-servant-6',      label: 'Loyal Servant',            allegiance: 'good',   bg: P.teal,        accent: P.goldLight,  faceColor: P.creamDark,helmetColor: P.gold,       variant: 2 },
+  { slug: 'loyal-servant-7',      label: 'Loyal Servant',            allegiance: 'good',   bg: P.midnight,    accent: P.tealLight,  faceColor: P.cream,    helmetColor: P.tealLight,  variant: 3 },
+  { slug: 'loyal-servant-8',      label: 'Loyal Servant',            allegiance: 'good',   bg: P.teal,        accent: P.creamDark,  faceColor: P.cream,    helmetColor: P.goldLight,  variant: 0 },
 
   // Minion variants (3 variants)
   { slug: 'minion-1',             label: 'Minion of Mordred',        allegiance: 'evil',   bg: P.crimson,     accent: P.gold,       faceColor: P.creamDark,helmetColor: P.crimsonMid, variant: 1 },
