@@ -8,9 +8,11 @@ export interface RoleRevealProps {
   role: Role;
   playerName: string;
   onConfirm: () => void;
+  /** Name of the Assassin — only shown when role is untrustworthy-servant. */
+  assassinName?: string;
 }
 
-export function RoleReveal({ role, playerName, onConfirm }: RoleRevealProps) {
+export function RoleReveal({ role, playerName, onConfirm, assassinName }: RoleRevealProps) {
   const [revealed, setRevealed] = useState(false);
   const [confirmed, setConfirmed] = useState(false);
 
@@ -28,6 +30,11 @@ export function RoleReveal({ role, playerName, onConfirm }: RoleRevealProps) {
       ) : (
         <>
           <RoleCard role={role} />
+          {role === 'untrustworthy-servant' && assassinName && (
+            <div className="pa-role-reveal-assassin-pill">
+              You know the Assassin: <strong>{assassinName}</strong>
+            </div>
+          )}
           <div className="pa-role-reveal-actions">
             <Button disabled={confirmed} onClick={() => { setConfirmed(true); onConfirm(); }}>
               {confirmed ? 'Waiting for others…' : 'I understand'}

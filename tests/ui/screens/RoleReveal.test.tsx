@@ -18,4 +18,17 @@ describe('RoleReveal', () => {
     await userEvent.click(screen.getByRole('button', { name: /i understand/i }));
     expect(onConfirm).toHaveBeenCalled();
   });
+
+  it('shows assassin name pill for Untrustworthy Servant when assassinName provided', async () => {
+    render(<RoleReveal role="untrustworthy-servant" playerName="Kay" onConfirm={vi.fn()} assassinName="Mordecai" />);
+    await userEvent.click(screen.getByRole('button', { name: /reveal/i }));
+    expect(screen.getByText(/you know the assassin/i)).toBeInTheDocument();
+    expect(screen.getByText(/Mordecai/)).toBeInTheDocument();
+  });
+
+  it('does not show assassin pill for non-Untrustworthy-Servant roles', async () => {
+    render(<RoleReveal role="merlin" playerName="Arthur" onConfirm={vi.fn()} assassinName="Mordecai" />);
+    await userEvent.click(screen.getByRole('button', { name: /reveal/i }));
+    expect(screen.queryByText(/you know the assassin/i)).not.toBeInTheDocument();
+  });
 });

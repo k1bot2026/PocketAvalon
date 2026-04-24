@@ -39,6 +39,7 @@ const PrivatePayloadSchema = z.object({
   isLadyHolder: z.boolean().optional(),
   isExcaliburHolder: z.boolean().optional(),
   isSorcerer: z.boolean().optional(),
+  knownAssassinId: z.string().optional(),
 });
 
 export const HostMessage = z.discriminatedUnion('type', [

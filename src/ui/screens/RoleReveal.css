@@ -30,6 +30,21 @@
   margin: 0;
   text-align: center;
 }
+.pa-role-reveal-assassin-pill {
+  background: var(--color-surface);
+  border: 1px solid var(--card-crimson, #8b1a2e);
+  border-radius: 8px;
+  padding: var(--gap-sm, 8px) var(--gap-md, 16px);
+  font-size: 0.9rem;
+  color: var(--color-ink-muted);
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.pa-role-reveal-assassin-pill strong {
+  color: var(--card-crimson, #8b1a2e);
+}
+
 .pa-role-reveal-actions {
   display: flex; flex-direction: column; gap: var(--s-3);
   flex-shrink: 0;

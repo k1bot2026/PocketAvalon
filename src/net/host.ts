@@ -11,7 +11,7 @@ import { assignExcalibur } from '@/engine/modules/excalibur';
 import { useMagicToken as spendMagicToken } from '@/engine/modules/sorcerer';
 import { drawLancelotCard, shouldDrawThisRound } from '@/engine/modules/lancelot';
 import { setDisconnected, setReconnected, kickPlayer, autoFillTeamVote, autoFillQuestVote } from '@/engine/disconnect';
-import { visibleOnBeat } from '@/engine/visibility';
+import { visibleOnBeat, untrustworthyServantKnowsAssassin } from '@/engine/visibility';
 import { createDisconnectGrace } from './disconnect-grace';
 import type { ActionT, ClientMessageT, HostMessageT } from './protocol';
 
@@ -22,6 +22,8 @@ export interface PrivatePayload {
   isLadyHolder?: boolean;
   isExcaliburHolder?: boolean;
   isSorcerer?: boolean;
+  /** PlayerId of the Assassin — only set for untrustworthy-servant players. */
+  knownAssassinId?: string;
 }
 
 export interface HostOptions {
@@ -70,6 +72,13 @@ export function createHost(opts: HostOptions): Host {
     broadcast();
   });
 
+  const fanoutRoleReveal = () => {
+    for (const p of state.players) {
+      const knownAssassinId = untrustworthyServantKnowsAssassin(p.id, state.players) ?? undefined;
+      opts.sendPrivate(p.id, { role: p.role, observations: [], knownAssassinId });
+    }
+  };
+
   const fanoutPrivate = () => {
     const beat = state.nightBeats[state.nightBeatIndex];
     if (!beat) return;
@@ -77,11 +86,13 @@ export function createHost(opts: HostOptions): Host {
       const observations = beat
         ? [{ beat, playerIds: visibleOnBeat(beat, p.id, state.players, state.lancelotSwapped) }]
         : [];
+      const knownAssassinId = untrustworthyServantKnowsAssassin(p.id, state.players) ?? undefined;
       opts.sendPrivate(p.id, {
         role: p.role,
         observations,
         isLadyHolder: state.ladyHolderId === p.id,
         isSorcerer: p.role === 'sorcerer',
+        knownAssassinId,
       });
     }
   };
@@ -187,6 +198,8 @@ export function createHost(opts: HostOptions): Host {
     }
     broadcast();
   };
+
+  fanoutRoleReveal();
 
   return {
     getState: () => state,

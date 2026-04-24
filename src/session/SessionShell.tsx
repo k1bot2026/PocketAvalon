@@ -52,15 +52,20 @@ export function SessionShell() {
   let body: React.ReactNode;
   switch (state.phase) {
     case 'WAITING':
-    case 'ROLE_ASSIGNMENT':
+    case 'ROLE_ASSIGNMENT': {
+      const assassinName = privatePayload?.knownAssassinId
+        ? state.players.find(p => p.id === privatePayload.knownAssassinId)?.name
+        : undefined;
       body = me ? (
         <RoleReveal
           role={me.role}
           playerName={me.name}
+          assassinName={assassinName}
           onConfirm={() => dispatch({ type: 'confirm-role-reveal', playerId: me.id })}
         />
       ) : null;
       break;
+    }
 
     case 'NIGHT_PHASE': {
       const beat = (state.nightBeats[state.nightBeatIndex] ?? 'NIGHT_ALL_CLOSE') as NightBeat;
