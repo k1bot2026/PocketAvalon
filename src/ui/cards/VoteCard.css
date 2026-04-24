@@ -1,0 +1,128 @@
+.pa-vote-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-sm, 8px);
+  flex: 1;
+  aspect-ratio: 3 / 4;
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: var(--r-lg, 20px);
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  box-shadow: var(--shadow-card, 0 6px 18px rgba(0,0,0,0.55));
+  transition: transform var(--t-fast, 120ms) var(--ease, cubic-bezier(0.2,0.8,0.2,1)),
+              box-shadow var(--t-fast, 120ms) var(--ease, cubic-bezier(0.2,0.8,0.2,1));
+  padding: var(--gap-md, 16px) var(--gap-sm, 8px);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pa-vote-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.6);
+}
+
+.pa-vote-card:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.pa-vote-card:focus-visible {
+  outline: 2px solid var(--color-accent-hi, #E6BE52);
+  outline-offset: 3px;
+}
+
+.pa-vote-card:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Approve — gold/purple diamond */
+.pa-vote-card--approve {
+  background: linear-gradient(160deg, #5A3E8C 0%, #3A2260 100%);
+  color: var(--color-accent-hi, #E6BE52);
+}
+.pa-vote-card--approve .pa-vote-card-diamond-shape {
+  fill: var(--color-accent, #B8922E);
+  stroke: var(--color-accent-hi, #E6BE52);
+  stroke-width: 1.5;
+}
+.pa-vote-card--approve .pa-vote-card-diamond-hi {
+  fill: var(--color-accent-hi, #E6BE52);
+  opacity: 0.25;
+}
+
+/* Reject — crimson/black diamond */
+.pa-vote-card--reject {
+  background: linear-gradient(160deg, #2A0A0B 0%, #1A0607 100%);
+  color: #E0A8A8;
+}
+.pa-vote-card--reject .pa-vote-card-diamond-shape {
+  fill: var(--color-evil, #7A1C1E);
+  stroke: #C85050;
+  stroke-width: 1.5;
+}
+.pa-vote-card--reject .pa-vote-card-diamond-hi {
+  fill: #C85050;
+  opacity: 0.2;
+}
+
+/* Success — golden chalice, teal bg */
+.pa-vote-card--success {
+  background: linear-gradient(160deg, #0D3340 0%, #071E28 100%);
+  color: var(--color-accent-hi, #E6BE52);
+}
+.pa-vote-card--success .pa-vote-card-chalice-cup,
+.pa-vote-card--success .pa-vote-card-chalice-stem,
+.pa-vote-card--success .pa-vote-card-chalice-base {
+  fill: var(--color-accent, #B8922E);
+  stroke: var(--color-accent-hi, #E6BE52);
+  stroke-width: 1;
+}
+
+/* Fail — burning chalice, crimson bg */
+.pa-vote-card--fail {
+  background: linear-gradient(160deg, #3A0E0E 0%, #220808 100%);
+  color: #E0A8A8;
+}
+.pa-vote-card--fail .pa-vote-card-chalice-cup,
+.pa-vote-card--fail .pa-vote-card-chalice-stem,
+.pa-vote-card--fail .pa-vote-card-chalice-base {
+  fill: var(--color-evil, #7A1C1E);
+  stroke: #C85050;
+  stroke-width: 1;
+}
+.pa-vote-card--fail .pa-vote-card-chalice-flame {
+  fill: #FF7A3A;
+  opacity: 0.9;
+}
+
+/* Art SVG */
+.pa-vote-card-art {
+  width: 52px;
+  height: 70px;
+  flex-shrink: 0;
+}
+
+/* Label */
+.pa-vote-card-label {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Selected state */
+.pa-vote-card[data-state="selected"] {
+  box-shadow: 0 0 0 3px var(--color-accent-hi, #E6BE52), var(--shadow-card, 0 6px 18px rgba(0,0,0,0.55));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pa-vote-card {
+    transition: none;
+  }
+}
