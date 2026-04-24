@@ -15,7 +15,9 @@ import { test, expect } from '@playwright/test';
 test('single-host happy path with 4 bots plays to game-over', async ({ page }) => {
   test.setTimeout(90_000);
 
-  await page.goto('/');
+  // Navigate directly to /play — the / route shows the Landing splash screen,
+  // not the Lobby. Deep-linking to /play is the correct entry point for tests.
+  await page.goto('/play');
 
   // --- Lobby: enter name and host. ---------------------------------------
   await page.getByLabel('Your name').fill('Host');
