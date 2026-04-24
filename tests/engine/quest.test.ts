@@ -209,3 +209,50 @@ describe('Lunatic role (Task 4.2)', () => {
     expect(() => castQuestVote(s, 'assassin', 'fail')).not.toThrow();
   });
 });
+
+describe('Brute role (Task 4.3)', () => {
+  function mkBruteState(round: number): GameState {
+    const players = [
+      { id: 'brute', name: 'Brute', avatarColor: '#aaa', role: 'brute' as const, allegiance: 'good' as const, disconnected: false, sittingOut: false },
+      { id: 'servant', name: 'Servant', avatarColor: '#aaa', role: 'loyal-servant' as const, allegiance: 'good' as const, disconnected: false, sittingOut: false },
+      { id: 'merlin', name: 'Merlin', avatarColor: '#aaa', role: 'merlin' as const, allegiance: 'good' as const, disconnected: false, sittingOut: false },
+      { id: 'assassin', name: 'Assassin', avatarColor: '#aaa', role: 'assassin' as const, allegiance: 'evil' as const, disconnected: false, sittingOut: false },
+      { id: 'minion', name: 'Minion', avatarColor: '#aaa', role: 'minion' as const, allegiance: 'evil' as const, disconnected: false, sittingOut: false },
+    ];
+    const quest: import('@/engine/types').QuestRecord = {
+      leaderId: 'merlin', proposedTeam: ['brute', 'servant'],
+      teamVotes: { brute: 'approve', servant: 'approve', merlin: 'approve', assassin: 'approve', minion: 'approve' },
+      approved: true, questVotedBy: [],
+    };
+    return {
+      config: {
+        playerCount: 5, roles: { merlin: true, percival: false, assassin: true, morgana: false, mordred: false, oberon: false, brute: true },
+        modules: { ladyOfTheLake: false, excalibur: false, sorcerer: false, lancelot: false },
+        narration: { tts: true, language: 'en', beatTimerSeconds: 6, revealTimerSeconds: 10, hapticsOnly: false },
+      },
+      players, leaderIndex: 0, phase: 'QUEST',
+      nightBeatIndex: 0, nightBeats: [], currentRound: round,
+      currentProposal: ['brute', 'servant'], rejectsThisRound: 0,
+      questResults: [null, null, null, null, null],
+      quests: [quest],
+      ladyHistory: [], lancelotSwapped: false, lancelotDeck: [],
+    };
+  }
+
+  it('Brute CAN vote Fail on quest 3', () => {
+    expect(() => castQuestVote(mkBruteState(3), 'brute', 'fail')).not.toThrow();
+  });
+
+  it('Brute CANNOT vote Fail on quest 4', () => {
+    expect(() => castQuestVote(mkBruteState(4), 'brute', 'fail')).toThrow();
+  });
+
+  it('Brute CANNOT vote Fail on quest 5', () => {
+    expect(() => castQuestVote(mkBruteState(5), 'brute', 'fail')).toThrow();
+  });
+
+  it('Brute can always vote Success', () => {
+    expect(() => castQuestVote(mkBruteState(3), 'brute', 'success')).not.toThrow();
+    expect(() => castQuestVote(mkBruteState(4), 'brute', 'success')).not.toThrow();
+  });
+});

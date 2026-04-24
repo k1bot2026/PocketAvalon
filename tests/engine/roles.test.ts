@@ -25,7 +25,7 @@ describe('new roles — Task 4.1', () => {
     ['troublemaker', 'good'],
     ['untrustworthy-servant', 'good'],
     ['lunatic', 'evil'],
-    ['brute', 'evil'],
+    ['brute', 'good'],
   ] as const)('allegianceOf(%s) === %s', (role, allegiance) => {
     expect(allegianceOf(role, false)).toBe(allegiance);
   });
@@ -50,7 +50,7 @@ describe('new roles — Task 4.1', () => {
     );
   });
 
-  it('enabling brute (evil) adds it to the deck and uses a minion slot', () => {
+  it('enabling brute (good) adds it to the deck and uses a loyal-servant slot', () => {
     const deck = cfgWith(7, { brute: true });
     const built = buildRoleDeck(deck);
     expect(built).toHaveLength(7);

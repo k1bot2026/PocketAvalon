@@ -15,8 +15,12 @@ export function castQuestVote(s: GameState, playerId: PlayerId, vote: QuestResul
   if (q.questVotedBy.includes(playerId)) throw new Error('already voted');
   const player = s.players.find(p => p.id === playerId);
   if (!player) throw new Error('unknown player');
-  if (allegianceOf(player.role, s.lancelotSwapped) === 'good' && vote === 'fail') {
+  const isGood = allegianceOf(player.role, s.lancelotSwapped) === 'good';
+  if (isGood && vote === 'fail' && player.role !== 'brute') {
     throw new Error('good-aligned players cannot vote Fail');
+  }
+  if (player.role === 'brute' && vote === 'fail' && s.currentRound >= 4) {
+    throw new Error('Brute cannot vote Fail on quest 4 or later');
   }
   if (player.role === 'lunatic' && vote === 'success') {
     throw new Error('Lunatic is compelled to vote Fail');

@@ -11,6 +11,7 @@ export function allegianceOf(role: Role, swapped: boolean): Allegiance {
     case 'trickster':
     case 'troublemaker':
     case 'untrustworthy-servant':
+    case 'brute':
       return 'good';
     case 'assassin':
     case 'morgana':
@@ -19,7 +20,6 @@ export function allegianceOf(role: Role, swapped: boolean): Allegiance {
     case 'minion':
     case 'sorcerer':
     case 'lunatic':
-    case 'brute':
       return 'evil';
     case 'lancelot-good':
       return swapped ? 'evil' : 'good';
