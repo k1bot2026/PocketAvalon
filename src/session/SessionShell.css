@@ -20,7 +20,8 @@
   align-items: center;
   justify-content: center;
   gap: var(--s-4);
-  padding: var(--s-6);
+  padding-block: var(--safe-t) var(--safe-b);
+  padding-inline: var(--safe-l) var(--safe-r);
   color: var(--color-ink-muted);
   font-style: italic;
   background: var(--texture-vellum), var(--color-base);
