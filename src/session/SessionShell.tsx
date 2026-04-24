@@ -18,10 +18,10 @@ import { LeaderOverlay } from '@/ui/leader/LeaderOverlay';
 import { ViewRoleBadge } from '@/ui/role/ViewRoleBadge';
 import { teamSizeTable } from '@/engine/config';
 import { allegianceOf } from '@/engine/roles';
+import type { Allegiance, NightBeat } from '@/engine/types';
 import './SessionShell.css';
 
 const SHOW_PLOT_HAND = false;
-import type { Allegiance, NightBeat } from '@/engine/types';
 
 const IN_GAME_PHASES = new Set([
   'NIGHT_PHASE', 'TEAM_PROPOSAL', 'TEAM_VOTE', 'QUEST', 'QUEST_RESOLVED',
@@ -32,6 +32,7 @@ export function SessionShell() {
   const { state, myPlayerId, privatePayload, dispatch, isHost, onPlayAgain } = useGameSession();
   const [ladyAllegiance, setLadyAllegiance] = useState<Allegiance | null>(null);
   const [playedPlot, setPlayedPlot] = useState<{ cardId: PlotCardId; playerName: string } | null>(null);
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [plotToast, setPlotToast] = useState<{ cardTitle: string; playerName: string } | null>(null);
   const requiredTeamSize = useMemo(
     () => state ? (teamSizeTable(state.config.playerCount)[state.currentRound - 1] ?? 0) : 0,
