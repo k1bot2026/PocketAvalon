@@ -1,6 +1,7 @@
 .pa-waiting {
   display: flex; flex-direction: column; gap: var(--s-5);
-  padding: var(--s-3) var(--s-4) calc(var(--s-5) + env(safe-area-inset-bottom, 0));
+  padding-block: var(--s-3) calc(var(--s-5) + env(safe-area-inset-bottom, 0));
+  padding-inline: var(--safe-l, var(--s-4)) var(--safe-r, var(--s-4));
   width: 100%;
   min-height: 100dvh;
   background: var(--texture-vellum), var(--color-base);

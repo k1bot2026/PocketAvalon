@@ -8,9 +8,9 @@
   padding: var(--s-3) var(--s-5);
   min-height: 52px;
   transition: transform var(--t-fast) var(--ease), background var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
-  will-change: transform;
 }
 .pa-button:active { transform: scale(0.97); }
+.pa-button:focus-visible { outline: 2px solid var(--color-accent-hi); outline-offset: 3px; }
 .pa-button:disabled { opacity: 0.4; pointer-events: none; }
 .pa-button[data-size="md"] { min-height: 44px; padding: var(--s-2) var(--s-4); font-size: 0.95rem; }
 
