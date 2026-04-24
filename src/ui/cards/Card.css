@@ -9,7 +9,7 @@
 
 .pa-card--sm { width: 80px; }
 .pa-card--md { width: 120px; }
-.pa-card--lg { width: 180px; }
+.pa-card--lg { width: min(80vw, 340px); }
 
 .pa-card button {
   cursor: pointer;

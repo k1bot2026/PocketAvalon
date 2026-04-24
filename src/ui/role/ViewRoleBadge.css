@@ -39,11 +39,14 @@
 .pa-view-role-modal {
   width: 100%; max-width: 400px;
   display: flex; flex-direction: column; align-items: center; gap: var(--s-3);
-  padding: var(--s-4) var(--s-4) var(--s-5);
+  padding: var(--s-5) var(--s-4) var(--s-5);
   background: var(--color-surface);
   border-top: 1px solid var(--color-accent-lo);
   border-radius: var(--r-lg, 16px) var(--r-lg, 16px) 0 0;
   animation: pa-modal-slide-up 0.22s var(--ease, ease) both;
+}
+.pa-view-role-modal .pa-role-card {
+  width: min(80vw, 340px);
 }
 .pa-view-role-dismiss-hint {
   font-size: 0.8rem; color: var(--color-ink-muted);

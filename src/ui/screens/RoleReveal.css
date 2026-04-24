@@ -16,8 +16,9 @@
   letter-spacing: 0.03em;
 }
 .pa-role-reveal-card-wrap {
-  display: flex; justify-content: center;
+  display: flex; justify-content: center; align-items: center;
   flex-shrink: 0;
+  padding-block: var(--s-2);
 }
 
 .pa-role-reveal-card-back {
