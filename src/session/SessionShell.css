@@ -5,6 +5,10 @@
   flex-direction: column;
   overflow: hidden;
 }
+/* Reserve space at the bottom for the floating PlotHand pill when visible */
+.pa-session-shell[data-has-plot-hand='true'] {
+  padding-bottom: 68px;
+}
 /* Each phase screen flex-fills the available space below QuestTrack + DisconnectBanner */
 .pa-session-shell > *:not(.pa-quest-track):not(.pa-dc-banner):not(.pa-toast-layer):not(.pa-leader-crown):not(.pa-view-role-badge) {
   flex: 1;

@@ -240,7 +240,7 @@ export function SessionShell() {
     (me?.plotHand?.length ?? 0) > 0;
 
   return (
-    <div className="pa-session-shell" data-phase={state.phase}>
+    <div className="pa-session-shell" data-phase={state.phase} data-has-plot-hand={showPlotHand}>
       <DisconnectBanner
         disconnectedNames={state.players.filter(p => p.disconnected).map(p => p.name)}
         kickablePlayers={isHost ? state.players.filter(p => p.disconnected && p.id !== leader?.id) : undefined}

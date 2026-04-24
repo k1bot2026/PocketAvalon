@@ -59,11 +59,10 @@ export function nextBotAction(state: GameState, myPlayerId: PlayerId): ActionT |
     case 'QUEST': {
       const currentQuest = state.quests[state.quests.length - 1];
       if (!currentQuest) return null;
-      const castCount = currentQuest.questVotes?.length ?? 0;
-      const remainingTeam = currentQuest.proposedTeam.slice(castCount);
-      const botOnTeam = remainingTeam
+      const alreadyVoted = new Set(currentQuest.questVotedBy ?? []);
+      const botOnTeam = currentQuest.proposedTeam
         .map(id => state.players.find(p => p.id === id))
-        .find((p): p is NonNullable<typeof p> => !!p && isBot(p.id));
+        .find((p): p is NonNullable<typeof p> => !!p && isBot(p.id) && !alreadyVoted.has(p.id));
       if (!botOnTeam) return null;
       const allegiance = allegianceOf(botOnTeam.role, state.lancelotSwapped);
       return {
