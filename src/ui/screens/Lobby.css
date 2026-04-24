@@ -55,12 +55,13 @@
 
 .pa-lobby-colors { display: flex; gap: var(--s-2); flex-wrap: wrap; }
 .pa-lobby-color {
-  width: 40px; height: 40px; border-radius: 50%;
+  width: 44px; height: 44px; border-radius: 50%;
   border: 2px solid transparent; padding: 0;
   box-shadow: var(--shadow-card);
   transition: transform var(--t-fast) var(--ease);
 }
 .pa-lobby-color:active { transform: scale(0.92); }
+.pa-lobby-color:focus-visible { outline: 2px solid var(--color-accent-hi); outline-offset: 3px; }
 .pa-lobby-color[data-selected="true"] {
   border-color: var(--color-accent-hi);
   box-shadow: 0 0 0 3px rgba(230, 190, 82, 0.25), var(--shadow-card);
