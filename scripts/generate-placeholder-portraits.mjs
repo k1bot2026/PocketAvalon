@@ -66,7 +66,7 @@ const ROLES = [
   { slug: 'untrustworthy-servant',label: 'Untrustworthy Servant',    allegiance: 'hidden', bg: P.midnightMid,accent: P.crimsonMid, faceColor: P.creamDark,helmetColor: P.midnightMid,variant: 3 },
   { slug: 'lunatic',              label: 'Lunatic',                  allegiance: 'evil',   bg: P.crimson,     accent: P.goldLight,  faceColor: P.creamDark,helmetColor: P.crimsonMid, variant: 4 },
   { slug: 'brute',                label: 'Brute',                    allegiance: 'evil',   bg: P.midnight,    accent: P.crimsonMid, faceColor: P.creamDark,helmetColor: P.midnight,   variant: 1 },
-  { slug: 'sorcerer',             label: 'Sorcerer',                 allegiance: 'evil',   bg: P.midnightMid,accent: P.tealLight,  faceColor: P.cream,    helmetColor: P.teal,       variant: 2 },
+  { slug: 'sorcerer',             label: 'Sorcerer',                 allegiance: 'evil',   bg: P.midnightMid,accent: P.crimsonMid, faceColor: P.cream,    helmetColor: P.crimson,    variant: 2 },
   { slug: 'lancelot-good',        label: 'Lancelot (Good)',          allegiance: 'good',   bg: P.teal,        accent: P.goldLight,  faceColor: P.cream,    helmetColor: P.gold,       variant: 3 },
   { slug: 'lancelot-evil',        label: 'Lancelot (Evil)',          allegiance: 'evil',   bg: P.crimson,     accent: P.gold,       faceColor: P.creamDark,helmetColor: P.crimsonMid, variant: 4 },
 
@@ -74,7 +74,7 @@ const ROLES = [
   { slug: 'assassin',             label: 'Assassin',                 allegiance: 'evil',   bg: P.midnight,    accent: P.crimsonMid, faceColor: P.creamDark,helmetColor: P.midnight,   variant: 1 },
   { slug: 'morgana',              label: 'Morgana',                  allegiance: 'evil',   bg: P.crimson,     accent: P.gold,       faceColor: P.cream,    helmetColor: P.crimson,    variant: 2 },
   { slug: 'mordred',              label: 'Mordred',                  allegiance: 'hidden', bg: P.midnight,    accent: P.crimson,    faceColor: P.creamDark,helmetColor: P.midnight,   variant: 3 },
-  { slug: 'oberon',               label: 'Oberon',                   allegiance: 'hidden', bg: P.midnightMid,accent: P.teal,       faceColor: P.cream,    helmetColor: P.midnightMid,variant: 4 },
+  { slug: 'oberon',               label: 'Oberon',                   allegiance: 'hidden', bg: P.midnightMid,accent: P.midnight,   faceColor: P.cream,    helmetColor: P.midnightMid,variant: 4 },
 
   // Loyal servants (6 variants)
   { slug: 'loyal-servant-1',      label: 'Loyal Servant',            allegiance: 'good',   bg: P.teal,        accent: P.goldLight,  faceColor: P.cream,    helmetColor: P.gold,       variant: 1 },
