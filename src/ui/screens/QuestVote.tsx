@@ -8,6 +8,8 @@ export interface QuestVoteProps {
   canFail: boolean;
   /** False for Lunatic — they must vote Fail, cannot vote Success. */
   canSuccess?: boolean;
+  /** Overrides the default "cannot fail" subtitle (e.g. for Brute on quest 4+). */
+  canFailHint?: string;
   teamSize: number;
   votesCastCount: number;
   /** If set, we are in the resolved-reveal view (read-only). */
@@ -23,7 +25,7 @@ export interface QuestVoteProps {
 const AUTO_CONTINUE_MS = 5000;
 
 export function QuestVote({
-  canFail, canSuccess = true, teamSize, votesCastCount,
+  canFail, canSuccess = true, canFailHint, teamSize, votesCastCount,
   failCount, result, questNumber,
   canUseMagicToken,
   onVote, onContinue, onUseMagicToken,
@@ -54,7 +56,7 @@ export function QuestVote({
 
   function subtitle(): string {
     if (!canSuccess) return 'As the Lunatic, you must vote to fail the quest.';
-    if (!canFail) return 'As an agent of good, you cannot fail the quest.';
+    if (!canFail) return canFailHint ?? 'As an agent of good, you cannot fail the quest.';
     return 'Cast your secret vote.';
   }
 

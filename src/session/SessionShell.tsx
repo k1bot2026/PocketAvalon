@@ -113,12 +113,18 @@ export function SessionShell() {
 
     case 'QUEST': {
       const onTeam = !!currentQuest && !!me && currentQuest.proposedTeam.includes(me.id);
-      const canFail = !!me && allegianceOf(me.role, state.lancelotSwapped) === 'evil';
+      const isEvil = !!me && allegianceOf(me.role, state.lancelotSwapped) === 'evil';
+      const bruteBlocked = !!me && me.role === 'brute' && state.currentRound >= 4;
+      const canFail = isEvil && !bruteBlocked;
+      const canSuccess = !(!!me && me.role === 'lunatic');
+      const canFailHint = bruteBlocked ? 'As the Brute, you cannot vote Fail from quest 4 onward.' : undefined;
       const teamSize = currentQuest?.proposedTeam.length ?? 0;
       const voteCount = currentQuest?.questVotes?.length ?? 0;
       body = onTeam ? (
         <QuestVote
           canFail={canFail}
+          canSuccess={canSuccess}
+          canFailHint={canFailHint}
           teamSize={teamSize}
           votesCastCount={voteCount}
           onVote={(v) => dispatch({ type: 'quest-vote', playerId: me?.id ?? '', vote: v })}
