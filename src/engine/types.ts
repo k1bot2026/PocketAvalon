@@ -33,6 +33,9 @@ export interface Player {
   sittingOut: boolean;
   revealed?: boolean;
   recruitedAt?: number;
+  plotHand?: string[];
+  publicVote?: boolean;
+  nextQuestCardFaceUp?: boolean;
 }
 
 export interface GameConfig {
@@ -136,4 +139,6 @@ export interface GameState {
   winner?: Allegiance;
   pausedAt?: number;
   magicTokenUsed?: boolean;
+  plotDeck?: string[];
+  plotDiscard?: string[];
 }

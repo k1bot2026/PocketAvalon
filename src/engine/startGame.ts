@@ -3,6 +3,7 @@ import { buildRoleDeck, allegianceOf } from './roles';
 import { buildNightBeats } from './night';
 import { validateConfig } from './config';
 import { makeRng, shuffle } from './rng';
+import { buildPlotDeck } from './plot-cards';
 
 export interface SeatInfo { id: PlayerId; name: string; avatarColor: string; }
 
@@ -25,6 +26,7 @@ export function startGame(seats: SeatInfo[], config: GameConfig, seed: number): 
       allegiance: allegianceOf(role, false),
       disconnected: false,
       sittingOut: false,
+      plotHand: [],
     };
   });
 
@@ -46,6 +48,8 @@ export function startGame(seats: SeatInfo[], config: GameConfig, seed: number): 
     ladyHistory: [],
     lancelotSwapped: false,
     lancelotDeck: config.modules.lancelot ? buildLancelotDeck(rng) : [],
+    plotDeck: buildPlotDeck(config.playerCount, seed),
+    plotDiscard: [],
   };
 }
 

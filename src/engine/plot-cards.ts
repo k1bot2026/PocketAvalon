@@ -1,4 +1,5 @@
 import type { PlayerId } from './types';
+import { makeRng, shuffle } from './rng';
 
 export type PlotCardId =
   | 'restore-your-honor'
@@ -104,3 +105,11 @@ export const PLOT_CARD_CATALOG: Record<PlotCardId, PlotCardDef> = {
     targetShape: { neighbor: '' as PlayerId },
   },
 };
+
+export function buildPlotDeck(playerCount: number, seed: number): PlotCardId[] {
+  const eligible = PLOT_CARD_IDS.filter(
+    id => PLOT_CARD_CATALOG[id].minPlayers <= (playerCount >= 7 ? 7 : 5),
+  );
+  const base: PlotCardId[] = [...eligible, ...eligible];
+  return shuffle(base, makeRng(seed));
+}
