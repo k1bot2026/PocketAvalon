@@ -1,0 +1,65 @@
+.pa-card {
+  display: inline-block;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: default;
+  perspective: 800px;
+}
+
+.pa-card--sm { width: 80px; }
+.pa-card--md { width: 120px; }
+.pa-card--lg { width: 180px; }
+
+.pa-card button {
+  cursor: pointer;
+}
+
+.pa-card:has(button) {
+  cursor: pointer;
+}
+
+.pa-card-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--card-aspect, 3 / 4);
+  transform-style: preserve-3d;
+  border-radius: var(--card-radius, 14px);
+  box-shadow: var(--card-shadow, 0 8px 20px rgba(0, 0, 0, 0.35));
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.pa-card-inner--face-up {
+  transform: rotateY(0deg);
+}
+
+.pa-card-inner--face-down {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pa-card-inner {
+    transition: none;
+  }
+}
+
+.pa-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--card-radius, 14px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pa-card-face--back {
+  transform: rotateY(180deg);
+  background: var(--card-midnight, #0B1226);
+  border: 2px solid var(--card-gold, #B8922E);
+}
+
+.pa-card-face--front {
+  background: var(--color-surface, #122640);
+}
