@@ -1,0 +1,186 @@
+.pa-target-picker-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(11, 26, 46, 0.85);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gap-md, 16px);
+}
+
+.pa-target-picker-card {
+  background: var(--color-surface);
+  border-radius: 16px;
+  border: 1px solid var(--color-accent-lo);
+  padding: var(--gap-lg, 24px) var(--gap-md, 16px);
+  width: min(100%, 400px);
+  max-height: 80vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md, 16px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.pa-target-picker-title {
+  font-size: 1.1rem;
+  text-align: center;
+  margin: 0;
+  color: var(--color-ink);
+}
+
+/* Player grid */
+.pa-target-picker-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm, 8px);
+}
+
+/* Neighbor mode */
+.pa-target-picker-neighbors {
+  display: flex;
+  gap: var(--gap-md, 16px);
+  justify-content: center;
+}
+
+.pa-target-picker-neighbors .pa-target-picker-pill {
+  flex: 1;
+  justify-content: center;
+}
+
+/* Shared pill style */
+.pa-target-picker-pill {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm, 8px);
+  min-height: 44px;
+  padding: var(--gap-sm, 8px) var(--gap-md, 16px);
+  background: var(--color-surface);
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: var(--color-ink);
+  width: 100%;
+  text-align: left;
+  transition: border-color 0.1s;
+}
+
+.pa-target-picker-pill[data-selected='true'] {
+  border-color: var(--card-gold, #c9a84c);
+  background: color-mix(in srgb, var(--card-gold, #c9a84c) 12%, var(--color-surface));
+}
+
+.pa-target-picker-pill:focus-visible {
+  outline: 2px solid var(--color-accent-hi, #f0c040);
+  outline-offset: 2px;
+}
+
+.pa-target-picker-pill:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pa-target-picker-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pa-target-picker-empty {
+  color: var(--color-ink-muted, #888);
+}
+
+/* Plot-card mode */
+.pa-target-picker-cards {
+  display: flex;
+  gap: var(--gap-sm, 8px);
+  overflow-x: auto;
+  padding-block: var(--gap-sm, 8px);
+  justify-content: center;
+}
+
+.pa-target-picker-plot-card {
+  flex-shrink: 0;
+  width: 60px;
+  height: 90px;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  transition: border-color 0.1s, transform 0.1s;
+}
+
+.pa-target-picker-plot-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+}
+
+.pa-target-picker-plot-card[data-selected='true'] {
+  border-color: var(--card-gold, #c9a84c);
+  transform: translateY(-4px);
+}
+
+.pa-target-picker-plot-card:focus-visible {
+  outline: 2px solid var(--color-accent-hi, #f0c040);
+  outline-offset: 2px;
+}
+
+/* Actions */
+.pa-target-picker-actions {
+  display: flex;
+  gap: var(--gap-sm, 8px);
+  flex-shrink: 0;
+}
+
+.pa-target-picker-cancel {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1.5px solid var(--color-accent-lo);
+  background: transparent;
+  color: var(--color-ink-muted, #888);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.pa-target-picker-cancel:focus-visible {
+  outline: 2px solid var(--color-accent-hi, #f0c040);
+  outline-offset: 2px;
+}
+
+.pa-target-picker-confirm {
+  flex: 2;
+  min-height: 44px;
+  border-radius: 8px;
+  border: none;
+  background: var(--card-gold, #c9a84c);
+  color: #1a1008;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.1s;
+}
+
+.pa-target-picker-confirm:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pa-target-picker-confirm:focus-visible {
+  outline: 2px solid var(--color-accent-hi, #f0c040);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pa-target-picker-pill { transition: none; }
+  .pa-target-picker-plot-card { transition: none; transform: none !important; }
+  .pa-target-picker-confirm { transition: none; }
+}
