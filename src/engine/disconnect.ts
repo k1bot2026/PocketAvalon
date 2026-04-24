@@ -59,8 +59,6 @@ export function autoFillQuestVote(state: GameState): GameState {
   if (state.phase !== 'QUEST') return state;
   const quest = state.quests[state.quests.length - 1];
   if (!quest) return state;
-  if (!quest.questVotes) return state;
-
   const onTeamDisconnected = quest.proposedTeam
     .map(id => state.players.find(p => p.id === id))
     .filter((p): p is NonNullable<typeof p> => !!p && p.disconnected && !quest.questVotedBy.includes(p.id));
@@ -71,7 +69,7 @@ export function autoFillQuestVote(state: GameState): GameState {
     p.allegiance === 'evil' ? 'fail' : 'success',
   );
 
-  const newVotes = [...quest.questVotes, ...votesToAdd];
+  const newVotes = [...(quest.questVotes ?? []), ...votesToAdd];
   const newQuestVotedBy = [...quest.questVotedBy, ...onTeamDisconnected.map(p => p.id)];
   const quests = state.quests.slice();
   quests[quests.length - 1] = { ...quest, questVotes: newVotes, questVotedBy: newQuestVotedBy };

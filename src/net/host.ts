@@ -12,6 +12,7 @@ import { useMagicToken as spendMagicToken } from '@/engine/modules/sorcerer';
 import { drawLancelotCard, shouldDrawThisRound } from '@/engine/modules/lancelot';
 import { setDisconnected, setReconnected, kickPlayer, autoFillTeamVote, autoFillQuestVote } from '@/engine/disconnect';
 import { visibleOnBeat } from '@/engine/visibility';
+import { createDisconnectGrace } from './disconnect-grace';
 import type { ActionT, ClientMessageT, HostMessageT } from './protocol';
 
 export interface PrivatePayload {
@@ -60,6 +61,14 @@ export function createHost(opts: HostOptions): Host {
     if (leader) opts.sendSnapshot(leader.id, state);
     opts.onStateChange?.(state);
   };
+
+  const grace = createDisconnectGrace((_playerId) => {
+    state = autoFillQuestVote(state);
+    if (teamAllVoted(state) && state.phase === 'QUEST') {
+      state = tallyQuest(state);
+    }
+    broadcast();
+  });
 
   const fanoutPrivate = () => {
     const beat = state.nightBeats[state.nightBeatIndex];
@@ -150,15 +159,21 @@ export function createHost(opts: HostOptions): Host {
           state = kickPlayer(state, action.playerId, action.targetId);
           state = autoFillTeamVote(state);
           state = autoFillQuestVote(state);
+          if (teamAllVoted(state) && state.phase === 'QUEST') {
+            state = tallyQuest(state);
+          }
           break;
         }
         case 'set-disconnected': {
           state = setDisconnected(state, action.playerId);
           state = autoFillTeamVote(state);
-          state = autoFillQuestVote(state);
+          if (state.phase === 'QUEST') {
+            grace.start(action.playerId);
+          }
           break;
         }
         case 'set-reconnected': {
+          grace.cancel(action.playerId);
           state = setReconnected(state, action.playerId);
           break;
         }
