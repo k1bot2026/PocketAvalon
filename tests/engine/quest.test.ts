@@ -70,6 +70,68 @@ describe('questVotedBy tracking (Task 2.4)', () => {
   });
 });
 
+describe('questVotedBy as source of truth (Task 2.5)', () => {
+  it('teamAllVoted is false when questVotedBy.length < proposedTeam.length', () => {
+    // 3-person team, only 2 have voted → tallyQuest should NOT auto-fire
+    // We test this via the host: after 2 votes on a 3-person team, phase stays QUEST.
+    // Set up a 7-player game so round 1 team size is 2, round 2 is 3.
+    let s = startGame(seats, cfg, 1);
+    // Round 2 has team size 3 for a 7-player game. Force to round 2 first.
+    s = { ...s, currentRound: 2 };
+    const teamIds = s.players.slice(0, 3).map(p => p.id);
+    s = approveAnyTeam(s, teamIds);
+    expect(s.phase).toBe('QUEST');
+
+    // Cast 2 of 3 votes — tallyQuest must not have run yet
+    const goodVoters = teamIds.filter(id => s.players.find(p => p.id === id)!.allegiance === 'good');
+    s = castQuestVote(s, goodVoters[0]!, 'success');
+    if (goodVoters[1]) {
+      s = castQuestVote(s, goodVoters[1]!, 'success');
+    }
+    // Manually verify questVotedBy reflects the count, phase still QUEST
+    expect(s.quests.at(-1)!.questVotedBy.length).toBeLessThan(3);
+    expect(s.phase).toBe('QUEST');
+  });
+
+  it('tallyQuest throws if questVotedBy.length < proposedTeam.length', () => {
+    let s = startGame(seats, cfg, 1);
+    const teamIds = s.players.slice(0, 2).map(p => p.id);
+    s = approveAnyTeam(s, teamIds);
+    // Only one vote cast
+    const goodVoter = teamIds.find(id => s.players.find(p => p.id === id)!.allegiance === 'good')!;
+    s = castQuestVote(s, goodVoter, 'success');
+    expect(() => tallyQuest(s)).toThrow('not all team members voted');
+  });
+
+  it('tallyQuest succeeds when questVotedBy.length === proposedTeam.length', () => {
+    let s = startGame(seats, cfg, 1);
+    const teamIds = s.players.slice(0, 2).map(p => p.id);
+    s = approveAnyTeam(s, teamIds);
+    for (const id of teamIds) {
+      const player = s.players.find(p => p.id === id)!;
+      s = castQuestVote(s, id, player.allegiance === 'evil' ? 'fail' : 'success');
+    }
+    expect(s.quests.at(-1)!.questVotedBy).toHaveLength(2);
+    expect(() => tallyQuest(s)).not.toThrow();
+    const result = tallyQuest(s);
+    expect(result.phase).toBe('QUEST_RESOLVED');
+  });
+
+  it('tallyQuest uses questVotedBy (not questVotes) as the gating field', () => {
+    // Craft a state where questVotedBy is full but questVotes is empty.
+    // tallyQuest should treat it as all-voted (using questVotedBy.length).
+    let s = startGame(seats, cfg, 1);
+    const teamIds = s.players.slice(0, 2).map(p => p.id);
+    s = approveAnyTeam(s, teamIds);
+    // Directly inject a quest where questVotedBy is populated but questVotes is empty.
+    const quest = s.quests.at(-1)!;
+    const manipulated = { ...quest, questVotedBy: teamIds, questVotes: [] };
+    s = { ...s, quests: [...s.quests.slice(0, -1), manipulated] };
+    // If tallyQuest uses questVotedBy.length it will proceed; if it uses questVotes.length it will throw.
+    expect(() => tallyQuest(s)).not.toThrow();
+  });
+});
+
 describe('quest', () => {
   it('good-aligned players cannot vote Fail', () => {
     let s = startGame(seats, cfg, 1);

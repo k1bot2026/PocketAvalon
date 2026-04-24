@@ -195,7 +195,7 @@ function allPlayersVoted(s: GameState): boolean {
 function teamAllVoted(s: GameState): boolean {
   const q = s.quests[s.quests.length - 1];
   if (!q) return false;
-  return (q.questVotes?.length ?? 0) === q.proposedTeam.length;
+  return q.questVotedBy.length === q.proposedTeam.length;
 }
 
 export function redactStateFor(s: GameState, viewerId: PlayerId): GameState {

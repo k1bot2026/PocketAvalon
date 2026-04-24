@@ -28,7 +28,7 @@ export function tallyQuest(s: GameState): GameState {
   if (s.phase !== 'QUEST') throw new Error(`tallyQuest in phase ${s.phase}`);
   const q = currentQuest(s);
   const questVotes = q.questVotes ?? [];
-  if (questVotes.length !== q.proposedTeam.length) throw new Error('not all team members voted');
+  if (q.questVotedBy.length !== q.proposedTeam.length) throw new Error('not all team members voted');
   const failCount = questVotes.filter(v => v === 'fail').length;
   const needsTwo = requiresTwoFails(s.config.playerCount, s.currentRound);
   const failed = needsTwo ? failCount >= 2 : failCount >= 1;
