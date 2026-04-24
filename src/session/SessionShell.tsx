@@ -14,6 +14,7 @@ import { QuestVote } from '@/ui/screens/QuestVote';
 import { Lady } from '@/ui/screens/Lady';
 import { Assassination } from '@/ui/screens/Assassination';
 import { Recruitment } from '@/ui/screens/Recruitment';
+import { CompanionBoard } from '@/ui/screens/CompanionBoard';
 import { Summary } from '@/ui/screens/Summary';
 import { DisconnectBanner } from '@/ui/primitives/DisconnectBanner';
 import { LeaderOverlay } from '@/ui/leader/LeaderOverlay';
@@ -226,6 +227,20 @@ export function SessionShell() {
           onGuess={(targetId) => dispatch({ type: 'recruitment-guess', playerId: me?.id ?? '', targetId })}
         />
       ) : null;
+      break;
+    }
+
+    // @ts-expect-error -- COMPANION_GAME added by developer in M7 engine task
+    case 'COMPANION_GAME': {
+      body = (
+        <CompanionBoard
+          state={state}
+          myPlayerId={myPlayerId ?? ''}
+          isHost={isHost}
+          onTally={(result) => dispatch({ type: 'companion-quest-tally', playerId: me?.id ?? '', result } as unknown as Parameters<typeof dispatch>[0])}
+          onAssassinate={() => dispatch({ type: 'force-assassination', playerId: me?.id ?? '' } as unknown as Parameters<typeof dispatch>[0])}
+        />
+      );
       break;
     }
 
