@@ -21,3 +21,15 @@ export function resolveClaimedAllegiance(
   }
   return { revealed: claimed, wasLie: claimed !== actual };
 }
+
+/**
+ * Troublemaker always reveals the opposite of their actual allegiance — no UI choice.
+ */
+export function troublemakerReveal(player: Player, lancelotSwapped: boolean): RevealResult {
+  if (player.role !== 'troublemaker') {
+    throw new Error(`troublemakerReveal called on non-Troublemaker role: ${player.role}`);
+  }
+  const actual = allegianceOf(player.role, lancelotSwapped);
+  const flipped: Allegiance = actual === 'good' ? 'evil' : 'good';
+  return { revealed: flipped, wasLie: true };
+}

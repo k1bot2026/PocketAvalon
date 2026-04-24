@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { resolveClaimedAllegiance } from '@/engine/reveal';
+import { resolveClaimedAllegiance, troublemakerReveal } from '@/engine/reveal';
 import type { Player } from '@/engine/types';
 
 const P = (role: Player['role'], allegiance: Player['allegiance']): Player => ({
@@ -38,5 +38,22 @@ describe('resolveClaimedAllegiance (Task 4.6)', () => {
 
   it('normal good player claiming false allegiance throws', () => {
     expect(() => resolveClaimedAllegiance(P('loyal-servant', 'good'), 'evil', false)).toThrow();
+  });
+});
+
+describe('troublemakerReveal (Task 4.7)', () => {
+  it('Troublemaker reveal always shows evil (flipped from actual good)', () => {
+    const { revealed, wasLie } = troublemakerReveal(P('troublemaker', 'good'), false);
+    expect(revealed).toBe('evil');
+    expect(wasLie).toBe(true);
+  });
+
+  it('troublemakerReveal returns flipped allegiance regardless of lancelotSwapped', () => {
+    const result = troublemakerReveal(P('troublemaker', 'good'), true);
+    expect(result.revealed).toBe('evil');
+  });
+
+  it('non-Troublemaker passed to troublemakerReveal throws', () => {
+    expect(() => troublemakerReveal(P('loyal-servant', 'good'), false)).toThrow();
   });
 });
