@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PocketAvalon — Card Art Gallery</title>
+<style>
+  :root {
+    --midnight: #0B1A2E;
+    --midnightMid: #1E3048;
+    --gold: #D4A843;
+    --teal: #468E8E;
+    --cream: #F3E6C8;
+    --crimson: #A93431;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--midnight);
+    color: var(--cream);
+    font-family: Georgia, 'Times New Roman', serif;
+    padding: 24px 16px 48px;
+  }
+  h1 {
+    color: var(--gold);
+    font-size: 22px;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .subtitle {
+    color: var(--teal);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-align: center;
+    margin-bottom: 32px;
+    opacity: 0.8;
+  }
+  section { margin-bottom: 40px; }
+  h2 {
+    color: var(--teal);
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--midnightMid);
+    padding-bottom: 6px;
+    margin-bottom: 16px;
+  }
+  /* Size toggle */
+  .size-toggle {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .size-toggle button {
+    background: var(--midnightMid);
+    border: 1px solid var(--teal);
+    color: var(--cream);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: Georgia, serif;
+    letter-spacing: 1px;
+  }
+  .size-toggle button.active {
+    background: var(--teal);
+    color: var(--midnight);
+  }
+  /* Grid */
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .card-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .card-item img {
+    display: block;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    transition: transform 0.15s ease;
+  }
+  .card-item img:hover { transform: translateY(-3px) scale(1.02); }
+  .card-label {
+    font-size: 9px;
+    color: var(--teal);
+    letter-spacing: 0.5px;
+    text-align: center;
+    max-width: 80px;
+    word-break: break-word;
+    opacity: 0.8;
+  }
+  /* Size variants — controlled by data-size on .grid */
+  .grid[data-size="small"] img { width: 48px; height: auto; }
+  .grid[data-size="small"] .card-label { font-size: 8px; max-width: 52px; }
+  .grid[data-size="large"] img { width: 120px; height: auto; }
+  .grid[data-size="large"] .card-label { font-size: 10px; max-width: 124px; }
+  /* Splash gets its own size class */
+  .grid[data-size="small"] img.splash { width: 80px; }
+  .grid[data-size="large"] img.splash { width: 200px; }
+
+  /* Allegiance color pills on portrait labels */
+  .badge-good  { color: var(--teal); }
+  .badge-evil  { color: var(--crimson); }
+  .badge-hidden { color: var(--gold); }
+
+  footer {
+    text-align: center;
+    font-size: 10px;
+    color: var(--midnightMid);
+    margin-top: 40px;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<h1>POCKETAVALON — CARD ART GALLERY</h1>
+<p class="subtitle">Dev-only QA page &nbsp;·&nbsp; Check each asset at both sizes for legibility regressions</p>
+
+<!-- Global size toggle -->
+<div class="size-toggle" id="global-toggle">
+  <button class="active" onclick="setSize('small')">SMALL (48px)</button>
+  <button onclick="setSize('large')">LARGE (120px)</button>
+</div>
+
+<!-- ── 1. Portraits ─────────────────────────────────────────────────── -->
+<section>
+  <h2>Portraits (25 variants)</h2>
+  <div class="grid" id="grid-portraits" data-size="small">
+
+    <div class="card-item">
+      <img src="/cards/portraits/merlin.svg" alt="Merlin">
+      <span class="card-label badge-good">merlin</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/portraits/percival.svg" alt="Percival">
+      <span class="card-label badge-good">percival</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/portraits/cleric.svg" alt="Cleric">
+      <span class="card-label badge-good">cleric</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/portraits/troublemaker.svg" alt="Troublemaker">
+      <span class="card-label badge-good">troublemaker</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/portraits/lancelot-good.svg" alt="Lancelot (Good)">
+      <span class="card-label badge-good">lancelot-good</span>
+    </div>
+
+    <div class="card-item">
+      <img src="/cards/portraits/loyal-servant-1.svg" alt="Loyal Servant 1">
+      <span class="card-label badge-good">servant-1</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/portraits/loyal-servant-2.svg" alt="Loyal Servant 2">
+      <span class="card-label badge-good">servant-2</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/portraits/loyal-servant-3.svg" alt="Loyal Servant 3">
+      <span class="card-label badge-good">servant-3</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/portraits/loyal-servant-4.svg" alt="Loyal Servant 4">
+      <span class="card-label badge-good">servant-4</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/portraits/loyal-servant-5.svg" alt="Loyal Servant 5">
+      <span class="card-label badge-good">servant-5</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/portraits/loyal-servant-6.svg" alt="Loyal Servant 6">
+      <span class="card-label badge-good">servant-6</span>
+    </div>
+
+    <div class="card-item">
+      <img src="/cards/portraits/assassin.svg" alt="Assassin">
+      <span class="card-label badge-evil">assassin</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/portraits/morgana.svg" alt="Morgana">
+      <span class="card-label badge-evil">morgana</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/portraits/sorcerer.svg" alt="Sorcerer">
+      <span class="card-label badge-evil">sorcerer</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/portraits/lunatic.svg" alt="Lunatic">
+      <span class="card-label badge-evil">lunatic</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/portraits/brute.svg" alt="Brute">
+      <span class="card-label badge-evil">brute</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/portraits/revealer.svg" alt="Revealer">
+      <span class="card-label badge-evil">revealer</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/portraits/trickster.svg" alt="Trickster">
+      <span class="card-label badge-evil">trickster</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/portraits/lancelot-evil.svg" alt="Lancelot (Evil)">
+      <span class="card-label badge-evil">lancelot-evil</span>
+    </div>
+
+    <div class="card-item">
+      <img src="/cards/portraits/minion-1.svg" alt="Minion 1">
+      <span class="card-label badge-evil">minion-1</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/portraits/minion-2.svg" alt="Minion 2">
+      <span class="card-label badge-evil">minion-2</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/portraits/minion-3.svg" alt="Minion 3">
+      <span class="card-label badge-evil">minion-3</span>
+    </div>
+
+    <div class="card-item">
+      <img src="/cards/portraits/mordred.svg" alt="Mordred">
+      <span class="card-label badge-hidden">mordred</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/portraits/oberon.svg" alt="Oberon">
+      <span class="card-label badge-hidden">oberon</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/portraits/untrustworthy-servant.svg" alt="Untrustworthy Servant">
+      <span class="card-label badge-hidden">untrustworthy</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 2. Card Backs ─────────────────────────────────────────────────── -->
+<section>
+  <h2>Card Backs (4 designs)</h2>
+  <div class="grid" id="grid-backs" data-size="small">
+
+    <div class="card-item">
+      <img src="/cards/backs/role.svg" alt="Role card back">
+      <span class="card-label">role</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/backs/plot.svg" alt="Plot card back">
+      <span class="card-label">plot</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/backs/quest.svg" alt="Quest card back">
+      <span class="card-label">quest</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/backs/vote.svg" alt="Vote card back">
+      <span class="card-label">vote</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 3. Plot Cards ─────────────────────────────────────────────────── -->
+<section>
+  <h2>Plot Card Fronts (9 cards)</h2>
+  <div class="grid" id="grid-plot" data-size="small">
+
+    <div class="card-item">
+      <img src="/cards/plot/restore-your-honor.svg" alt="Restore Your Honor">
+      <span class="card-label">restore-your-honor</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/plot/ambush.svg" alt="Ambush">
+      <span class="card-label">ambush</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/plot/charge.svg" alt="Charge">
+      <span class="card-label">charge</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/plot/lead-to-victory.svg" alt="Lead to Victory">
+      <span class="card-label">lead-to-victory</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/plot/show-your-true-nature.svg" alt="Show Your True Nature">
+      <span class="card-label">show-true-nature</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/plot/show-your-strength.svg" alt="Show Your Strength">
+      <span class="card-label">show-strength</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/plot/the-king-returns.svg" alt="The King Returns">
+      <span class="card-label">king-returns</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/plot/we-found-you.svg" alt="We Found You">
+      <span class="card-label">we-found-you</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/plot/are-you-the-one.svg" alt="Are You The One?">
+      <span class="card-label">are-you-the-one</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 4. Quest Result Cards ─────────────────────────────────────────── -->
+<section>
+  <h2>Quest Result Cards</h2>
+  <div class="grid" id="grid-quest" data-size="small">
+
+    <div class="card-item">
+      <img src="/cards/quest/success.svg" alt="Quest Success">
+      <span class="card-label badge-good">success</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/quest/fail.svg" alt="Quest Fail">
+      <span class="card-label badge-evil">fail</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 5. Vote Tokens ────────────────────────────────────────────────── -->
+<section>
+  <h2>Vote Tokens</h2>
+  <div class="grid" id="grid-vote" data-size="small">
+
+    <div class="card-item">
+      <img src="/cards/vote/approve.svg" alt="Approve">
+      <span class="card-label badge-good">approve</span>
+    </div>
+    <div class="card-item">
+      <img src="/cards/vote/reject.svg" alt="Reject">
+      <span class="card-label badge-evil">reject</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 6. Splash ─────────────────────────────────────────────────────── -->
+<section>
+  <h2>Stage Splash</h2>
+  <div class="grid" id="grid-splash" data-size="small">
+
+    <div class="card-item">
+      <img src="/cards/splash/recruitment.svg" alt="Recruitment" class="splash">
+      <span class="card-label badge-hidden">recruitment</span>
+    </div>
+
+  </div>
+</section>
+
+<footer>POCKETAVALON DEV GALLERY &nbsp;·&nbsp; NOT FOR PLAYERS &nbsp;·&nbsp; avalon.k1dev.nl</footer>
+
+<script>
+  var GRID_IDS = [
+    'grid-portraits','grid-backs','grid-plot',
+    'grid-quest','grid-vote','grid-splash'
+  ];
+  var btns = document.querySelectorAll('#global-toggle button');
+
+  function setSize(size) {
+    GRID_IDS.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.setAttribute('data-size', size);
+    });
+    btns.forEach(function(b) { b.classList.remove('active'); });
+    var label = size === 'small' ? 'SMALL (48px)' : 'LARGE (120px)';
+    btns.forEach(function(b) {
+      if (b.textContent.indexOf(size === 'small' ? 'SMALL' : 'LARGE') === 0) {
+        b.classList.add('active');
+      }
+    });
+  }
+</script>
+</body>
+</html>
