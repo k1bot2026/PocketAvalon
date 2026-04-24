@@ -26,10 +26,30 @@
 }
 .pa-dc-banner-kick {
   padding: var(--s-1) var(--s-3);
+  min-height: 32px;
   border-radius: var(--r-sm);
+  border: none;
   background: var(--color-evil);
   color: var(--color-ink);
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.pa-dc-banner-kick:focus-visible {
+  outline: 2px solid var(--color-accent-hi, #f0c040);
+  outline-offset: 2px;
+}
+.pa-dc-banner--reconnected {
+  background: rgba(28, 122, 50, 0.2);
+  border-bottom-color: #2a7a3a;
+}
+.pa-dc-banner-dot--ok {
+  background: #4caf50;
+  box-shadow: 0 0 8px rgba(76, 175, 80, 0.8);
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pa-dc-banner-dot { animation: none; }
 }
