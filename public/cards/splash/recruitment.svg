@@ -33,6 +33,30 @@
     <rect width="400" height="560" fill="url(#evil-light)"/>
     <rect width="400" height="560" fill="url(#servant-glow)"/>
 
+    <!-- Mist / particle layers — soft crimson/midnight wisps in shadow zone -->
+    <!-- Large drifting mist pools -->
+    <ellipse cx="60"  cy="320" rx="120" ry="28" fill="#A93431" opacity="0.06"/>
+    <ellipse cx="30"  cy="380" rx="90"  ry="18" fill="#7A1C1E" opacity="0.09"/>
+    <ellipse cx="80"  cy="440" rx="140" ry="22" fill="#3A0A0C" opacity="0.12"/>
+    <ellipse cx="0"   cy="260" rx="80"  ry="16" fill="#A93431" opacity="0.07"/>
+    <!-- Mid wisps (mid-left shadow zone) -->
+    <ellipse cx="140" cy="350" rx="60"  ry="10" fill="#A93431" opacity="0.05"/>
+    <ellipse cx="110" cy="420" rx="75"  ry="12" fill="#7A1C1E" opacity="0.08"/>
+    <ellipse cx="55"  cy="500" rx="100" ry="14" fill="#3A0A0C" opacity="0.10"/>
+    <!-- Thin horizontal wisps (atmospheric depth) -->
+    <polygon points="0,295 180,285 185,292 0,305" fill="#A93431" opacity="0.05"/>
+    <polygon points="0,360 160,348 164,356 0,370" fill="#7A1C1E" opacity="0.06"/>
+    <polygon points="0,430 120,422 123,430 0,440" fill="#A93431" opacity="0.04"/>
+    <!-- Particle specks (crimson ember dots) -->
+    <circle cx="22"  cy="188" r="2" fill="#A93431" opacity="0.35"/>
+    <circle cx="45"  cy="245" r="1.5" fill="#D4A843" opacity="0.25"/>
+    <circle cx="18"  cy="310" r="2" fill="#A93431" opacity="0.30"/>
+    <circle cx="70"  cy="272" r="1" fill="#D4A843" opacity="0.20"/>
+    <circle cx="35"  cy="390" r="2.5" fill="#A93431" opacity="0.28"/>
+    <circle cx="90"  cy="340" r="1.5" fill="#A93431" opacity="0.22"/>
+    <circle cx="15"  cy="460" r="2" fill="#7A1C1E" opacity="0.30"/>
+    <circle cx="60"  cy="480" r="1" fill="#D4A843" opacity="0.18"/>
+
     <!-- Geometric background planes — angular shadow facets -->
     <polygon points="0,0 180,0 0,200" fill="#7A1C1E" opacity="0.08"/>
     <polygon points="400,560 220,560 400,360" fill="#7A1C1E" opacity="0.06"/>
