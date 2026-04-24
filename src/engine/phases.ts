@@ -1,4 +1,5 @@
 import type { GameState } from './types';
+import type { PlotCardId } from './plot-cards';
 
 export function advanceNightBeat(s: GameState): GameState {
   if (s.phase !== 'NIGHT_PHASE') return s;
@@ -11,5 +12,15 @@ export function enterNightPhase(s: GameState): GameState {
 }
 
 export function beginProposal(s: GameState): GameState {
-  return { ...s, phase: 'TEAM_PROPOSAL', currentProposal: [] };
+  const deck = s.plotDeck ?? [];
+  if (deck.length === 0) {
+    return { ...s, phase: 'TEAM_PROPOSAL', currentProposal: [] };
+  }
+  const [drawn, ...rest] = deck as [PlotCardId, ...PlotCardId[]];
+  const players = s.players.map((p, i) =>
+    i === s.leaderIndex
+      ? { ...p, plotHand: [...(p.plotHand ?? []), drawn] }
+      : p,
+  );
+  return { ...s, phase: 'TEAM_PROPOSAL', currentProposal: [], plotDeck: rest, players };
 }
