@@ -73,3 +73,29 @@ describe('clericObservation (Task 4.5)', () => {
     expect(clericObservation('servant', nonClericPlayers, 'leader', false)).toBeNull();
   });
 });
+
+describe('Untrustworthy Servant visibility (Task 4.8)', () => {
+  const playersWithUS: Player[] = [
+    { id: 'merlin', name: 'Merlin', avatarColor: '#aaa', role: 'merlin', allegiance: 'good', disconnected: false, sittingOut: false },
+    { id: 'us', name: 'US', avatarColor: '#aaa', role: 'untrustworthy-servant', allegiance: 'good', disconnected: false, sittingOut: false },
+    { id: 'servant', name: 'Servant', avatarColor: '#aaa', role: 'loyal-servant', allegiance: 'good', disconnected: false, sittingOut: false },
+    { id: 'assassin', name: 'Assassin', avatarColor: '#aaa', role: 'assassin', allegiance: 'evil', disconnected: false, sittingOut: false },
+    { id: 'minion', name: 'Minion', avatarColor: '#aaa', role: 'minion', allegiance: 'evil', disconnected: false, sittingOut: false },
+  ];
+
+  it('Merlin sees Untrustworthy Servant as evil', () => {
+    const v = visibleOnBeat('NIGHT_MERLIN_WAKE', 'merlin', playersWithUS, false);
+    expect(v).toContain('us');
+  });
+
+  it('Merlin still sees actual evil players', () => {
+    const v = visibleOnBeat('NIGHT_MERLIN_WAKE', 'merlin', playersWithUS, false);
+    expect(v).toContain('assassin');
+    expect(v).toContain('minion');
+  });
+
+  it('Untrustworthy Servant does not see evil players on NIGHT_EVIL_IDENTIFY', () => {
+    const v = visibleOnBeat('NIGHT_EVIL_IDENTIFY', 'us', playersWithUS, false);
+    expect(v).toEqual([]);
+  });
+});

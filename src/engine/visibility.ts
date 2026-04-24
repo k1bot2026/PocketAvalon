@@ -19,7 +19,11 @@ export function visibleOnBeat(
 
     case 'NIGHT_MERLIN_WAKE':
       if (viewer.role !== 'merlin') return [];
-      return othersEvil.filter(p => p.role !== 'mordred').map(p => p.id);
+      return [
+        ...othersEvil.filter(p => p.role !== 'mordred').map(p => p.id),
+        // Untrustworthy Servant is good but appears evil to Merlin
+        ...players.filter(p => p.id !== viewerId && p.role === 'untrustworthy-servant').map(p => p.id),
+      ];
 
     case 'NIGHT_PERCIVAL_WAKE':
       if (viewer.role !== 'percival') return [];

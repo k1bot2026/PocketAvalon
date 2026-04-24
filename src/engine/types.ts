@@ -32,6 +32,7 @@ export interface Player {
   disconnected: boolean;
   sittingOut: boolean;
   revealed?: boolean;
+  recruitedAt?: number;
 }
 
 export interface GameConfig {
