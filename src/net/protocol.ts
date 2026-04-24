@@ -24,6 +24,7 @@ export const ActionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('kick'), playerId: z.string(), targetId: z.string() }),
   z.object({ type: z.literal('set-disconnected'), playerId: z.string() }),
   z.object({ type: z.literal('set-reconnected'), playerId: z.string() }),
+  z.object({ type: z.literal('plot-play'), playerId: z.string(), cardId: z.string(), targets: z.record(z.string(), z.string()) }),
 ]);
 
 export const ClientMessage = z.discriminatedUnion('type', [
@@ -49,6 +50,8 @@ export const HostMessage = z.discriminatedUnion('type', [
   z.object({ type: z.literal('snapshot'), state: z.any() }),
   z.object({ type: z.literal('reject'), reason: z.string() }),
   z.object({ type: z.literal('host-migration'), newHostId: z.string() }),
+  z.object({ type: z.literal('plot-public'), playerId: z.string(), cardId: z.string(), revealed: z.unknown() }),
+  z.object({ type: z.literal('plot-private'), payload: z.unknown() }),
   z.object({ type: z.literal('presence'), roster: z.array(z.object({
     peerId: z.string(),
     playerId: z.string(),
