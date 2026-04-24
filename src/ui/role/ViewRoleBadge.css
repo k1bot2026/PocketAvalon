@@ -29,16 +29,37 @@
   pointer-events: none;
 }
 
-.pa-view-role-cover {
-  text-align: center;
-  padding: var(--s-3) 0 var(--s-2);
-  display: flex; flex-direction: column; gap: var(--s-3);
+.pa-view-role-overlay {
+  position: fixed; inset: 0; z-index: 80;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  animation: pa-overlay-in 0.18s var(--ease, ease) both;
 }
-.pa-view-role-cover p {
-  color: var(--color-ink-muted);
-  font-style: italic;
-  margin: 0 0 var(--s-2);
+.pa-view-role-modal {
+  width: 100%; max-width: 400px;
+  display: flex; flex-direction: column; align-items: center; gap: var(--s-3);
+  padding: var(--s-4) var(--s-4) var(--s-5);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-accent-lo);
+  border-radius: var(--r-lg, 16px) var(--r-lg, 16px) 0 0;
+  animation: pa-modal-slide-up 0.22s var(--ease, ease) both;
 }
-.pa-view-role-body {
-  display: flex; flex-direction: column; gap: var(--s-4);
+.pa-view-role-dismiss-hint {
+  font-size: 0.8rem; color: var(--color-ink-muted);
+  font-style: italic; text-align: center;
+}
+
+@keyframes pa-overlay-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pa-modal-slide-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pa-view-role-overlay,
+  .pa-view-role-modal { animation: none; }
 }

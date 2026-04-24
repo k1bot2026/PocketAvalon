@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import { Sheet } from '@/ui/primitives/Sheet';
-import { Button } from '@/ui/primitives/Button';
 import { RoleCard } from './RoleCard';
 import type { Role } from '@/engine/types';
 import './ViewRoleBadge.css';
@@ -12,12 +10,6 @@ export interface ViewRoleBadgeProps {
 
 export function ViewRoleBadge({ role, revealed }: ViewRoleBadgeProps) {
   const [open, setOpen] = useState(false);
-  const [cardShown, setCardShown] = useState(false);
-
-  const handleClose = () => {
-    setOpen(false);
-    setCardShown(false);
-  };
 
   return (
     <>
@@ -31,20 +23,19 @@ export function ViewRoleBadge({ role, revealed }: ViewRoleBadgeProps) {
         {revealed && <span className="pa-view-role-revealed-flag" aria-label="Revealed" title="You have been revealed to all players" />}
       </button>
 
-      <Sheet open={open} onClose={handleClose} title="Your role">
-        {!cardShown ? (
-          <div className="pa-view-role-cover">
-            <p>Hold the phone privately before revealing.</p>
-            <Button onClick={() => setCardShown(true)}>Reveal</Button>
-            <Button variant="ghost" onClick={handleClose}>Cancel</Button>
-          </div>
-        ) : (
-          <div className="pa-view-role-body">
+      {open && (
+        <div
+          className="pa-view-role-overlay"
+          role="dialog"
+          aria-label="Your role"
+          onClick={() => setOpen(false)}
+        >
+          <div className="pa-view-role-modal" onClick={(e) => e.stopPropagation()}>
             <RoleCard role={role} />
-            <Button variant="secondary" onClick={handleClose}>Hide</Button>
+            <div className="pa-view-role-dismiss-hint">Tap anywhere to hide</div>
           </div>
-        )}
-      </Sheet>
+        </div>
+      )}
     </>
   );
 }
