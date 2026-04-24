@@ -6,6 +6,8 @@ import './QuestVote.css';
 
 export interface QuestVoteProps {
   canFail: boolean;
+  /** False for Lunatic — they must vote Fail, cannot vote Success. */
+  canSuccess?: boolean;
   teamSize: number;
   votesCastCount: number;
   /** If set, we are in the resolved-reveal view (read-only). */
@@ -21,7 +23,7 @@ export interface QuestVoteProps {
 const AUTO_CONTINUE_MS = 5000;
 
 export function QuestVote({
-  canFail, teamSize, votesCastCount,
+  canFail, canSuccess = true, teamSize, votesCastCount,
   failCount, result, questNumber,
   canUseMagicToken,
   onVote, onContinue, onUseMagicToken,
@@ -49,6 +51,12 @@ export function QuestVote({
     setMyVote(v);
     onVote(v);
   };
+
+  function subtitle(): string {
+    if (!canSuccess) return 'As the Lunatic, you must vote to fail the quest.';
+    if (!canFail) return 'As an agent of good, you cannot fail the quest.';
+    return 'Cast your secret vote.';
+  }
 
   if (failCount != null) {
     const succeeded = result === 'success';
@@ -85,13 +93,11 @@ export function QuestVote({
   return (
     <div className="pa-quest-vote">
       <h1>Your Quest Vote</h1>
-      <p className="pa-quest-vote-sub">
-        {canFail ? 'Cast your secret vote.' : 'As an agent of good, you cannot fail the quest.'}
-      </p>
+      <p className="pa-quest-vote-sub">{subtitle()}</p>
 
       {!myVote ? (
         <div className="pa-quest-vote-buttons">
-          <VoteCard variant="success" onSelect={() => cast('success')} />
+          <VoteCard variant="success" disabled={!canSuccess} onSelect={() => cast('success')} />
           <VoteCard variant="fail" disabled={!canFail} onSelect={() => cast('fail')} />
         </div>
       ) : (
