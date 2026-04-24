@@ -80,6 +80,18 @@ export function nextBotAction(state: GameState, myPlayerId: PlayerId): ActionT |
       return null;
     }
 
+    case 'RECRUITMENT': {
+      const assassin = state.players.find(p => p.role === 'assassin');
+      if (!assassin || !isBot(assassin.id)) return null;
+      // Bot assassin always guesses wrong (picks non-US good player) so good wins.
+      const candidates = state.players.filter(
+        p => p.allegiance === 'good' && p.role !== 'untrustworthy-servant',
+      );
+      const target = candidates[0];
+      if (!target) return null;
+      return { type: 'recruitment-guess', playerId: assassin.id, targetId: target.id };
+    }
+
     case 'ASSASSINATION': {
       const assassin = state.players.find(p => p.role === 'assassin');
       if (!assassin || !isBot(assassin.id)) return null;

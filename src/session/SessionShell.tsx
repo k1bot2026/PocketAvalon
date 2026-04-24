@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useGameSession } from './GameSessionProvider';
 import { PlotHand } from '@/ui/cards/PlotHand';
 import { PlayedPlotCardReveal } from '@/ui/cards/PlayedPlotCardReveal';
@@ -33,6 +33,11 @@ export function SessionShell() {
   const [ladyAllegiance, setLadyAllegiance] = useState<Allegiance | null>(null);
   const [recruitmentSplash, setRecruitmentSplash] = useState(true);
   const [plotToast, setPlotToast] = useState<{ cardTitle: string; playerName: string } | null>(null);
+
+  // Reset splash each time we enter RECRUITMENT (handles play-again cycles)
+  useEffect(() => {
+    if (state?.phase === 'RECRUITMENT') setRecruitmentSplash(true);
+  }, [state?.phase]);
   const [pendingPlotCard, setPendingPlotCard] = useState<string | null>(null);
   const requiredTeamSize = useMemo(
     () => state ? (teamSizeTable(state.config.playerCount)[state.currentRound - 1] ?? 0) : 0,
@@ -209,7 +214,8 @@ export function SessionShell() {
     case 'RECRUITMENT': {
       const isAssassin = me?.role === 'assassin';
       const assassinPlayer = state.players.find(p => p.role === 'assassin');
-      const eligibleTargets = state.players.filter(p => p.allegiance === 'good');
+      // Exclude only the assassin themselves — engine accepts any guess, resolves as incorrect if wrong
+      const eligibleTargets = state.players.filter(p => p.role !== 'assassin' && !p.disconnected);
       body = assassinPlayer ? (
         <Recruitment
           assassin={assassinPlayer}
