@@ -12,6 +12,7 @@ import { TeamVote } from '@/ui/screens/TeamVote';
 import { QuestVote } from '@/ui/screens/QuestVote';
 import { Lady } from '@/ui/screens/Lady';
 import { Assassination } from '@/ui/screens/Assassination';
+import { Recruitment } from '@/ui/screens/Recruitment';
 import { Summary } from '@/ui/screens/Summary';
 import { DisconnectBanner } from '@/ui/primitives/DisconnectBanner';
 import { LeaderOverlay } from '@/ui/leader/LeaderOverlay';
@@ -31,6 +32,7 @@ const IN_GAME_PHASES = new Set([
 export function SessionShell() {
   const { state, myPlayerId, privatePayload, dispatch, isHost, onPlayAgain } = useGameSession();
   const [ladyAllegiance, setLadyAllegiance] = useState<Allegiance | null>(null);
+  const [recruitmentSplash, setRecruitmentSplash] = useState(true);
   const [playedPlot, setPlayedPlot] = useState<{ cardId: PlotCardId; playerName: string } | null>(null);
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [plotToast, setPlotToast] = useState<{ cardTitle: string; playerName: string } | null>(null);
@@ -203,6 +205,25 @@ export function SessionShell() {
           onAssassinate={(targetId) => dispatch({ type: 'assassinate', playerId: me?.id ?? '', targetId })}
         />
       );
+      break;
+    }
+
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-ignore — RECRUITMENT phase added by developer in M6; wired here ahead of that PR
+    case 'RECRUITMENT': {
+      const isAssassin = me?.role === 'assassin';
+      const assassinPlayer = state.players.find(p => p.role === 'assassin');
+      const eligibleTargets = state.players.filter(p => p.allegiance === 'good');
+      body = assassinPlayer ? (
+        <Recruitment
+          assassin={assassinPlayer}
+          eligibleTargets={eligibleTargets}
+          isAssassin={isAssassin}
+          splashVisible={recruitmentSplash}
+          onDismissSplash={() => setRecruitmentSplash(false)}
+          onGuess={(targetId) => dispatch({ type: 'recruitment-guess', playerId: me?.id ?? '', targetId } as unknown as Parameters<typeof dispatch>[0])}
+        />
+      ) : null;
       break;
     }
 

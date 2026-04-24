@@ -1,0 +1,118 @@
+.pa-recruitment-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-base, #0a0a0f);
+  cursor: pointer;
+}
+
+.pa-recruitment-splash-img {
+  width: min(80vw, 400px);
+  height: auto;
+  display: block;
+}
+
+.pa-recruitment-splash-hint {
+  margin-top: var(--gap-lg, 24px);
+  font-size: 0.875rem;
+  color: var(--color-ink-muted, #888);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pa-recruitment {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-md, 16px);
+  padding-block: var(--safe-t, var(--gap-md)) var(--safe-b, var(--gap-md));
+  padding-inline: var(--safe-l, var(--gap-md)) var(--safe-r, var(--gap-md));
+  width: 100%;
+  flex: 1;
+}
+
+.pa-recruitment h1 {
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.pa-recruitment-sub {
+  text-align: center;
+  color: var(--color-ink-muted, #888);
+  margin: 0;
+}
+
+.pa-recruitment-waiting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-sm, 8px);
+  padding: var(--gap-xl, 32px);
+  background: var(--color-surface);
+  border-radius: 12px;
+  border: 1px solid var(--color-accent-lo);
+}
+
+.pa-recruitment-waiting-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--card-crimson, #8b1a2e);
+}
+
+.pa-recruitment-waiting-label {
+  color: var(--color-ink-muted, #888);
+  font-style: italic;
+}
+
+.pa-recruitment-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm, 8px);
+  flex: 1;
+  overflow-y: auto;
+}
+
+.pa-recruitment-player {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm, 8px);
+  min-height: 44px;
+  padding: var(--gap-sm, 8px) var(--gap-md, 16px);
+  background: var(--color-surface);
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 1rem;
+  width: 100%;
+  transition: border-color 0.1s;
+}
+
+.pa-recruitment-player[data-selected='true'] {
+  border-color: var(--card-gold, #c9a84c);
+  background: color-mix(in srgb, var(--card-gold, #c9a84c) 10%, var(--color-surface));
+}
+
+.pa-recruitment-player:focus-visible {
+  outline: 2px solid var(--color-accent-hi, #f0c040);
+  outline-offset: 2px;
+}
+
+.pa-recruitment-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pa-recruitment-actions {
+  padding-block: var(--gap-sm, 8px);
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pa-recruitment-player { transition: none; }
+}
