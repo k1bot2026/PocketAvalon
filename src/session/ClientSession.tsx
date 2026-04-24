@@ -32,6 +32,8 @@ export function ClientSession({ me, roomCode, onLeave }: ClientSessionProps) {
       privatePayload={room.privatePayload}
       dispatch={room.dispatch}
       isHost={false}
+      lastPublicPlot={room.lastPublicPlot}
+      clearPublicPlot={room.clearPublicPlot}
     >
       <SessionShell />
     </GameSessionProvider>

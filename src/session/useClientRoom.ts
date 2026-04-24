@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { GameState, PlayerId } from '@/engine/types';
 import type { ActionT } from '@/net/protocol';
-import { createClient, type Client } from '@/net/client';
+import { createClient, type Client, type PlotPublicEvent } from '@/net/client';
 import type { Host, PrivatePayload } from '@/net/host';
 import { joinAvalonRoom, type AvalonRoom } from '@/net/room';
 import { shouldPromoteSelf } from '@/net/promoteToHost';
@@ -15,6 +15,8 @@ export interface ClientRoom {
   state: GameState | null;
   privatePayload: PrivatePayload | null;
   lastRejection: string | null;
+  lastPublicPlot: PlotPublicEvent | null;
+  clearPublicPlot: () => void;
   dispatch: (action: ActionT) => void;
   leave: () => void;
   latestSnapshot: () => GameState | null;
@@ -26,6 +28,7 @@ export function useClientRoom(me: MeInfo, roomCode: string): ClientRoom {
   const [state, setState] = useState<GameState | null>(null);
   const [privatePayload, setPrivate] = useState<PrivatePayload | null>(null);
   const [lastRejection, setLastRejection] = useState<string | null>(null);
+  const [lastPublicPlot, setLastPublicPlot] = useState<PlotPublicEvent | null>(null);
 
   const roomRef = useRef<AvalonRoom | null>(null);
   const clientRef = useRef<Client | null>(null);
@@ -100,6 +103,10 @@ export function useClientRoom(me: MeInfo, roomCode: string): ClientRoom {
         if (newPeerId) hostPeerRef.current = newPeerId;
         deadHostPlayerIdRef.current = newHostId;
       },
+      onPlotPublic: (event) => setLastPublicPlot(event),
+      onPlotPrivate: (payload) => {
+        console.info('[plot-private]', payload);
+      },
     });
     clientRef.current = client;
 
@@ -158,6 +165,8 @@ export function useClientRoom(me: MeInfo, roomCode: string): ClientRoom {
     clientRef.current = null;
   };
 
+  const clearPublicPlot = () => setLastPublicPlot(null);
+
   return useMemo(
     () => ({
       roomCode,
@@ -165,11 +174,14 @@ export function useClientRoom(me: MeInfo, roomCode: string): ClientRoom {
       state,
       privatePayload,
       lastRejection,
+      lastPublicPlot,
+      clearPublicPlot,
       dispatch,
       leave,
       latestSnapshot: () => snapshotRef.current,
       latestState: () => lastStateRef.current,
     }),
-    [roomCode, connected, state, privatePayload, lastRejection],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [roomCode, connected, state, privatePayload, lastRejection, lastPublicPlot],
   );
 }

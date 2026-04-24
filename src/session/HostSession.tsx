@@ -50,6 +50,8 @@ export function HostSession({ me, onLeave }: HostSessionProps) {
         room.resetGame();
         setConfig(null);
       }}
+      lastPublicPlot={room.lastPublicPlot}
+      clearPublicPlot={room.clearPublicPlot}
     >
       <SessionShell />
     </GameSessionProvider>

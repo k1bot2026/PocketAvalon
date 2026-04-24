@@ -3,6 +3,7 @@ import type { GameConfig, GameState, PlayerId } from '@/engine/types';
 import type { SeatInfo } from '@/engine/startGame';
 import type { ActionT, HostMessageT } from '@/net/protocol';
 import { createHost, type Host, type PrivatePayload } from '@/net/host';
+import type { PlotPublicEvent } from '@/net/client';
 import { joinAvalonRoom, generateRoomCode, type AvalonRoom } from '@/net/room';
 import { generateBotSeat, nextBotAction, isBot } from './bot-driver';
 
@@ -15,6 +16,8 @@ export interface HostRoom {
   state: GameState | null;
   privatePayload: PrivatePayload | null;
   lastRejection: string | null;
+  lastPublicPlot: PlotPublicEvent | null;
+  clearPublicPlot: () => void;
   /** Host transitions the lobby into an active game with the given config. */
   startGame: (config: GameConfig) => void;
   /** Dispatch an action from the host player's own UI. */
@@ -35,6 +38,7 @@ export function useHostRoom(hostPlayer: MeInfo, initialRoomCode?: string): HostR
   const [privatePayload, setPrivate] = useState<PrivatePayload | null>(null);
   const [lastRejection, setLastRejection] = useState<string | null>(null);
   const [selfId, setSelfId] = useState<string | null>(null);
+  const [lastPublicPlot, setLastPublicPlot] = useState<PlotPublicEvent | null>(null);
 
   const roomRef = useRef<AvalonRoom | null>(null);
   const hostRef = useRef<Host | null>(null);
@@ -118,7 +122,15 @@ export function useHostRoom(hostPlayer: MeInfo, initialRoomCode?: string): HostR
     const seatsByPlayerId = new Map(roster.map((s) => [s.id, s] as const));
 
     const sendToPlayer = (playerId: PlayerId, msg: HostMessageT) => {
-      if (playerId === hostPlayer.id) return; // host reads own state via onStateChange
+      if (playerId === hostPlayer.id) {
+        // Host reads own state via onStateChange, but plot messages need local delivery.
+        if (msg.type === 'plot-public') {
+          setLastPublicPlot({ playerId: msg.playerId, cardId: msg.cardId, revealed: msg.revealed });
+        } else if (msg.type === 'plot-private') {
+          console.info('[plot-private host]', msg.payload);
+        }
+        return;
+      }
       const peerId = playerToPeerRef.current.get(playerId);
       if (!peerId) return;
       room.sendHost(msg, peerId);
@@ -220,9 +232,11 @@ export function useHostRoom(hostPlayer: MeInfo, initialRoomCode?: string): HostR
     hostRef.current = null;
   };
 
+  const clearPublicPlot = () => setLastPublicPlot(null);
+
   return useMemo(
-    () => ({ roomCode, selfId, roster, state, privatePayload, lastRejection, startGame, dispatch, addBot, fillBots, resetGame, leave }),
+    () => ({ roomCode, selfId, roster, state, privatePayload, lastRejection, lastPublicPlot, clearPublicPlot, startGame, dispatch, addBot, fillBots, resetGame, leave }),
     // eslint-disable-next-line react-hooks/exhaustive-deps -- startGame/dispatch/leave captured by closure
-    [roomCode, selfId, roster, state, privatePayload, lastRejection],
+    [roomCode, selfId, roster, state, privatePayload, lastRejection, lastPublicPlot],
   );
 }

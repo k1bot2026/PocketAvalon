@@ -8,6 +8,12 @@ export interface MeInfo {
   avatarColor: string;
 }
 
+export interface PlotPublicEvent {
+  playerId: string;
+  cardId: string;
+  revealed: unknown;
+}
+
 export interface ClientOptions {
   send: (msg: ClientMessageT) => void;
   me: MeInfo;
@@ -18,6 +24,8 @@ export interface ClientOptions {
   onWelcome?: (yourPlayerId: string) => void;
   onPresence?: (roster: Array<{ peerId: string; playerId: string }>) => void;
   onHostMigration?: (newHostId: string) => void;
+  onPlotPublic?: (event: PlotPublicEvent) => void;
+  onPlotPrivate?: (payload: unknown) => void;
 }
 
 export interface Client {
@@ -78,6 +86,12 @@ export function createClient(opts: ClientOptions): Client {
           break;
         case 'host-migration':
           opts.onHostMigration?.(msg.newHostId);
+          break;
+        case 'plot-public':
+          opts.onPlotPublic?.({ playerId: msg.playerId, cardId: msg.cardId, revealed: msg.revealed });
+          break;
+        case 'plot-private':
+          opts.onPlotPrivate?.(msg.payload);
           break;
       }
     },
