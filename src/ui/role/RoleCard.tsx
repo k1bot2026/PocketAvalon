@@ -88,7 +88,7 @@ const VISIBILITY: Record<Role, string> = {
 export interface RoleCardProps { role: Role; }
 
 export function RoleCard({ role }: RoleCardProps) {
-  const isEvil = !['merlin', 'percival', 'loyal-servant', 'lancelot-good'].includes(role);
+  const isEvil = !['merlin', 'percival', 'loyal-servant', 'lancelot-good', 'cleric', 'troublemaker', 'untrustworthy-servant'].includes(role);
 
   return (
     <div className="pa-role-card" data-allegiance={isEvil ? 'evil' : 'good'}>
