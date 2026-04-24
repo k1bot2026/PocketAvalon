@@ -8,6 +8,7 @@ import {
 } from '@/engine/voting';
 import { castQuestVote, tallyQuest, advanceAfterQuest } from '@/engine/quest';
 import { assassinate } from '@/engine/assassination';
+import { resolveRecruitment } from '@/engine/recruitment';
 import { pickWithLady } from '@/engine/modules/lady';
 import { assignExcalibur } from '@/engine/modules/excalibur';
 import { useMagicToken as spendMagicToken } from '@/engine/modules/sorcerer';
@@ -161,6 +162,9 @@ export function createHost(opts: HostOptions): Host {
           break;
         case 'assassinate':
           state = assassinate(state, action.playerId, action.targetId);
+          break;
+        case 'recruitment-guess':
+          state = resolveRecruitment(state, action.playerId, action.targetId);
           break;
         case 'pause':
           state = { ...state, pausedAt: Date.now() };

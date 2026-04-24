@@ -99,6 +99,7 @@ export type Phase =
   | 'QUEST'
   | 'QUEST_RESOLVED'
   | 'LADY_OF_THE_LAKE'
+  | 'RECRUITMENT'
   | 'ASSASSINATION'
   | 'GAME_OVER';
 
@@ -141,4 +142,5 @@ export interface GameState {
   magicTokenUsed?: boolean;
   plotDeck?: string[];
   plotDiscard?: string[];
+  assassinationShooterId?: PlayerId;
 }

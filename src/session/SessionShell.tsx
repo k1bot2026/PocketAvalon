@@ -206,8 +206,6 @@ export function SessionShell() {
       break;
     }
 
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore — RECRUITMENT phase added by developer in M6; wired here ahead of that PR
     case 'RECRUITMENT': {
       const isAssassin = me?.role === 'assassin';
       const assassinPlayer = state.players.find(p => p.role === 'assassin');
@@ -219,7 +217,7 @@ export function SessionShell() {
           isAssassin={isAssassin}
           splashVisible={recruitmentSplash}
           onDismissSplash={() => setRecruitmentSplash(false)}
-          onGuess={(targetId) => dispatch({ type: 'recruitment-guess', playerId: me?.id ?? '', targetId } as unknown as Parameters<typeof dispatch>[0])}
+          onGuess={(targetId) => dispatch({ type: 'recruitment-guess', playerId: me?.id ?? '', targetId })}
         />
       ) : null;
       break;

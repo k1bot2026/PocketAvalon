@@ -1,6 +1,7 @@
 import type { GameState, PlayerId, QuestResult, QuestRecord } from './types';
 import { requiresTwoFails } from './config';
 import { allegianceOf } from './roles';
+import { shouldEnterRecruitment } from './recruitment';
 
 const currentQuest = (s: GameState): QuestRecord => {
   const q = s.quests[s.quests.length - 1];
@@ -69,7 +70,10 @@ export function tallyQuest(s: GameState): GameState {
   };
 
   if (fails >= 3) return { ...nextState, phase: 'GAME_OVER', winner: 'evil' };
-  if (successes >= 3) return { ...nextState, phase: 'ASSASSINATION' };
+  if (successes >= 3) {
+    const recruitPhase = shouldEnterRecruitment(nextState) ? 'RECRUITMENT' : 'ASSASSINATION';
+    return { ...nextState, phase: recruitPhase };
+  }
   return nextState;
 }
 
