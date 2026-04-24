@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useGameSession } from './GameSessionProvider';
+import { PlotHand } from '@/ui/cards/PlotHand';
 import { QuestTrack } from '@/ui/quest-track/QuestTrack';
 import { RoleReveal } from '@/ui/screens/RoleReveal';
 import { Night } from '@/ui/screens/Night';
@@ -15,6 +16,8 @@ import { ViewRoleBadge } from '@/ui/role/ViewRoleBadge';
 import { teamSizeTable } from '@/engine/config';
 import { allegianceOf } from '@/engine/roles';
 import './SessionShell.css';
+
+const SHOW_PLOT_HAND = false;
 import type { Allegiance, NightBeat } from '@/engine/types';
 
 const IN_GAME_PHASES = new Set([
@@ -204,6 +207,7 @@ export function SessionShell() {
       {showQuestTrack && <QuestTrack state={state} />}
       {body}
       {showRoleBadge && me && <ViewRoleBadge role={me.role} />}
+      {SHOW_PLOT_HAND && <PlotHand cards={[]} />}
       <LeaderOverlay
         isLeader={isLeader}
         phase={state.phase}

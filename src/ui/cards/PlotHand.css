@@ -1,0 +1,77 @@
+.pa-plot-hand {
+  position: fixed;
+  bottom: var(--safe-b, var(--gap-md));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-sm);
+  pointer-events: none;
+}
+
+.pa-plot-hand-pill {
+  pointer-events: all;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  padding: var(--gap-sm) var(--gap-md);
+  border-radius: 999px;
+  background: var(--card-midnight, #1a1e2e);
+  border: 1.5px solid var(--card-gold, #c9a84c);
+  color: var(--card-gold, #c9a84c);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 44px;
+  min-width: 120px;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.pa-plot-hand-pill:focus-visible {
+  outline: 2px solid var(--color-accent-hi, #f0c040);
+  outline-offset: 3px;
+}
+
+.pa-plot-hand-pill:active {
+  transform: scale(0.97);
+}
+
+.pa-plot-hand-badge {
+  background: var(--card-gold, #c9a84c);
+  color: var(--card-midnight, #1a1e2e);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  min-width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+.pa-plot-hand-tray {
+  pointer-events: all;
+  display: flex;
+  flex-direction: row;
+  gap: var(--gap-sm);
+  overflow-x: auto;
+  max-width: min(100vw - var(--gap-lg) * 2, 600px);
+  padding: var(--gap-sm) var(--gap-md);
+  background: rgba(10, 10, 15, 0.85);
+  border-radius: 16px;
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  order: -1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pa-plot-hand-pill {
+    transition: none;
+  }
+}
