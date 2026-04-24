@@ -31,7 +31,7 @@ export interface HostRoom {
   leave: () => void;
 }
 
-export function useHostRoom(hostPlayer: MeInfo, initialRoomCode?: string): HostRoom {
+export function useHostRoom(hostPlayer: MeInfo, initialRoomCode?: string, seedOverride?: number): HostRoom {
   const [roomCode] = useState(initialRoomCode ?? generateRoomCode);
   const [roster, setRoster] = useState<SeatInfo[]>([hostPlayer]);
   const [state, setState] = useState<GameState | null>(null);
@@ -139,7 +139,7 @@ export function useHostRoom(hostPlayer: MeInfo, initialRoomCode?: string): HostR
     const host = createHost({
       seats: roster,
       config,
-      seed: Date.now() >>> 0,
+      seed: seedOverride !== undefined ? seedOverride : (Date.now() >>> 0),
       sendClient: (playerId, hostMsg) => sendToPlayer(playerId, hostMsg),
       sendPrivate: (playerId, payload) => {
         if (playerId === hostPlayer.id) setPrivate(payload);

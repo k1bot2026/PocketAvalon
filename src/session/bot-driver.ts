@@ -13,11 +13,106 @@
 
 import type { GameState, PlayerId } from '@/engine/types';
 import type { ActionT } from '@/net/protocol';
+import { PLOT_CARD_CATALOG, type PlotCardId } from '@/engine/plot-cards';
 import { allegianceOf } from '@/engine/roles';
 import { teamSizeTable } from '@/engine/config';
 
 export const BOT_PREFIX = 'bot-';
 export const isBot = (id: PlayerId): boolean => id.startsWith(BOT_PREFIX);
+
+/**
+ * Build a plot-play action for the given bot if they hold a card playable in
+ * the current phase. Returns null if no card is playable.
+ */
+function maybePlotPlay(state: GameState, bot: { id: PlayerId }, phase: 'TEAM_PROPOSAL' | 'TEAM_VOTE' | 'QUEST_RESOLVED'): ActionT | null {
+  const hand = state.players.find(p => p.id === bot.id)?.plotHand ?? [];
+  if (hand.length === 0) return null;
+
+  const others = state.players.filter(p => p.id !== bot.id && !p.disconnected);
+
+  for (const cardId of hand) {
+    const def = PLOT_CARD_CATALOG[cardId as PlotCardId];
+    if (!def) continue;
+
+    // Gate each card on its appropriate phase
+    const validPhase = cardPhase(cardId as PlotCardId);
+    if (validPhase !== phase) continue;
+
+    const targets = buildTargets(cardId as PlotCardId, state, bot.id, others);
+    if (targets === null) continue; // requirements not met
+
+    return { type: 'plot-play', playerId: bot.id, cardId, targets };
+  }
+  return null;
+}
+
+// Maps each card to the phase in which the bot should play it.
+function cardPhase(id: PlotCardId): 'TEAM_PROPOSAL' | 'TEAM_VOTE' | 'QUEST_RESOLVED' {
+  switch (id) {
+    case 'ambush':          return 'QUEST_RESOLVED';
+    case 'the-king-returns': return 'TEAM_VOTE';
+    default:                return 'TEAM_PROPOSAL';
+  }
+}
+
+// Returns the targets Record for a card, or null if requirements aren't met.
+function buildTargets(
+  id: PlotCardId,
+  state: GameState,
+  casterId: PlayerId,
+  others: typeof state.players,
+): Record<string, string> | null {
+  switch (id) {
+    case 'charge':
+    case 'lead-to-victory': {
+      if (id === 'lead-to-victory' && state.players[state.leaderIndex]?.id === casterId) return null;
+      return {};
+    }
+
+    case 'restore-your-honor': {
+      const victim = others.find(p => (p.plotHand?.length ?? 0) > 0);
+      if (!victim) return null;
+      return { victim: victim.id };
+    }
+
+    case 'show-your-strength':
+    case 'we-found-you': {
+      const target = others[0];
+      if (!target) return null;
+      return id === 'show-your-strength' ? { audience: target.id } : { victim: target.id };
+    }
+
+    case 'are-you-the-one': {
+      // Must be an adjacent neighbor — use next player in seat order.
+      const myIdx = state.players.findIndex(p => p.id === casterId);
+      const neighbor = state.players[(myIdx + 1) % state.players.length];
+      if (!neighbor || neighbor.id === casterId || neighbor.disconnected) return null;
+      return { neighbor: neighbor.id };
+    }
+
+    case 'show-your-true-nature': {
+      if (others.length < 2) return null;
+      return { recipient: others[0].id, audience: others[1].id };
+    }
+
+    case 'ambush': {
+      const quest = state.quests[state.quests.length - 1];
+      const voteCount = quest?.questVotes?.length ?? 0;
+      if (voteCount === 0) return null;
+      return { questVoterIndex: '0' };
+    }
+
+    case 'the-king-returns': {
+      // Only valid after a team vote was approved.
+      const quest = state.quests[state.quests.length - 1];
+      if (!quest?.approved) return null;
+      return {};
+    }
+
+    default:
+      return null;
+  }
+}
 
 /**
  * Returns the next bot action to dispatch, or null if no bot needs to act.
@@ -35,7 +130,15 @@ export function nextBotAction(state: GameState, myPlayerId: PlayerId): ActionT |
 
     case 'TEAM_PROPOSAL': {
       const leader = state.players[state.leaderIndex];
+
+      // Any bot holding a TEAM_PROPOSAL-phase card gets to play it first.
+      for (const bot of state.players.filter(p => isBot(p.id))) {
+        const plotAction = maybePlotPlay(state, bot, 'TEAM_PROPOSAL');
+        if (plotAction) return plotAction;
+      }
+
       if (!leader || !isBot(leader.id)) return null;
+
       // If we've already proposed, confirm it; otherwise propose.
       if (state.currentProposal.length > 0) {
         return { type: 'confirm-team', playerId: leader.id };
@@ -49,6 +152,19 @@ export function nextBotAction(state: GameState, myPlayerId: PlayerId): ActionT |
     case 'TEAM_VOTE': {
       const currentQuest = state.quests[state.quests.length - 1];
       if (!currentQuest) return null;
+
+      // Check for the-king-returns after all votes are in and quest was approved.
+      const allVoted = Object.keys(currentQuest.teamVotes).length === state.players.length;
+      if (allVoted && currentQuest.approved) {
+        const botWithKing = state.players.find(
+          p => isBot(p.id) && (p.plotHand ?? []).includes('the-king-returns'),
+        );
+        if (botWithKing) {
+          const plotAction = maybePlotPlay(state, botWithKing, 'TEAM_VOTE');
+          if (plotAction) return plotAction;
+        }
+      }
+
       const unvoted = state.players.find(
         p => isBot(p.id) && !(p.id in currentQuest.teamVotes),
       );
@@ -73,10 +189,15 @@ export function nextBotAction(state: GameState, myPlayerId: PlayerId): ActionT |
     }
 
     case 'QUEST_RESOLVED': {
-      // When the host player (myPlayerId) is handling this, the UI auto-timer
-      // or Continue button will dispatch resolve-continue. This handler exists
-      // so a scripted solo bot (if ever added) would advance as well — for
-      // now, we return null and let the UI timer fire.
+      // Check for ambush card among bots.
+      const botWithAmbush = state.players.find(
+        p => isBot(p.id) && (p.plotHand ?? []).includes('ambush'),
+      );
+      if (botWithAmbush) {
+        const plotAction = maybePlotPlay(state, botWithAmbush, 'QUEST_RESOLVED');
+        if (plotAction) return plotAction;
+      }
+      // Auto-timer or Continue button handles resolve-continue; no bot action needed.
       return null;
     }
 

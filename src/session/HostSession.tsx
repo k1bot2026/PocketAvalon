@@ -13,7 +13,10 @@ export interface HostSessionProps {
 }
 
 export function HostSession({ me, onLeave }: HostSessionProps) {
-  const room = useHostRoom(me);
+  const seedOverride = typeof window !== 'undefined'
+    ? (() => { const v = new URLSearchParams(window.location.search).get('seed'); return v ? (parseInt(v, 10) >>> 0) : undefined; })()
+    : undefined;
+  const room = useHostRoom(me, undefined, seedOverride);
   const [config, setConfig] = useState<GameConfig | null>(null);
 
   if (!config) {

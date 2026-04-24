@@ -2,6 +2,7 @@ import type { GameState, PlayerId, QuestResult, QuestRecord } from './types';
 import { requiresTwoFails } from './config';
 import { allegianceOf } from './roles';
 import { shouldEnterRecruitment } from './recruitment';
+import { beginProposal } from './phases';
 
 const currentQuest = (s: GameState): QuestRecord => {
   const q = s.quests[s.quests.length - 1];
@@ -86,12 +87,10 @@ export function advanceAfterQuest(s: GameState): GameState {
 }
 
 export function rotateLeaderToNextRound(s: GameState): GameState {
-  return {
+  return beginProposal({
     ...s,
     currentRound: s.currentRound + 1,
     leaderIndex: (s.leaderIndex + 1) % s.players.length,
     rejectsThisRound: 0,
-    currentProposal: [],
-    phase: 'TEAM_PROPOSAL',
-  };
+  });
 }

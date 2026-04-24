@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { startGame } from '@/engine/startGame';
 import { beginProposal } from '@/engine/phases';
-import type { GameConfig } from '@/engine/types';
+import { proposeTeam, confirmTeam, castTeamVote, tallyTeamVote } from '@/engine/voting';
+import { rotateLeaderToNextRound } from '@/engine/quest';
+import type { GameConfig, GameState } from '@/engine/types';
 
 const CONFIG: GameConfig = {
   playerCount: 5,
@@ -15,6 +17,56 @@ const SEATS = Array.from({ length: 5 }, (_, i) => ({
   name: `Player ${i + 1}`,
   avatarColor: '#fff',
 }));
+
+// Helper: build a TEAM_VOTE state with all votes cast as 'reject'
+function makeAllRejectState(seed = 1): GameState {
+  let s = startGame(SEATS, CONFIG, seed) as GameState;
+  s = beginProposal(s);
+  const leaderId = s.players[s.leaderIndex]!.id;
+  s = proposeTeam(s, leaderId, [SEATS[0]!.id, SEATS[1]!.id]);
+  s = confirmTeam(s, leaderId);
+  for (const p of s.players) s = castTeamVote(s, p.id, 'reject');
+  return s;
+}
+
+describe('plot-card draw on every TEAM_PROPOSAL entry (fix: round-1-only bug)', () => {
+  it('after a rejected team vote the new leader receives a card', () => {
+    const before = makeAllRejectState();
+    const newLeaderIdx = (before.leaderIndex + 1) % before.players.length;
+    const cardsBefore = (before.players[newLeaderIdx]?.plotHand ?? []).length;
+    const after = tallyTeamVote(before);
+    expect(after.phase).toBe('TEAM_PROPOSAL');
+    const cardsAfter = (after.players[after.leaderIndex]?.plotHand ?? []).length;
+    expect(cardsAfter).toBe(cardsBefore + 1);
+  });
+
+  it('rotateLeaderToNextRound gives the new leader a card', () => {
+    let s = startGame(SEATS, CONFIG, 1) as GameState;
+    s = beginProposal(s); // draw round-1 card
+    const nextLeaderIdx = (s.leaderIndex + 1) % s.players.length;
+    const cardsBefore = (s.players[nextLeaderIdx]?.plotHand ?? []).length;
+    const rotated = rotateLeaderToNextRound(s);
+    expect(rotated.phase).toBe('TEAM_PROPOSAL');
+    const cardsAfter = (rotated.players[rotated.leaderIndex]?.plotHand ?? []).length;
+    expect(cardsAfter).toBe(cardsBefore + 1);
+  });
+
+  it('deck depletion: after 8 rotations the deck is empty and no more cards are drawn', () => {
+    let s = startGame(SEATS, CONFIG, 1) as GameState;
+    const deckSize = (s.plotDeck ?? []).length; // 8 for 5-player
+    // Draw all cards via beginProposal + manual rotation
+    for (let i = 0; i < deckSize; i++) {
+      s = beginProposal(s);
+      s = { ...s, leaderIndex: (s.leaderIndex + 1) % s.players.length };
+    }
+    expect((s.plotDeck ?? []).length).toBe(0);
+    // One more draw — should be a no-op
+    const totalCardsBefore = s.players.reduce((acc, p) => acc + (p.plotHand ?? []).length, 0);
+    s = beginProposal(s);
+    const totalCardsAfter = s.players.reduce((acc, p) => acc + (p.plotHand ?? []).length, 0);
+    expect(totalCardsAfter).toBe(totalCardsBefore);
+  });
+});
 
 describe('plot-card draw on beginProposal (Task 5.3)', () => {
   it('leader draws 1 card when beginProposal is called', () => {

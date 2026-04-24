@@ -1,5 +1,6 @@
 import type { GameState, PlayerId, QuestRecord } from './types';
 import { teamSizeTable } from './config';
+import { beginProposal } from './phases';
 
 const leader = (s: GameState) => {
   const p = s.players[s.leaderIndex];
@@ -71,11 +72,9 @@ export function tallyTeamVote(s: GameState): GameState {
   if (rejects >= 5) {
     return { ...s, phase: 'GAME_OVER', winner: 'evil' };
   }
-  return {
+  return beginProposal({
     ...s,
     rejectsThisRound: rejects,
     leaderIndex: (s.leaderIndex + 1) % s.players.length,
-    phase: 'TEAM_PROPOSAL',
-    currentProposal: [],
-  };
+  });
 }
