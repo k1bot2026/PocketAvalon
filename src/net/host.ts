@@ -1,6 +1,8 @@
 import type { GameConfig, GameState, Player, PlayerId, NightBeat } from '@/engine/types';
 import { startGame, type SeatInfo } from '@/engine/startGame';
 import { enterNightPhase, advanceNightBeat, beginProposal } from '@/engine/phases';
+import { PLOT_CARD_CATALOG, type PlotCardId } from '@/engine/plot-cards';
+import { applyPlotEffect } from '@/engine/plot-effects';
 import {
   proposeTeam, confirmTeam, castTeamVote, tallyTeamVote,
 } from '@/engine/voting';
@@ -186,6 +188,65 @@ export function createHost(opts: HostOptions): Host {
         case 'set-reconnected': {
           grace.cancel(action.playerId);
           state = setReconnected(state, action.playerId);
+          break;
+        }
+        case 'plot-play': {
+          const BLOCKED_PHASES = new Set(['NIGHT_PHASE', 'WAITING', 'ROLE_ASSIGNMENT', 'GAME_OVER']);
+          if (BLOCKED_PHASES.has(state.phase)) {
+            reject(senderPlayerId, `plot-play not allowed in phase ${state.phase}`);
+            return;
+          }
+          const caster = state.players.find(p => p.id === action.playerId);
+          if (!caster || !(caster.plotHand ?? []).includes(action.cardId)) {
+            reject(senderPlayerId, `card ${action.cardId} not in hand`);
+            return;
+          }
+          const def = PLOT_CARD_CATALOG[action.cardId as PlotCardId];
+          if (!def) {
+            reject(senderPlayerId, `unknown cardId ${action.cardId}`);
+            return;
+          }
+          const expectedKeys = Object.keys(def.targetShape);
+          const providedKeys = Object.keys(action.targets);
+          const missingKeys = expectedKeys.filter(k => !providedKeys.includes(k));
+          if (missingKeys.length > 0) {
+            reject(senderPlayerId, `missing target keys: ${missingKeys.join(', ')}`);
+            return;
+          }
+          // Remove card from hand, add to discard
+          const players = state.players.map(p =>
+            p.id === action.playerId
+              ? { ...p, plotHand: (p.plotHand ?? []).filter(c => c !== action.cardId) }
+              : p,
+          );
+          state = {
+            ...state,
+            players,
+            plotDiscard: [...(state.plotDiscard ?? []), action.cardId],
+          };
+          // Route to per-card effect
+          const result = applyPlotEffect(action.cardId as PlotCardId, {
+            state,
+            casterId: action.playerId,
+            targets: action.targets,
+          });
+          state = result.state;
+          // Broadcast public reveal
+          for (const p of state.players) {
+            opts.sendClient(p.id, {
+              type: 'plot-public',
+              playerId: action.playerId,
+              cardId: action.cardId,
+              revealed: result.publicRevealed,
+            });
+          }
+          // Send private payload to caster if present
+          if (result.privatePayload !== null) {
+            opts.sendClient(action.playerId, {
+              type: 'plot-private',
+              payload: result.privatePayload,
+            });
+          }
           break;
         }
         case 'excalibur-flip':
