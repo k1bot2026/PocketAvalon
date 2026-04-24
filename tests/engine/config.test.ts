@@ -68,4 +68,33 @@ describe('validateConfig', () => {
     expect(res.ok).toBe(false);
     expect(res.reasons.join(' ')).toMatch(/lancelot/i);
   });
+
+  it('rejects too many evil expansion specials for evil slot count', () => {
+    // 5 players = 2 evil slots; assassin(1) + lunatic(1) + brute(1) = 3 > 2
+    const res = validateConfig(base({
+      playerCount: 5,
+      roles: { merlin: true, percival: false, assassin: true, morgana: false, mordred: false, oberon: false, lunatic: true, brute: true },
+    }));
+    expect(res.ok).toBe(false);
+    expect(res.reasons.join(' ')).toMatch(/evil/i);
+  });
+
+  it('rejects too many good expansion specials for good slot count', () => {
+    // 5 players = 3 good slots; merlin(1) + cleric(1) + revealer(1) + trickster(1) = 4 > 3
+    const res = validateConfig(base({
+      playerCount: 5,
+      roles: { merlin: true, percival: false, assassin: true, morgana: false, mordred: false, oberon: false, cleric: true, revealer: true, trickster: true },
+    }));
+    expect(res.ok).toBe(false);
+    expect(res.reasons.join(' ')).toMatch(/good/i);
+  });
+
+  it('accepts expansion roles that fit within slot counts', () => {
+    // 7 players = 4 good, 3 evil; merlin + cleric = 2 good, assassin + lunatic + brute = 3 evil
+    const res = validateConfig(base({
+      playerCount: 7,
+      roles: { merlin: true, percival: false, assassin: true, morgana: false, mordred: false, oberon: false, cleric: true, lunatic: true, brute: true },
+    }));
+    expect(res.ok).toBe(true);
+  });
 });

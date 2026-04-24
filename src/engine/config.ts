@@ -43,9 +43,17 @@ export function validateConfig(c: GameConfig): ValidationResult {
   if (c.roles.percival && !c.roles.merlin) reasons.push('Percival requires Merlin');
 
   if (split) {
-    const evilSpecials = [c.roles.assassin, c.roles.morgana, c.roles.mordred, c.roles.oberon]
-      .filter(Boolean).length;
+    const evilSpecials = [
+      c.roles.assassin, c.roles.morgana, c.roles.mordred, c.roles.oberon,
+      c.roles.lunatic, c.roles.brute,
+    ].filter(Boolean).length;
     if (evilSpecials > split.evil) reasons.push(`Too many evil specials (${evilSpecials}) for ${split.evil} evil slots`);
+
+    const goodSpecials = [
+      c.roles.merlin, c.roles.percival,
+      c.roles.cleric, c.roles.revealer, c.roles.trickster, c.roles.troublemaker, c.roles['untrustworthy-servant'],
+    ].filter(Boolean).length;
+    if (goodSpecials > split.good) reasons.push(`Too many good specials (${goodSpecials}) for ${split.good} good slots`);
   }
 
   if (c.modules.lancelot && c.playerCount < 7) reasons.push('Lancelot module requires at least 7 players');
