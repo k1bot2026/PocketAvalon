@@ -29,8 +29,24 @@ export function applyPlotEffect(cardId: PlotCardId, ctx: PlotPlayContext): PlotP
   }
 }
 
-function effectRestoreYourHonor(_ctx: PlotPlayContext): PlotPlayResult {
-  throw new Error('restore-your-honor: not yet implemented');
+function effectRestoreYourHonor({ state, casterId, targets }: PlotPlayContext): PlotPlayResult {
+  const victimId = targets['victim'];
+  if (!victimId) throw new Error('restore-your-honor: missing victim target');
+  const victim = state.players.find(p => p.id === victimId);
+  if (!victim || (victim.plotHand ?? []).length === 0) {
+    throw new Error('restore-your-honor: victim has no cards to transfer');
+  }
+  const transferred = victim.plotHand![0]!;
+  const players = state.players.map(p => {
+    if (p.id === victimId) return { ...p, plotHand: (p.plotHand ?? []).slice(1) };
+    if (p.id === casterId) return { ...p, plotHand: [...(p.plotHand ?? []), transferred] };
+    return p;
+  });
+  return {
+    state: { ...state, players },
+    publicRevealed: { cardId: 'restore-your-honor', casterId, victimId, transferred },
+    privatePayload: null,
+  };
 }
 
 function effectAmbush(_ctx: PlotPlayContext): PlotPlayResult {
@@ -41,8 +57,15 @@ function effectCharge(_ctx: PlotPlayContext): PlotPlayResult {
   throw new Error('charge: not yet implemented');
 }
 
-function effectLeadToVictory(_ctx: PlotPlayContext): PlotPlayResult {
-  throw new Error('lead-to-victory: not yet implemented');
+function effectLeadToVictory({ state, casterId }: PlotPlayContext): PlotPlayResult {
+  const casterIndex = state.players.findIndex(p => p.id === casterId);
+  if (casterIndex === -1) throw new Error('lead-to-victory: caster not found');
+  if (casterIndex === state.leaderIndex) throw new Error('lead-to-victory: caster is already leader');
+  return {
+    state: { ...state, leaderIndex: casterIndex, currentProposal: [] },
+    publicRevealed: { cardId: 'lead-to-victory', casterId, newLeaderIndex: casterIndex },
+    privatePayload: null,
+  };
 }
 
 function effectShowYourTrueNature(_ctx: PlotPlayContext): PlotPlayResult {
