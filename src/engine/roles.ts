@@ -7,11 +7,8 @@ export function allegianceOf(role: Role, swapped: boolean): Allegiance {
     case 'percival':
     case 'loyal-servant':
     case 'cleric':
-    case 'revealer':
-    case 'trickster':
     case 'troublemaker':
     case 'untrustworthy-servant':
-    case 'brute':
       return 'good';
     case 'assassin':
     case 'morgana':
@@ -20,6 +17,9 @@ export function allegianceOf(role: Role, swapped: boolean): Allegiance {
     case 'minion':
     case 'sorcerer':
     case 'lunatic':
+    case 'brute':
+    case 'revealer':
+    case 'trickster':
       return 'evil';
     case 'lancelot-good':
       return swapped ? 'evil' : 'good';
@@ -45,10 +45,10 @@ export function buildRoleDeck(c: GameConfig): Role[] {
   // Expansion evil roles
   if (c.roles.lunatic) deck.push('lunatic');
   if (c.roles.brute) deck.push('brute');
-  // Expansion good roles
-  if (c.roles.cleric) deck.push('cleric');
   if (c.roles.revealer) deck.push('revealer');
   if (c.roles.trickster) deck.push('trickster');
+  // Expansion good roles
+  if (c.roles.cleric) deck.push('cleric');
   if (c.roles.troublemaker) deck.push('troublemaker');
   if (c.roles['untrustworthy-servant']) deck.push('untrustworthy-servant');
 

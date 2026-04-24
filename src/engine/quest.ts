@@ -16,7 +16,7 @@ export function castQuestVote(s: GameState, playerId: PlayerId, vote: QuestResul
   const player = s.players.find(p => p.id === playerId);
   if (!player) throw new Error('unknown player');
   const isGood = allegianceOf(player.role, s.lancelotSwapped) === 'good';
-  if (isGood && vote === 'fail' && player.role !== 'brute') {
+  if (isGood && vote === 'fail') {
     throw new Error('good-aligned players cannot vote Fail');
   }
   if (player.role === 'brute' && vote === 'fail' && s.currentRound >= 4) {

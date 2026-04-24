@@ -213,7 +213,7 @@ describe('Lunatic role (Task 4.2)', () => {
 describe('Brute role (Task 4.3)', () => {
   function mkBruteState(round: number): GameState {
     const players = [
-      { id: 'brute', name: 'Brute', avatarColor: '#aaa', role: 'brute' as const, allegiance: 'good' as const, disconnected: false, sittingOut: false },
+      { id: 'brute', name: 'Brute', avatarColor: '#aaa', role: 'brute' as const, allegiance: 'evil' as const, disconnected: false, sittingOut: false },
       { id: 'servant', name: 'Servant', avatarColor: '#aaa', role: 'loyal-servant' as const, allegiance: 'good' as const, disconnected: false, sittingOut: false },
       { id: 'merlin', name: 'Merlin', avatarColor: '#aaa', role: 'merlin' as const, allegiance: 'good' as const, disconnected: false, sittingOut: false },
       { id: 'assassin', name: 'Assassin', avatarColor: '#aaa', role: 'assassin' as const, allegiance: 'evil' as const, disconnected: false, sittingOut: false },
@@ -260,7 +260,7 @@ describe('Brute role (Task 4.3)', () => {
 describe('Revealer role (Task 4.4)', () => {
   function mkRevealerState(round: number, questResults: Array<'success' | 'fail' | null>): GameState {
     const players = [
-      { id: 'revealer', name: 'Revealer', avatarColor: '#aaa', role: 'revealer' as const, allegiance: 'good' as const, disconnected: false, sittingOut: false },
+      { id: 'revealer', name: 'Revealer', avatarColor: '#aaa', role: 'revealer' as const, allegiance: 'evil' as const, disconnected: false, sittingOut: false },
       { id: 'servant', name: 'Servant', avatarColor: '#aaa', role: 'loyal-servant' as const, allegiance: 'good' as const, disconnected: false, sittingOut: false },
       { id: 'merlin', name: 'Merlin', avatarColor: '#aaa', role: 'merlin' as const, allegiance: 'good' as const, disconnected: false, sittingOut: false },
       { id: 'assassin', name: 'Assassin', avatarColor: '#aaa', role: 'assassin' as const, allegiance: 'evil' as const, disconnected: false, sittingOut: false },

@@ -57,9 +57,9 @@ const DESCRIPTIONS: Record<Role, string> = {
   'lancelot-evil': 'You are an evil Lancelot — for now. The swap deck may change your allegiance.',
   'cleric': 'You see the allegiance of the first leader during the night phase.',
   'lunatic': 'You are evil — but you are compelled to vote Success on every quest.',
-  'brute': 'You are good — but on quest 4 or later you cannot vote Fail.',
-  'revealer': 'You are loyal. If you fail a quest twice, your role is revealed to all.',
-  'trickster': 'You are good. You may declare either allegiance when your role is shown.',
+  'brute': 'You are evil — but on quest 4 or later you cannot vote Fail.',
+  'revealer': 'You are evil. If you personally fail two quests, your role is revealed to all.',
+  'trickster': 'You are evil. You may declare either allegiance when your role is shown.',
   'troublemaker': 'You are good — but when your allegiance is revealed, it flips automatically.',
   'untrustworthy-servant': 'You are loyal to Arthur — but Merlin thinks you are evil.',
 };

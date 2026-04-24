@@ -20,12 +20,12 @@ const cfg = (over: Partial<GameConfig> = {}): GameConfig => ({
 describe('new roles — Task 4.1', () => {
   it.each([
     ['cleric', 'good'],
-    ['revealer', 'good'],
-    ['trickster', 'good'],
+    ['revealer', 'evil'],
+    ['trickster', 'evil'],
     ['troublemaker', 'good'],
     ['untrustworthy-servant', 'good'],
     ['lunatic', 'evil'],
-    ['brute', 'good'],
+    ['brute', 'evil'],
   ] as const)('allegianceOf(%s) === %s', (role, allegiance) => {
     expect(allegianceOf(role, false)).toBe(allegiance);
   });
@@ -50,25 +50,34 @@ describe('new roles — Task 4.1', () => {
     );
   });
 
-  it('enabling brute (good) adds it to the deck and uses a loyal-servant slot', () => {
+  it('enabling brute (evil) adds it to the deck and uses a minion slot', () => {
     const deck = cfgWith(7, { brute: true });
     const built = buildRoleDeck(deck);
     expect(built).toHaveLength(7);
     expect(built).toContain('brute');
+    expect(built.filter(r => r === 'minion').length).toBeLessThan(
+      buildRoleDeck(cfgWith(7, {})).filter(r => r === 'minion').length,
+    );
   });
 
-  it('enabling revealer (good) uses a loyal-servant slot', () => {
+  it('enabling revealer (evil) uses a minion slot', () => {
     const deck = cfgWith(7, { revealer: true });
     const built = buildRoleDeck(deck);
     expect(built).toHaveLength(7);
     expect(built).toContain('revealer');
+    expect(built.filter(r => r === 'minion').length).toBeLessThan(
+      buildRoleDeck(cfgWith(7, {})).filter(r => r === 'minion').length,
+    );
   });
 
-  it('enabling trickster (good) uses a loyal-servant slot', () => {
+  it('enabling trickster (evil) uses a minion slot', () => {
     const deck = cfgWith(7, { trickster: true });
     const built = buildRoleDeck(deck);
     expect(built).toHaveLength(7);
     expect(built).toContain('trickster');
+    expect(built.filter(r => r === 'minion').length).toBeLessThan(
+      buildRoleDeck(cfgWith(7, {})).filter(r => r === 'minion').length,
+    );
   });
 
   it('enabling troublemaker (good) uses a loyal-servant slot', () => {
