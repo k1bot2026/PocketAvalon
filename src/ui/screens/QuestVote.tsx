@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Button } from '@/ui/primitives/Button';
+import { VoteCard } from '@/ui/cards/VoteCard';
 import type { QuestResult } from '@/engine/types';
 import './QuestVote.css';
 
@@ -90,17 +91,8 @@ export function QuestVote({
 
       {!myVote ? (
         <div className="pa-quest-vote-buttons">
-          <button className="pa-quest-vote-success" onClick={() => cast('success')} aria-label="success">
-            <span className="pa-quest-vote-label">Success</span>
-          </button>
-          <button
-            className="pa-quest-vote-fail"
-            onClick={() => cast('fail')}
-            disabled={!canFail}
-            aria-label="fail"
-          >
-            <span className="pa-quest-vote-label">Fail</span>
-          </button>
+          <VoteCard variant="success" onSelect={() => cast('success')} />
+          <VoteCard variant="fail" disabled={!canFail} onSelect={() => cast('fail')} />
         </div>
       ) : (
         <div className="pa-quest-vote-waiting">

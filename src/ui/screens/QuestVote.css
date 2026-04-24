@@ -21,28 +21,10 @@
   flex-shrink: 0;
 }
 .pa-quest-vote-buttons {
-  display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3);
+  display: flex; gap: var(--gap-md, 16px);
   flex: 1;
   min-height: 180px;
 }
-.pa-quest-vote-success, .pa-quest-vote-fail {
-  border-radius: var(--r-lg);
-  font-family: var(--font-serif);
-  font-size: 1.6rem;
-  transition: transform var(--t-fast) var(--ease);
-  box-shadow: var(--shadow-card);
-}
-.pa-quest-vote-success:active, .pa-quest-vote-fail:active { transform: scale(0.97); }
-.pa-quest-vote-success {
-  background: linear-gradient(180deg, var(--color-accent-hi), var(--color-good));
-  color: #1A140B;
-}
-.pa-quest-vote-fail {
-  background: linear-gradient(180deg, #9A2E2F, var(--color-evil));
-  color: var(--color-ink);
-}
-.pa-quest-vote-fail:disabled { opacity: 0.35; cursor: not-allowed; }
-.pa-quest-vote-label { font-weight: 600; letter-spacing: 0.05em; }
 
 .pa-quest-vote-waiting {
   text-align: center;
