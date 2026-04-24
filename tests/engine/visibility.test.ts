@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { visibleOnBeat, clericObservation } from '@/engine/visibility';
+import { visibleOnBeat, clericObservation, untrustworthyServantKnowsAssassin } from '@/engine/visibility';
 import type { Player } from '@/engine/types';
 
 const P = (id: string, role: Player['role']): Player => ({
@@ -97,5 +97,32 @@ describe('Untrustworthy Servant visibility (Task 4.8)', () => {
   it('Untrustworthy Servant does not see evil players on NIGHT_EVIL_IDENTIFY', () => {
     const v = visibleOnBeat('NIGHT_EVIL_IDENTIFY', 'us', playersWithUS, false);
     expect(v).toEqual([]);
+  });
+});
+
+describe('untrustworthyServantKnowsAssassin (Task 4.8-follow)', () => {
+  it('returns null for non-Untrustworthy-Servant players', () => {
+    const players: Player[] = [
+      { id: 'merlin', name: 'Merlin', avatarColor: '#aaa', role: 'merlin', allegiance: 'good', disconnected: false, sittingOut: false },
+      { id: 'assassin', name: 'Assassin', avatarColor: '#aaa', role: 'assassin', allegiance: 'evil', disconnected: false, sittingOut: false },
+    ];
+    expect(untrustworthyServantKnowsAssassin('merlin', players)).toBeNull();
+  });
+
+  it('returns the Assassin playerId for the Untrustworthy Servant', () => {
+    const players: Player[] = [
+      { id: 'us', name: 'US', avatarColor: '#aaa', role: 'untrustworthy-servant', allegiance: 'good', disconnected: false, sittingOut: false },
+      { id: 'loyal', name: 'Loyal', avatarColor: '#aaa', role: 'loyal-servant', allegiance: 'good', disconnected: false, sittingOut: false },
+      { id: 'killer', name: 'Killer', avatarColor: '#aaa', role: 'assassin', allegiance: 'evil', disconnected: false, sittingOut: false },
+    ];
+    expect(untrustworthyServantKnowsAssassin('us', players)).toBe('killer');
+  });
+
+  it('returns null when no Assassin is in the player list', () => {
+    const players: Player[] = [
+      { id: 'us', name: 'US', avatarColor: '#aaa', role: 'untrustworthy-servant', allegiance: 'good', disconnected: false, sittingOut: false },
+      { id: 'minion', name: 'Minion', avatarColor: '#aaa', role: 'minion', allegiance: 'evil', disconnected: false, sittingOut: false },
+    ];
+    expect(untrustworthyServantKnowsAssassin('us', players)).toBeNull();
   });
 });

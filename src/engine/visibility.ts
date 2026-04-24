@@ -45,6 +45,19 @@ export function visibleOnBeat(
 }
 
 /**
+ * Returns the Assassin's playerId for an Untrustworthy Servant viewer, or null
+ * for any other player or if no Assassin is present.
+ */
+export function untrustworthyServantKnowsAssassin(
+  viewerId: PlayerId,
+  players: Player[],
+): PlayerId | null {
+  const viewer = players.find(p => p.id === viewerId);
+  if (!viewer || viewer.role !== 'untrustworthy-servant') return null;
+  return players.find(p => p.role === 'assassin')?.id ?? null;
+}
+
+/**
  * Returns the allegiance of the first leader for a Cleric viewer, or null
  * for any other player. Called during NIGHT_CLERIC_THUMB_CHECK beat.
  */
