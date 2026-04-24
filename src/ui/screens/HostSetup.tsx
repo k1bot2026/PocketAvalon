@@ -83,6 +83,16 @@ export function HostSetup({ onStart, onBack }: HostSetupProps) {
         </section>
 
         <section className="pa-section">
+          <h2>Coming Soon</h2>
+          {(['Junior Messenger', 'Senior Messenger', 'Rogue (Good)', 'Rogue (Evil)', 'Apprentice'] as const).map(name => (
+            <div key={name} className="pa-toggle pa-toggle--coming-soon" aria-disabled="true">
+              <span className="pa-coming-soon-badge">Coming soon</span>
+              <span className="pa-coming-soon-name">{name}</span>
+            </div>
+          ))}
+        </section>
+
+        <section className="pa-section">
           <h2>Modules</h2>
           {(['ladyOfTheLake', 'excalibur', 'sorcerer', 'lancelot'] as const).map(mod => (
             <label key={mod} className="pa-toggle">
