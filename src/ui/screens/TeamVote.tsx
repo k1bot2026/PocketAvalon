@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Button } from '@/ui/primitives/Button';
+import { VoteCard } from '@/ui/cards/VoteCard';
 import type { Player, PlayerId } from '@/engine/types';
 import './TeamVote.css';
 
@@ -86,12 +87,8 @@ export function TeamVote({
 
       {!myVote ? (
         <div className="pa-team-vote-buttons">
-          <button className="pa-team-vote-approve" onClick={() => cast('approve')} aria-label="approve">
-            <span className="pa-team-vote-label">Approve</span>
-          </button>
-          <button className="pa-team-vote-reject" onClick={() => cast('reject')} aria-label="reject">
-            <span className="pa-team-vote-label">Reject</span>
-          </button>
+          <VoteCard variant="approve" onSelect={() => cast('approve')} />
+          <VoteCard variant="reject" onSelect={() => cast('reject')} />
         </div>
       ) : (
         <div className="pa-team-vote-waiting">
