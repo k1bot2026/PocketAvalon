@@ -2,7 +2,22 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap');
 
-:root { color-scheme: dark; }
+:root {
+  color-scheme: dark;
+
+  /* semantic gap tokens (4 / 8 / 16 / 24 / 32 px) */
+  --gap-xs: 4px;
+  --gap-sm: 8px;
+  --gap-md: 16px;
+  --gap-lg: 24px;
+  --gap-xl: 32px;
+
+  /* safe-area helpers — always ≥ --gap-md so content never hugs the notch */
+  --safe-l: max(env(safe-area-inset-left), var(--gap-md));
+  --safe-r: max(env(safe-area-inset-right), var(--gap-md));
+  --safe-t: max(env(safe-area-inset-top), var(--gap-md));
+  --safe-b: max(env(safe-area-inset-bottom), var(--gap-md));
+}
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; min-height: 100%; }
 #root { min-height: 100dvh; }
