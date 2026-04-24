@@ -13,6 +13,13 @@ const NAMES: Record<Role, string> = {
   sorcerer: 'The Sorcerer',
   'lancelot-good': 'Good Lancelot',
   'lancelot-evil': 'Evil Lancelot',
+  'cleric': 'Cleric',
+  'lunatic': 'Lunatic',
+  'brute': 'Brute',
+  'revealer': 'Revealer',
+  'trickster': 'Trickster',
+  'troublemaker': 'Troublemaker',
+  'untrustworthy-servant': 'Untrustworthy Servant',
 };
 
 const GLYPHS: Record<Role, string> = {
@@ -27,6 +34,13 @@ const GLYPHS: Record<Role, string> = {
   sorcerer: '✶',
   'lancelot-good': '⚔',
   'lancelot-evil': '⚔',
+  'cleric': '✝',
+  'lunatic': '🌀',
+  'brute': '🛡',
+  'revealer': '👁',
+  'trickster': '🃏',
+  'troublemaker': '🔀',
+  'untrustworthy-servant': '⚠',
 };
 
 const DESCRIPTIONS: Record<Role, string> = {
@@ -41,6 +55,13 @@ const DESCRIPTIONS: Record<Role, string> = {
   sorcerer: 'You are an agent of evil with a magic token. Once per game, you may reverse a quest you were on.',
   'lancelot-good': 'You are a loyal Lancelot — for now. The swap deck may change your allegiance.',
   'lancelot-evil': 'You are an evil Lancelot — for now. The swap deck may change your allegiance.',
+  'cleric': 'You see the allegiance of the first leader during the night phase.',
+  'lunatic': 'You are evil — but you are compelled to vote Success on every quest.',
+  'brute': 'You are good — but on quest 4 or later you cannot vote Fail.',
+  'revealer': 'You are loyal. If you fail a quest twice, your role is revealed to all.',
+  'trickster': 'You are good. You may declare either allegiance when your role is shown.',
+  'troublemaker': 'You are good — but when your allegiance is revealed, it flips automatically.',
+  'untrustworthy-servant': 'You are loyal to Arthur — but Merlin thinks you are evil.',
 };
 
 const VISIBILITY: Record<Role, string> = {
@@ -55,6 +76,13 @@ const VISIBILITY: Record<Role, string> = {
   sorcerer: 'Tonight you will see: the other agents of evil (except Oberon).',
   'lancelot-good': 'Tonight you will see: the other Lancelot.',
   'lancelot-evil': 'Tonight you will see: the other Lancelot, and the other agents of evil.',
+  'cleric': 'Tonight you will see: the allegiance of the first leader.',
+  'lunatic': 'Tonight you will see: your fellow agents of evil.',
+  'brute': 'Tonight you will see: no one. Keep your eyes shut.',
+  'revealer': 'Tonight you will see: no one. Keep your eyes shut.',
+  'trickster': 'Tonight you will see: no one. Keep your eyes shut.',
+  'troublemaker': 'Tonight you will see: no one. Keep your eyes shut.',
+  'untrustworthy-servant': 'Tonight you will see: no one. Keep your eyes shut.',
 };
 
 export interface RoleCardProps { role: Role; }

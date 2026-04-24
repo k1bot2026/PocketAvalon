@@ -14,6 +14,9 @@ const ROLE_NAMES: Record<Role, string> = {
   assassin: 'Assassin', morgana: 'Morgana', mordred: 'Mordred', oberon: 'Oberon',
   minion: 'Minion', sorcerer: 'Sorcerer',
   'lancelot-good': 'Loyal Lancelot', 'lancelot-evil': 'Evil Lancelot',
+  'cleric': 'Cleric', 'lunatic': 'Lunatic', 'brute': 'Brute',
+  'revealer': 'Revealer', 'trickster': 'Trickster', 'troublemaker': 'Troublemaker',
+  'untrustworthy-servant': 'Untrustworthy Servant',
 };
 
 function reasonText(reason: SummaryProps['reason'], winner: Allegiance | undefined): string {

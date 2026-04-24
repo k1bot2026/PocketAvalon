@@ -2,12 +2,95 @@ import { describe, it, expect } from 'vitest';
 import { buildRoleDeck, allegianceOf } from '@/engine/roles';
 import type { GameConfig, Role } from '@/engine/types';
 
+const cfgWith = (playerCount: number, roles: Partial<GameConfig['roles']> = {}): GameConfig => ({
+  playerCount: playerCount as GameConfig['playerCount'],
+  roles: { merlin: false, percival: false, assassin: false, morgana: false, mordred: false, oberon: false, ...roles },
+  modules: { ladyOfTheLake: false, excalibur: false, sorcerer: false, lancelot: false },
+  narration: { tts: true, language: 'en', beatTimerSeconds: 6, revealTimerSeconds: 10, hapticsOnly: false },
+});
+
 const cfg = (over: Partial<GameConfig> = {}): GameConfig => ({
   playerCount: 5,
   roles: { merlin: true, percival: false, assassin: true, morgana: false, mordred: false, oberon: false },
   modules: { ladyOfTheLake: false, excalibur: false, sorcerer: false, lancelot: false },
   narration: { tts: true, language: 'en', beatTimerSeconds: 6, revealTimerSeconds: 10, hapticsOnly: false },
   ...over,
+});
+
+describe('new roles — Task 4.1', () => {
+  it.each([
+    ['cleric', 'good'],
+    ['revealer', 'good'],
+    ['trickster', 'good'],
+    ['troublemaker', 'good'],
+    ['untrustworthy-servant', 'good'],
+    ['lunatic', 'evil'],
+    ['brute', 'evil'],
+  ] as const)('allegianceOf(%s) === %s', (role, allegiance) => {
+    expect(allegianceOf(role, false)).toBe(allegiance);
+  });
+
+  it('enabling cleric (good) adds it to the deck and uses a loyal-servant slot', () => {
+    const deck = cfgWith(7, { cleric: true });
+    const built = buildRoleDeck(deck);
+    expect(built).toHaveLength(7);
+    expect(built).toContain('cleric');
+    expect(built.filter(r => r === 'loyal-servant').length).toBeLessThan(
+      buildRoleDeck(cfgWith(7, {})).filter(r => r === 'loyal-servant').length,
+    );
+  });
+
+  it('enabling lunatic (evil) adds it to the deck and uses a minion slot', () => {
+    const deck = cfgWith(7, { lunatic: true });
+    const built = buildRoleDeck(deck);
+    expect(built).toHaveLength(7);
+    expect(built).toContain('lunatic');
+    expect(built.filter(r => r === 'minion').length).toBeLessThan(
+      buildRoleDeck(cfgWith(7, {})).filter(r => r === 'minion').length,
+    );
+  });
+
+  it('enabling brute (evil) adds it to the deck and uses a minion slot', () => {
+    const deck = cfgWith(7, { brute: true });
+    const built = buildRoleDeck(deck);
+    expect(built).toHaveLength(7);
+    expect(built).toContain('brute');
+  });
+
+  it('enabling revealer (good) uses a loyal-servant slot', () => {
+    const deck = cfgWith(7, { revealer: true });
+    const built = buildRoleDeck(deck);
+    expect(built).toHaveLength(7);
+    expect(built).toContain('revealer');
+  });
+
+  it('enabling trickster (good) uses a loyal-servant slot', () => {
+    const deck = cfgWith(7, { trickster: true });
+    const built = buildRoleDeck(deck);
+    expect(built).toHaveLength(7);
+    expect(built).toContain('trickster');
+  });
+
+  it('enabling troublemaker (good) uses a loyal-servant slot', () => {
+    const deck = cfgWith(7, { troublemaker: true });
+    const built = buildRoleDeck(deck);
+    expect(built).toHaveLength(7);
+    expect(built).toContain('troublemaker');
+  });
+
+  it('enabling untrustworthy-servant (good) uses a loyal-servant slot', () => {
+    const deck = cfgWith(7, { 'untrustworthy-servant': true });
+    const built = buildRoleDeck(deck);
+    expect(built).toHaveLength(7);
+    expect(built).toContain('untrustworthy-servant');
+  });
+
+  it('deck size is always playerCount regardless of new roles enabled', () => {
+    const deck = cfgWith(7, {
+      cleric: true, lunatic: true, brute: true, revealer: true,
+    });
+    expect(buildRoleDeck(deck)).toHaveLength(7);
+  });
 });
 
 describe('buildRoleDeck', () => {

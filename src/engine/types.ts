@@ -11,7 +11,15 @@ export type Role =
   | 'minion'
   | 'sorcerer'
   | 'lancelot-good'
-  | 'lancelot-evil';
+  | 'lancelot-evil'
+  // Expansion roles (Milestone 4)
+  | 'cleric'
+  | 'lunatic'
+  | 'brute'
+  | 'revealer'
+  | 'trickster'
+  | 'troublemaker'
+  | 'untrustworthy-servant';
 
 export type PlayerId = string;
 
@@ -34,6 +42,14 @@ export interface GameConfig {
     morgana: boolean;
     mordred: boolean;
     oberon: boolean;
+    // Expansion roles (Milestone 4) — optional, default false for backwards compatibility
+    cleric?: boolean;
+    lunatic?: boolean;
+    brute?: boolean;
+    revealer?: boolean;
+    trickster?: boolean;
+    troublemaker?: boolean;
+    'untrustworthy-servant'?: boolean;
   };
   modules: {
     ladyOfTheLake: boolean;

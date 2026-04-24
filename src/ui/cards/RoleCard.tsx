@@ -34,6 +34,13 @@ const ROLE_LABELS: Record<Role, string> = {
   'sorcerer': 'Sorcerer',
   'lancelot-good': 'Lancelot (Good)',
   'lancelot-evil': 'Lancelot (Evil)',
+  'cleric': 'Cleric',
+  'lunatic': 'Lunatic',
+  'brute': 'Brute',
+  'revealer': 'Revealer',
+  'trickster': 'Trickster',
+  'troublemaker': 'Troublemaker',
+  'untrustworthy-servant': 'Untrustworthy Servant',
 };
 
 const ROLE_EFFECTS: Record<Role, string> = {
@@ -48,6 +55,13 @@ const ROLE_EFFECTS: Record<Role, string> = {
   'sorcerer': 'Knows one of two Merlin candidates.',
   'lancelot-good': 'May swap allegiance mid-game.',
   'lancelot-evil': 'May swap allegiance mid-game.',
+  'cleric': 'Sees the allegiance of the first leader.',
+  'lunatic': 'Evil, but must always vote Success on quests.',
+  'brute': 'Good, but cannot vote Fail on quest 4+.',
+  'revealer': 'Good. Revealed to all if they fail a quest twice.',
+  'trickster': 'Good. May claim either allegiance.',
+  'troublemaker': 'Good. Allegiance auto-flips on reveal.',
+  'untrustworthy-servant': 'Good, but appears evil to Merlin.',
 };
 
 const ROLE_ALLEGIANCE: Record<Role, 'good' | 'evil'> = {
@@ -62,6 +76,13 @@ const ROLE_ALLEGIANCE: Record<Role, 'good' | 'evil'> = {
   'sorcerer': 'evil',
   'lancelot-good': 'good',
   'lancelot-evil': 'evil',
+  'cleric': 'good',
+  'lunatic': 'evil',
+  'brute': 'good',
+  'revealer': 'good',
+  'trickster': 'good',
+  'troublemaker': 'good',
+  'untrustworthy-servant': 'good',
 };
 
 const BADGE_GLYPHS: Record<'good' | 'evil', string> = {

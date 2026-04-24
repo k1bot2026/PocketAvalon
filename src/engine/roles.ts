@@ -6,6 +6,11 @@ export function allegianceOf(role: Role, swapped: boolean): Allegiance {
     case 'merlin':
     case 'percival':
     case 'loyal-servant':
+    case 'cleric':
+    case 'revealer':
+    case 'trickster':
+    case 'troublemaker':
+    case 'untrustworthy-servant':
       return 'good';
     case 'assassin':
     case 'morgana':
@@ -13,6 +18,8 @@ export function allegianceOf(role: Role, swapped: boolean): Allegiance {
     case 'oberon':
     case 'minion':
     case 'sorcerer':
+    case 'lunatic':
+    case 'brute':
       return 'evil';
     case 'lancelot-good':
       return swapped ? 'evil' : 'good';
@@ -35,6 +42,15 @@ export function buildRoleDeck(c: GameConfig): Role[] {
   if (c.roles.oberon) deck.push('oberon');
   if (c.modules.sorcerer) deck.push('sorcerer');
   if (c.modules.lancelot) deck.push('lancelot-evil');
+  // Expansion evil roles
+  if (c.roles.lunatic) deck.push('lunatic');
+  if (c.roles.brute) deck.push('brute');
+  // Expansion good roles
+  if (c.roles.cleric) deck.push('cleric');
+  if (c.roles.revealer) deck.push('revealer');
+  if (c.roles.trickster) deck.push('trickster');
+  if (c.roles.troublemaker) deck.push('troublemaker');
+  if (c.roles['untrustworthy-servant']) deck.push('untrustworthy-servant');
 
   const goodSoFar = deck.filter(r => allegianceOf(r, false) === 'good').length;
   const evilSoFar = deck.filter(r => allegianceOf(r, false) === 'evil').length;
