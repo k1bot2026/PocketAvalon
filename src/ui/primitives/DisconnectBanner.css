@@ -19,6 +19,11 @@
   50% { opacity: 0.4; }
 }
 .pa-dc-banner-text { flex: 1; }
+.pa-dc-banner-countdown {
+  font-variant-numeric: tabular-nums;
+  color: var(--color-danger, #c85050);
+  font-weight: 600;
+}
 .pa-dc-banner-kick {
   padding: var(--s-1) var(--s-3);
   border-radius: var(--r-sm);
