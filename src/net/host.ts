@@ -9,6 +9,7 @@ import {
 import { castQuestVote, tallyQuest, advanceAfterQuest } from '@/engine/quest';
 import { assassinate } from '@/engine/assassination';
 import { resolveRecruitment } from '@/engine/recruitment';
+import { tallyCompanionQuest } from '@/engine/companion';
 import { pickWithLady } from '@/engine/modules/lady';
 import { assignExcalibur } from '@/engine/modules/excalibur';
 import { useMagicToken as spendMagicToken } from '@/engine/modules/sorcerer';
@@ -115,7 +116,9 @@ export function createHost(opts: HostOptions): Host {
           state = advanceNightBeat(state);
           fanoutPrivate();
           if (state.nightBeats[state.nightBeatIndex] === ('NIGHT_ALL_WAKE' satisfies NightBeat)) {
-            state = beginProposal(state);
+            state = state.config.mode === 'companion'
+              ? { ...state, phase: 'COMPANION_GAME' }
+              : beginProposal(state);
           }
           break;
         }
@@ -166,6 +169,15 @@ export function createHost(opts: HostOptions): Host {
         case 'recruitment-guess':
           state = resolveRecruitment(state, action.playerId, action.targetId);
           break;
+        case 'companion-quest-tally': {
+          const hostPlayer = opts.seats[0];
+          if (!hostPlayer || senderPlayerId !== hostPlayer.id) {
+            reject(senderPlayerId, 'only the host may tally companion quests');
+            return;
+          }
+          state = tallyCompanionQuest(state, action.result);
+          break;
+        }
         case 'pause':
           state = { ...state, pausedAt: Date.now() };
           break;

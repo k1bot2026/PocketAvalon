@@ -102,6 +102,7 @@ export type Phase =
   | 'QUEST_RESOLVED'
   | 'LADY_OF_THE_LAKE'
   | 'RECRUITMENT'
+  | 'COMPANION_GAME'
   | 'ASSASSINATION'
   | 'GAME_OVER';
 

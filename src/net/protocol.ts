@@ -26,6 +26,7 @@ export const ActionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('set-reconnected'), playerId: z.string() }),
   z.object({ type: z.literal('plot-play'), playerId: z.string(), cardId: z.string(), targets: z.record(z.string(), z.string()) }),
   z.object({ type: z.literal('recruitment-guess'), playerId: z.string(), targetId: z.string() }),
+  z.object({ type: z.literal('companion-quest-tally'), playerId: z.string(), result: z.enum(['success', 'fail']) }),
 ]);
 
 export const ClientMessage = z.discriminatedUnion('type', [

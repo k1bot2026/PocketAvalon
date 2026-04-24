@@ -48,7 +48,7 @@ export function startGame(seats: SeatInfo[], config: GameConfig, seed: number): 
     ladyHistory: [],
     lancelotSwapped: false,
     lancelotDeck: config.modules.lancelot ? buildLancelotDeck(rng) : [],
-    plotDeck: buildPlotDeck(config.playerCount, seed),
+    plotDeck: config.mode === 'companion' ? [] : buildPlotDeck(config.playerCount, seed),
     plotDiscard: [],
   };
 }

@@ -230,7 +230,6 @@ export function SessionShell() {
       break;
     }
 
-    // @ts-expect-error -- COMPANION_GAME added by developer in M7 engine task
     case 'COMPANION_GAME': {
       body = (
         <CompanionBoard
