@@ -2,8 +2,9 @@ import { useMemo, useState } from 'react';
 import { useGameSession } from './GameSessionProvider';
 import { PlotHand } from '@/ui/cards/PlotHand';
 import { PlayedPlotCardReveal } from '@/ui/cards/PlayedPlotCardReveal';
-import type { PlotCardId } from '@/ui/cards/PlayedPlotCardReveal';
 import { PlayedPlotToast } from '@/ui/primitives/PlayedPlotToast';
+import { TargetPicker } from '@/ui/primitives/TargetPicker';
+import { PLOT_CARD_CATALOG } from '@/engine/plot-cards';
 import { QuestTrack } from '@/ui/quest-track/QuestTrack';
 import { RoleReveal } from '@/ui/screens/RoleReveal';
 import { Night } from '@/ui/screens/Night';
@@ -22,20 +23,17 @@ import { allegianceOf } from '@/engine/roles';
 import type { Allegiance, NightBeat } from '@/engine/types';
 import './SessionShell.css';
 
-const SHOW_PLOT_HAND = false;
-
 const IN_GAME_PHASES = new Set([
   'NIGHT_PHASE', 'TEAM_PROPOSAL', 'TEAM_VOTE', 'QUEST', 'QUEST_RESOLVED',
   'LADY_OF_THE_LAKE', 'ASSASSINATION',
 ]);
 
 export function SessionShell() {
-  const { state, myPlayerId, privatePayload, dispatch, isHost, onPlayAgain } = useGameSession();
+  const { state, myPlayerId, privatePayload, dispatch, isHost, onPlayAgain, lastPublicPlot, clearPublicPlot } = useGameSession();
   const [ladyAllegiance, setLadyAllegiance] = useState<Allegiance | null>(null);
   const [recruitmentSplash, setRecruitmentSplash] = useState(true);
-  const [playedPlot, setPlayedPlot] = useState<{ cardId: PlotCardId; playerName: string } | null>(null);
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [plotToast, setPlotToast] = useState<{ cardTitle: string; playerName: string } | null>(null);
+  const [pendingPlotCard, setPendingPlotCard] = useState<string | null>(null);
   const requiredTeamSize = useMemo(
     () => state ? (teamSizeTable(state.config.playerCount)[state.currentRound - 1] ?? 0) : 0,
     [state],
@@ -237,6 +235,10 @@ export function SessionShell() {
   const showRoleBadge =
     !!me && state.phase !== 'WAITING' && state.phase !== 'ROLE_ASSIGNMENT' && state.phase !== 'GAME_OVER';
 
+  const showPlotHand =
+    state.phase !== 'WAITING' && state.phase !== 'ROLE_ASSIGNMENT' && state.phase !== 'GAME_OVER' &&
+    (me?.plotHand?.length ?? 0) > 0;
+
   return (
     <div className="pa-session-shell" data-phase={state.phase}>
       <DisconnectBanner
@@ -245,12 +247,40 @@ export function SessionShell() {
       {showQuestTrack && <QuestTrack state={state} />}
       {body}
       {showRoleBadge && me && <ViewRoleBadge role={me.role} />}
-      {SHOW_PLOT_HAND && <PlotHand cards={[]} />}
-      {playedPlot && (
+      {showPlotHand && me && (
+        <PlotHand
+          cards={(me.plotHand ?? []).map(id => PLOT_CARD_CATALOG[id as keyof typeof PLOT_CARD_CATALOG]).filter(Boolean)}
+          onPlay={(cardId) => {
+            const def = PLOT_CARD_CATALOG[cardId as keyof typeof PLOT_CARD_CATALOG];
+            if (!def) return;
+            const needsTarget = Object.keys(def.targetShape).length > 0;
+            if (needsTarget) {
+              setPendingPlotCard(cardId);
+            } else {
+              dispatch({ type: 'plot-play', playerId: me.id, cardId, targets: {} });
+            }
+          }}
+        />
+      )}
+      {pendingPlotCard && me && (
+        <TargetPicker
+          mode="player"
+          players={state.players}
+          selfId={me.id}
+          title={`Play: ${PLOT_CARD_CATALOG[pendingPlotCard as keyof typeof PLOT_CARD_CATALOG]?.title ?? pendingPlotCard}`}
+          confirmLabel="Play Card"
+          onPick={(targetId) => {
+            dispatch({ type: 'plot-play', playerId: me.id, cardId: pendingPlotCard, targets: { victim: targetId } });
+            setPendingPlotCard(null);
+          }}
+          onCancel={() => setPendingPlotCard(null)}
+        />
+      )}
+      {lastPublicPlot && (
         <PlayedPlotCardReveal
-          cardId={playedPlot.cardId}
-          playerName={playedPlot.playerName}
-          onDismiss={() => setPlayedPlot(null)}
+          cardId={lastPublicPlot.cardId}
+          playerName={state.players.find(p => p.id === lastPublicPlot.playerId)?.name ?? lastPublicPlot.playerId}
+          onDismiss={clearPublicPlot}
         />
       )}
       {plotToast && (
