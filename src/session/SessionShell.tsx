@@ -3,6 +3,7 @@ import { useGameSession } from './GameSessionProvider';
 import { PlotHand } from '@/ui/cards/PlotHand';
 import { PlayedPlotCardReveal } from '@/ui/cards/PlayedPlotCardReveal';
 import type { PlotCardId } from '@/ui/cards/PlayedPlotCardReveal';
+import { PlayedPlotToast } from '@/ui/primitives/PlayedPlotToast';
 import { QuestTrack } from '@/ui/quest-track/QuestTrack';
 import { RoleReveal } from '@/ui/screens/RoleReveal';
 import { Night } from '@/ui/screens/Night';
@@ -31,6 +32,7 @@ export function SessionShell() {
   const { state, myPlayerId, privatePayload, dispatch, isHost, onPlayAgain } = useGameSession();
   const [ladyAllegiance, setLadyAllegiance] = useState<Allegiance | null>(null);
   const [playedPlot, setPlayedPlot] = useState<{ cardId: PlotCardId; playerName: string } | null>(null);
+  const [plotToast, setPlotToast] = useState<{ cardTitle: string; playerName: string } | null>(null);
   const requiredTeamSize = useMemo(
     () => state ? (teamSizeTable(state.config.playerCount)[state.currentRound - 1] ?? 0) : 0,
     [state],
@@ -227,6 +229,13 @@ export function SessionShell() {
           cardId={playedPlot.cardId}
           playerName={playedPlot.playerName}
           onDismiss={() => setPlayedPlot(null)}
+        />
+      )}
+      {plotToast && (
+        <PlayedPlotToast
+          playerName={plotToast.playerName}
+          cardTitle={plotToast.cardTitle}
+          onDismiss={() => setPlotToast(null)}
         />
       )}
       <LeaderOverlay
