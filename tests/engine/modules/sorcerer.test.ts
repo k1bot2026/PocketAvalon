@@ -13,6 +13,7 @@ const mk = (): GameState => ({
   questResults: [null, null, null, null, null],
   quests: [{
     leaderId: 'sorc', proposedTeam: ['sorc'], teamVotes: {}, approved: true,
+    questVotedBy: ['sorc'],
     questVotes: ['success'], result: 'success', failCount: 0,
   }],
   ladyHistory: [],

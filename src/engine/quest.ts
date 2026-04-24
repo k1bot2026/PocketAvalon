@@ -12,13 +12,15 @@ export function castQuestVote(s: GameState, playerId: PlayerId, vote: QuestResul
   if (s.phase !== 'QUEST') throw new Error(`castQuestVote in phase ${s.phase}`);
   const q = currentQuest(s);
   if (!q.proposedTeam.includes(playerId)) throw new Error('not on the quest team');
+  if (q.questVotedBy.includes(playerId)) throw new Error('already voted');
   const player = s.players.find(p => p.id === playerId);
   if (!player) throw new Error('unknown player');
   if (allegianceOf(player.role, s.lancelotSwapped) === 'good' && vote === 'fail') {
     throw new Error('good-aligned players cannot vote Fail');
   }
   const votes = [...(q.questVotes ?? []), vote];
-  const updated: QuestRecord = { ...q, questVotes: votes };
+  const questVotedBy = [...q.questVotedBy, playerId];
+  const updated: QuestRecord = { ...q, questVotes: votes, questVotedBy };
   return { ...s, quests: [...s.quests.slice(0, -1), updated] };
 }
 

@@ -16,7 +16,7 @@ describe('Excalibur', () => {
     let s: GameState = startGame(seats, cfg, 3);
     const leaderId = s.players[s.leaderIndex]!.id;
     const team = s.players.filter(p => p.id !== leaderId).slice(0, 2).map(p => p.id);
-    const quest: QuestRecord = { leaderId, proposedTeam: team, teamVotes: {}, approved: false };
+    const quest: QuestRecord = { leaderId, proposedTeam: team, teamVotes: {}, approved: false, questVotedBy: [] };
     s = { ...s, phase: 'TEAM_VOTE', currentProposal: team, quests: [quest] };
     expect(() => assignExcalibur(s, leaderId, 'p7')).toThrow();
     const firstTeamMember = team[0]!;

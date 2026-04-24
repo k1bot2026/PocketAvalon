@@ -198,9 +198,13 @@ function teamAllVoted(s: GameState): boolean {
   return (q.questVotes?.length ?? 0) === q.proposedTeam.length;
 }
 
-function redactStateFor(s: GameState, viewerId: PlayerId): GameState {
+export function redactStateFor(s: GameState, viewerId: PlayerId): GameState {
   const redacted: Player[] = s.players.map(p =>
     p.id === viewerId ? p : { ...p, role: 'loyal-servant', allegiance: 'good' },
   );
-  return { ...s, players: redacted };
+  const quests = s.quests.map(q => {
+    const { questVotedBy: _stripped, ...rest } = q;
+    return rest as typeof q;
+  });
+  return { ...s, players: redacted, quests };
 }

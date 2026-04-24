@@ -41,6 +41,7 @@ export function confirmTeam(s: GameState, playerId: PlayerId): GameState {
     proposedTeam: s.currentProposal,
     teamVotes: {},
     approved: false,
+    questVotedBy: [],
   };
   return { ...s, phase: 'TEAM_VOTE', quests: [...s.quests, quest] };
 }

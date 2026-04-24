@@ -87,6 +87,7 @@ export interface QuestRecord {
   proposedTeam: PlayerId[];
   teamVotes: Record<PlayerId, 'approve' | 'reject'>;
   approved: boolean;
+  questVotedBy: PlayerId[];
   questVotes?: QuestResult[];
   result?: QuestResult;
   failCount?: number;

@@ -63,7 +63,7 @@ export function autoFillQuestVote(state: GameState): GameState {
 
   const onTeamDisconnected = quest.proposedTeam
     .map(id => state.players.find(p => p.id === id))
-    .filter((p): p is NonNullable<typeof p> => !!p && p.disconnected);
+    .filter((p): p is NonNullable<typeof p> => !!p && p.disconnected && !quest.questVotedBy.includes(p.id));
 
   if (onTeamDisconnected.length === 0) return state;
 
@@ -72,7 +72,8 @@ export function autoFillQuestVote(state: GameState): GameState {
   );
 
   const newVotes = [...quest.questVotes, ...votesToAdd];
+  const newQuestVotedBy = [...quest.questVotedBy, ...onTeamDisconnected.map(p => p.id)];
   const quests = state.quests.slice();
-  quests[quests.length - 1] = { ...quest, questVotes: newVotes };
+  quests[quests.length - 1] = { ...quest, questVotes: newVotes, questVotedBy: newQuestVotedBy };
   return { ...state, quests };
 }

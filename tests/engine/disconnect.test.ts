@@ -59,7 +59,7 @@ describe('autoFillTeamVote', () => {
       phase: 'TEAM_VOTE',
       quests: [{
         leaderId: 'a', proposedTeam: ['a', 'b'],
-        teamVotes: {}, approved: false,
+        teamVotes: {}, approved: false, questVotedBy: [],
       }],
     };
     s = setDisconnected(s, 'b');
@@ -78,7 +78,7 @@ describe('autoFillTeamVote', () => {
       phase: 'TEAM_VOTE',
       quests: [{
         leaderId: 'a', proposedTeam: ['a', 'b'],
-        teamVotes: { b: 'approve' }, approved: false,
+        teamVotes: { b: 'approve' }, approved: false, questVotedBy: [],
       }],
     };
     s = setDisconnected(s, 'b');
@@ -95,6 +95,7 @@ describe('autoFillQuestVote', () => {
       leaderId: 'a', proposedTeam: ['a', 'b'],
       teamVotes: { a: 'approve', b: 'approve', c: 'approve' },
       approved: true,
+      questVotedBy: [],
       questVotes: [],
     }],
     ...overrides,
