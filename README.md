@@ -27,8 +27,7 @@ PocketAvalon is a mobile-first Progressive Web App that replaces every physical 
 
 No accounts. No servers storing your data. No app store download required. Peer-to-peer via WebRTC.
 
-<!-- Screenshots: replace with actual screenshots when available -->
-<!-- ![PocketAvalon Screenshot](docs/screenshots/hero.png) -->
+![Home Screen](docs/screenshots/home.png)
 
 ## How to Play
 
@@ -41,6 +40,22 @@ No accounts. No servers storing your data. No app store download required. Peer-
    - **Quest** -- selected team members secretly play Success or Fail cards.
    - **Assassination** -- if Good wins three quests, the Assassin gets one shot to identify Merlin.
 5. Install on any phone: open the URL in Chrome or Safari, tap "Add to Home Screen."
+
+### Game Flow
+
+```mermaid
+stateDiagram-v2
+    [*] --> Lobby
+    Lobby --> NightPhase: Game starts
+    NightPhase --> DayPhase: Roles revealed
+    DayPhase --> TeamProposal: Leader picks team
+    TeamProposal --> TeamVote: Players vote
+    TeamVote --> TeamProposal: Rejected
+    TeamVote --> Quest: Approved
+    Quest --> DayPhase: Next round
+    Quest --> GameOver: 3 quests decided
+    GameOver --> [*]
+```
 
 ## Features
 
